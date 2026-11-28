@@ -20,11 +20,19 @@
   var S = B.stories;
   var X = window.CHIEM_NGHIEM || { sections: [] };
   var RBASE = X.sections || [], R = RBASE.slice();
+  /* điều lưu trên máy chủ: cùng id (hoặc cùng tiêu đề) với một mục có sẵn thì thay đúng mục đó, còn lại thì thêm vào cuối */
   function setRemote(list) {
-    var seen = {}, extra = [];
-    RBASE.forEach(function (x, k) { seen[rid(x, k)] = 1; });
-    (list || []).forEach(function (x) { if (x && x.id && x.title && Array.isArray(x.paras) && !seen[x.id]) { seen[x.id] = 1; extra.push(x); } });
-    R = RBASE.concat(extra);
+    var seen = {}, extra = [], next = RBASE.slice();
+    var byId = {}, byTitle = {};
+    RBASE.forEach(function (x, k) { byId[rid(x, k)] = k; byTitle[x.title] = k; });
+    (list || []).forEach(function (x) {
+      if (!x || !x.id || !x.title || !Array.isArray(x.paras) || seen[x.id]) return;
+      seen[x.id] = 1;
+      var at = byId[x.id] != null ? byId[x.id] : byTitle[x.title];
+      if (at != null) next[at] = { id: rid(RBASE[at], at), title: x.title, paras: x.paras };
+      else extra.push(x);
+    });
+    R = next.concat(extra);
   }
   /* trang sách: 0 bìa, 1 mục lục, 2... các truyện, LAST trang cuối.
      Chiêm nghiệm và Ghi tâm là khu riêng, không nằm trong dòng lật trang. */
@@ -47,10 +55,20 @@
   var prevB = document.getElementById('prev');
   var nextB = document.getElementById('next');
   var noteEl = document.getElementById('note');
-  var ac, gain, musOn = false, musVol = parseInt(get('tkk-mus') || '50', 10);
-  if (!(musVol >= 0 && musVol <= 100)) musVol = 50;
+  var ac, gain, musUp = false, musTimer = 0;
+  /* cài đặt chung do admin đặt; người đọc chỉ được chỉnh khi admin cho phép */
+  var SET = { music: true, userControl: true, volume: 35 };
+  try { var sc = JSON.parse(localStorage.getItem('tkk-settings') || 'null'); if (sc && typeof sc.volume === 'number') SET = sc; } catch (e) {}
   var MUS_URL = 'audio/nhac-nen.mp3';
   var mus = new Audio(); mus.loop = true; mus.preload = 'none';
+  var musFile = false;
+  function musOff() { return SET.userControl && get('tkk-musoff') === '1'; }
+  function musVol() {
+    if (!SET.userControl) return SET.volume;
+    var v = parseInt(get('tkk-mus'), 10);
+    return v >= 0 && v <= 100 ? v : SET.volume;
+  }
+  function musAllowed() { return SET.music && musFile && !musOff(); }
   var SKINS = ['co', 'den', 'sang', 'toi'];
   var SKIN_NAME = { co: 'Cổ', den: 'Đèn dầu', sang: 'Sáng', toi: 'Tối' };
   var SKIN_BAR = { co: '#d9c08c', den: '#2c1d0f', sang: '#f4f2f8', toi: '#1b1730' };
@@ -314,15 +332,16 @@
     return ios ? 'Trên iPhone: bấm nút Chia sẻ của Safari, chọn "Thêm vào MH chính" để cài sách.' : '';
   }
 
-  function musRow() {
-    return '<div class="rain"><button class="rbtn" data-act="music" aria-pressed="' + musOn + '" aria-label="Bật hoặc tắt nhạc nền">' + ICO.music + '<span>Nhạc</span></button>' +
-      '<input class="rvol" type="range" min="0" max="100" step="5" value="' + musVol + '" aria-label="Âm lượng nhạc nền"></div>';
+  function musPopHtml() {
+    return '<div class="rain"><button class="rbtn" data-act="music" aria-pressed="' + !musOff() + '" aria-label="Bật hoặc tắt nhạc nền">' + ICO.music + '<span>Nhạc nền</span></button>' +
+      '<input class="rvol" type="range" min="0" max="100" step="5" value="' + musVol() + '" aria-label="Âm lượng nhạc nền"></div>' +
+      '<p class="mus-note">Nhạc nền chỉ phát khi bạn bấm nghe.</p>';
   }
   function listenBar(id) {
     return '<div class="listen" data-id="' + id + '" role="group" aria-label="Nghe bài">' +
       '<button class="lbtn" data-act="listen" aria-label="Nghe hoặc dừng bài này">' + ICO.play + ICO.pause + '</button>' +
       '<div class="lmid"><div class="lt">Nghe bài này</div><div class="lbar"><i></i></div>' +
-      '<div class="lmeta"><span class="lsrc"></span><span class="ltime"></span></div></div>' + musRow() + '</div>' +
+      '<div class="lmeta"><span class="lsrc"></span><span class="ltime"></span></div></div></div>' +
       '<p class="voice-hint" role="status" hidden></p>';
   }
 
@@ -337,7 +356,6 @@
       (resume ? '<button class="btn ghost" data-act="resume">Đọc tiếp trang ' + (last + 1) + '</button>' : '') +
       '<button class="btn ghost" data-act="bookListen">' + ICO.speak + '<span data-bl>Nghe cả sách</span></button>' +
       '<button class="btn ghost" data-act="install" ' + (deferred ? '' : 'hidden') + '>Cài lên màn hình</button></div>' +
-      '<div class="listen coverrain" role="group" aria-label="Nhạc nền">' + musRow() + '</div>' +
       '<div class="cover-foot"><p class="foot">' + S.length + ' truyện · đọc được khi không có mạng' + (installHint() ? ' · ' + installHint() : '') + '</p>' +
       '<div class="seal" aria-hidden="true"><span>Từng</span><span>Khoảnh</span><span>Khắc</span></div></div>' +
       '</article>';
@@ -619,7 +637,7 @@
       el.querySelector('.lt').textContent = on ? 'Đang nghe' : (me && !play.tts && aud.currentTime > 0 ? 'Tạm dừng' : 'Nghe bài này');
     });
     [].forEach.call(document.querySelectorAll('[data-bl]'), function (b) { b.textContent = play.book ? 'Dừng nghe' : 'Nghe cả sách'; });
-    musDuck();
+    musFollow();
   }
   aud.addEventListener('timeupdate', syncListen);
   aud.addEventListener('loadedmetadata', syncListen);
@@ -722,13 +740,17 @@
   }
 
   function musSync() {
-    [].forEach.call(document.querySelectorAll('.rbtn'), function (b) { b.setAttribute('aria-pressed', String(musOn)); });
-    [].forEach.call(document.querySelectorAll('.rvol'), function (r) { r.value = musVol; });
+    var pp = document.getElementById('muspop');
+    if (pp && !pp.hidden) pp.innerHTML = musPopHtml();
+    var on = SET.music && musFile && SET.userControl;
+    document.documentElement.setAttribute('data-musctl', on ? '1' : '0');
   }
-  /* nhạc nhỏ xuống khi đang nghe giọng đọc, để không át lời */
-  function musGain() { return musOn ? musVol / 100 * 0.9 * (play && play.playing ? 0.35 : 1) : 0; }
-  function musDuck() { if (gain && ac) gain.gain.setTargetAtTime(musGain(), ac.currentTime, 0.4); }
-  function toggleMusic(forceOn) {
+  /* mức âm của nhạc nền: nhỏ phía sau giọng đọc */
+  function musGain() { return musVol() / 100 * 0.5; }
+  function musRamp(to, sec) { if (gain && ac) gain.gain.setTargetAtTime(to, ac.currentTime, sec / 3); }
+  /* gọi ngay trong cú chạm vào nút nghe, vì trình duyệt chỉ cho phát nhạc từ một thao tác của người dùng */
+  function musPrime() {
+    if (!musAllowed()) return;
     try {
       if (!ac) {
         ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -738,28 +760,55 @@
         node.connect(gain); gain.connect(ac.destination);
       }
       if (ac.state === 'suspended') ac.resume();
-      musOn = forceOn === true ? true : !musOn;
-      if (musOn) {
-        var pr = mus.play();
-        if (pr && pr.catch) pr.catch(function () { musOn = false; musSync(); note('Chưa phát được nhạc nền'); });
-      } else {
-        setTimeout(function () { if (!musOn) mus.pause(); }, 1600);
-      }
-      gain.gain.setTargetAtTime(musGain(), ac.currentTime, 0.4);
-      musSync();
-    } catch (e) { note('Thiết bị này chưa phát được âm thanh'); }
+      clearTimeout(musTimer); musTimer = 0;
+      if (mus.paused) { var pr = mus.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      musUp = true;
+    } catch (e) {}
+  }
+  function musStop() {
+    clearTimeout(musTimer); musTimer = 0;
+    if (!musUp) return;
+    musUp = false; musRamp(0, 2);
+    setTimeout(function () { if (!musUp) mus.pause(); }, 2200);
+  }
+  /* nhạc đi theo việc nghe: có giọng đọc thì phát, hết bài hoặc dừng thì mờ dần rồi tắt */
+  function musFollow() {
+    if (play.playing || (play.book && play.id)) {
+      if (!musAllowed()) { musStop(); return; }
+      if (!musUp) musPrime();
+      clearTimeout(musTimer); musTimer = 0;
+      musRamp(musGain(), 1.5);
+    } else if (musUp && !musTimer) {
+      musTimer = setTimeout(musStop, 1200);
+    }
   }
   document.addEventListener('input', function (e) {
     if (!e.target.classList || !e.target.classList.contains('rvol')) return;
-    musVol = +e.target.value; put('tkk-mus', String(musVol));
-    if (musVol > 0 && !musOn) toggleMusic(true);
-    else musDuck();
-    musSync();
+    if (!SET.userControl) return;
+    put('tkk-mus', String(+e.target.value));
+    if (musUp) musRamp(musGain(), .4);
   });
-  /* chỉ hiện nút nhạc khi đã có file nhạc trong thư mục audio */
+  function toggleMusic() {
+    if (!SET.userControl) return;
+    var off = !musOff();
+    put('tkk-musoff', off ? '1' : '0');
+    if (off) musStop(); else if (play.playing || play.book) musFollow();
+    musSync();
+  }
+  function loadSettings(s) {
+    if (!s || typeof s.volume !== 'number') return;
+    SET = { music: s.music !== false, userControl: s.userControl !== false, volume: s.volume };
+    put('tkk-settings', JSON.stringify(SET));
+    if (!SET.music) musStop();
+    musSync();
+  }
+  /* chỉ dùng nhạc khi đã có file trong thư mục audio */
   fetch(MUS_URL, { method: 'HEAD' }).then(function (r) {
-    if (r.ok && /audio|mpeg|octet/.test(r.headers.get('content-type') || '')) document.documentElement.setAttribute('data-mus', '1');
+    if (r.ok && /audio|mpeg|octet/.test(r.headers.get('content-type') || '')) { musFile = true; musSync(); }
   }).catch(function () {});
+  loadJson('api/settings', function (d) { loadSettings(d.settings); });
+  /* rời trang hoặc khóa màn hình thì nhạc tạm dừng */
+  document.addEventListener('visibilitychange', function () { if (document.hidden) musStop(); });
 
   function closeSkin() {
     var pp = document.getElementById('skinpop'), sb = document.getElementById('skinB');
@@ -863,6 +912,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]');
     if (!e.target.closest('#skinpop') && !(b && b.getAttribute('data-act') === 'skinMenu')) closeSkin();
+    if (!e.target.closest('#muspop') && !(b && b.getAttribute('data-act') === 'musMenu')) { var mq = document.getElementById('muspop'); if (mq) mq.hidden = true; var mb = document.getElementById('musB'); if (mb) mb.setAttribute('aria-expanded', 'false'); }
     if (!b) return;
     var a = b.getAttribute('data-act');
     if (a === 'open') go(1);
@@ -896,10 +946,10 @@
     else if (a === 'task') startTask(b);
     else if (a === 'breath') startBreath(b);
     else if (a === 'save') toggleSave(b);
-    else if (a === 'listen') toggleListen(b.closest('.listen'));
-    else if (a === 'bookListen') bookListen();
+    else if (a === 'listen') { if (!play.playing) musPrime(); toggleListen(b.closest('.listen')); }
+    else if (a === 'bookListen') { if (!play.book) musPrime(); bookListen(); }
     else if (a === 'skin') { skin = b.getAttribute('data-v'); put('tkk-skin', skin); applySkin(); closeSkin(); note('Giao diện: ' + SKIN_NAME[skin]); }
-    else if (a === 'skinMenu') { var pp = document.getElementById('skinpop'); pp.hidden = !pp.hidden; b.setAttribute('aria-expanded', String(!pp.hidden)); }
+    else if (a === 'skinMenu') { var mpp = document.getElementById('muspop'); if (mpp) mpp.hidden = true; var pp = document.getElementById('skinpop'); pp.hidden = !pp.hidden; b.setAttribute('aria-expanded', String(!pp.hidden)); }
     else if (a === 'rewrite') rewrite();
     else if (a === 'penpref') {
       penPref = b.getAttribute('data-v'); put('tkk-pen', penPref);
@@ -911,6 +961,7 @@
     else if (a === 'shSave') saveCard();
     else if (a === 'shClose') document.getElementById('sheet').hidden = true;
     else if (a === 'music') toggleMusic();
+    else if (a === 'musMenu') { var mp = document.getElementById('muspop'); mp.hidden = !mp.hidden; b.setAttribute('aria-expanded', String(!mp.hidden)); if (!mp.hidden) { mp.innerHTML = musPopHtml(); closeSkin(); } }
     else if (a === 'reload') location.reload();
     else if (a === 'install' && deferred) {
       deferred.prompt();

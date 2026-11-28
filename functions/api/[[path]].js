@@ -4,10 +4,11 @@
      GET  /api/audio-list        danh sách bài đã có thu âm
      GET  /api/audio/<id>        file thu âm (hỗ trợ tua)
      GET  /api/chiem-nghiem      các điều chiêm nghiệm chung do admin thêm
+     GET  /api/settings          cài đặt chung (nhạc nền): bật/tắt, người đọc có được chỉnh không, âm lượng mặc định
      GET  /api/stories           danh sách truyện do admin sửa (null nếu chưa sửa lần nào, khi đó dùng bản trong sách)
    Chỉ admin (cần đăng nhập bằng mật khẩu):
      POST /api/login, POST /api/logout, GET /api/me
-     PUT/DELETE /api/audio/<id>, PUT /api/chiem-nghiem, PUT /api/stories */
+     PUT/DELETE /api/audio/<id>, PUT /api/chiem-nghiem, PUT /api/stories, PUT /api/settings */
 
 var MAX_AUDIO = 24 * 1024 * 1024;     /* KV cho tối đa 25 MiB mỗi giá trị */
 var SESSION_SECONDS = 8 * 3600;
@@ -98,6 +99,13 @@ function cleanStories(list) {
     out.push(o);
   }
   return out;
+}
+
+function cleanSettings(o) {
+  if (!o || typeof o !== 'object') return null;
+  var v = Math.round(Number(o.volume));
+  if (!(v >= 0 && v <= 100)) return null;
+  return { music: o.music !== false, userControl: o.userControl !== false, volume: v };
 }
 
 export async function onRequest(context) {
@@ -209,6 +217,24 @@ export async function onRequest(context) {
       if (!clean) return json({ error: 'bad-data' }, 400);
       await env.STORE.put(dkey, JSON.stringify({ sections: clean }));
       return json({ ok: true, count: clean.length });
+    }
+    return json({ error: 'method' }, 405);
+  }
+
+  if (path === 'settings') {
+    var setKey = 'data:settings';
+    if (method === 'GET') {
+      var setText = await env.STORE.get(setKey, Object.assign({ type: 'text' }, cacheOpt));
+      return new Response(setText || '{"settings":null}', { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
+    }
+    if (method === 'PUT') {
+      if (!(await isAdmin(req, env))) return json({ error: 'unauthorized' }, 401);
+      var setBody;
+      try { setBody = await req.json(); } catch (e) { return json({ error: 'bad-request' }, 400); }
+      var setClean = cleanSettings(setBody && setBody.settings);
+      if (!setClean) return json({ error: 'bad-data' }, 400);
+      await env.STORE.put(setKey, JSON.stringify({ settings: setClean }));
+      return json({ ok: true });
     }
     return json({ error: 'method' }, 405);
   }

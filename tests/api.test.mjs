@@ -66,6 +66,14 @@ test('truyện: chưa sửa thì null, lưu và làm sạch, từ chối dữ li
   assert.equal((await (await call('stories?fresh=1')).json()).stories[0].kind, undefined);
   assert.equal((await call('stories', { method: 'PUT', body: '{}' })).status, 401);
 });
+test('cài đặt nhạc nền: mặc định null, lưu được, từ chối sai', async () => {
+  assert.equal((await (await call('settings')).json()).settings, null);
+  const put = (x, h = { cookie }) => call('settings', { method: 'PUT', headers: h, body: JSON.stringify({ settings: x }) });
+  assert.equal((await put({ music: true, userControl: false, volume: 40 })).status, 200);
+  assert.deepEqual((await (await call('settings?fresh=1')).json()).settings, { music: true, userControl: false, volume: 40 });
+  assert.equal((await put({ music: true, userControl: true, volume: 400 })).status, 400);
+  assert.equal((await put({ music: true, userControl: true, volume: 30 }, {})).status, 401);
+});
 test('worker: /api đi vào API, còn lại trả file tĩnh', async () => {
   assert.equal((await worker.fetch(new Request('https://x.test/api/me'), env, {})).status, 200);
   assert.equal(await (await worker.fetch(new Request('https://x.test/admin'), env, {})).text(), 'tinh');

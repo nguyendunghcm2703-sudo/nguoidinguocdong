@@ -31,6 +31,7 @@
     <div class="pills" role="tablist" aria-label="Quản trị">
       <button class="pill" role="tab" data-tab="rec" aria-selected="true">Thu âm</button>
       <button class="pill" role="tab" data-tab="st" aria-selected="false">Truyện</button>
+      <button class="pill" role="tab" data-tab="set" aria-selected="false">Cài đặt</button>
       <button class="pill" role="tab" data-tab="cn" aria-selected="false">Chiêm nghiệm chung</button>
     </div>
 
@@ -74,6 +75,20 @@
       <div id="stList"></div>
     </div>
 
+    <div id="tabSet" class="page" hidden>
+      <p class="kick">Cài đặt</p>
+      <h1 class="h-story">Nhạc nền</h1>
+      <p class="lead">Nhạc nền chỉ phát khi người đọc bấm nghe, và dừng khi hết bài đọc. File nhạc đặt ở public/audio/nhac-nen.mp3.</p>
+      <form id="setForm" class="tam-form">
+        <label class="adm-chk"><input type="checkbox" id="setMusic"> Bật nhạc nền cho mọi người đọc</label>
+        <label class="adm-chk"><input type="checkbox" id="setCtl"> Cho người đọc bật/tắt nhạc nền và chỉnh âm lượng</label>
+        <label class="h2" for="setVol">Âm lượng mặc định: <span id="setVolV">35</span>%</label>
+        <input id="setVol" type="range" min="0" max="100" step="5" value="35">
+        <p class="src">Khi tắt ô thứ hai, nút nhạc nền không hiện cho người đọc; nhạc cứ chạy theo việc đọc ở âm lượng mặc định. Thay đổi đến người đọc sau tối đa khoảng một phút.</p>
+        <div class="btns"><button class="btn" type="submit" id="setSave">Lưu cài đặt</button></div>
+      </form>
+    </div>
+
     <div id="tabCn" class="page" hidden>
       <p class="kick">Chiêm nghiệm chung</p>
       <h1 class="h-story">Điều chiêm nghiệm cho mọi người</h1>
@@ -84,11 +99,12 @@
         <textarea id="cnText" rows="7" required></textarea>
         <div class="btns"><button class="btn" type="submit" id="cnSave">Thêm điều này</button><button class="btn ghost" type="button" id="cnCancel" hidden>Hủy sửa</button></div>
       </form>
-      <h2 class="h2">Đã thêm từ trang này</h2>
+      <h2 class="h2">Đã lưu trên máy chủ (thêm mới hoặc bản sửa)</h2>
       <div id="cnList"></div>
       <h2 class="h2">Có sẵn trong sách</h2>
       <div id="cnBase"></div>
-      <p class="src">Các điều có sẵn nằm trong file public/js/chiem-nghiem.js, sửa ở đó. Các điều thêm ở đây lưu trên Cloudflare KV và hiện cho người đọc ở lần mở sách kế tiếp (tối đa khoảng một phút).</p>
+      <p class="src" id="cnRev"></p>
+      <p class="src">Bấm Sửa ở một điều có sẵn để thay nội dung: bản sửa lưu trên Cloudflare KV và thay đúng điều đó cho người đọc (xóa bản sửa ở mục trên để trở về nội dung trong file public/js/chiem-nghiem.js). Các điều thêm ở đây hiện cho người đọc ở lần mở sách kế tiếp (tối đa khoảng một phút).</p>
     </div>
   </section>
 

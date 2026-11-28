@@ -485,7 +485,10 @@ html[data-skin="sang"] .seal, html[data-skin="toi"] .seal { display: none; }
 
 
 /* ---------- nhạc nền cạnh nút nghe, khay giao diện ---------- */
-html:not([data-mus="1"]) .rain, html:not([data-mus="1"]) .coverrain { display: none; }
+#musB { display: none; }
+html[data-musctl="1"] #musB { display: grid; }
+.muspop { right: 54px; min-width: 14rem; }
+.mus-note { margin: 4px 6px 2px; font-size: .78rem; color: var(--mut); }
 .rain { flex: none; display: flex; align-items: center; gap: .5rem; width: 100%; padding-top: .45rem; margin-top: .1rem; border-top: 1px dashed var(--ln); }
 .listen { flex-wrap: wrap; }
 .listen .lmid { flex: 1 1 8rem; }
@@ -552,3 +555,6 @@ html:not([data-mus="1"]) .rain, html:not([data-mus="1"]) .coverrain { display: n
   .strip { margin: 20px 0; }
   .mtab { max-width: 22rem; min-height: 52px; font-size: 1.05rem; }
 }
+
+.adm-chk { display: flex; align-items: center; gap: .6rem; margin: .5rem 0; font-size: 1.05rem; }
+.adm-chk input { width: 1.2rem; height: 1.2rem; }

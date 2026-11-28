@@ -62,7 +62,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin === self.location.origin && /\/api\//.test(url.pathname)) {
     /* chỉ lưu danh sách bài, truyện và chiêm nghiệm chung để đọc khi mất mạng; âm thanh và đăng nhập đi thẳng ra mạng */
-    if (/\/api\/(audio-list|chiem-nghiem|stories)$/.test(url.pathname)) e.respondWith(networkFirst(req));
+    if (/\/api\/(audio-list|chiem-nghiem|stories|settings)$/.test(url.pathname)) e.respondWith(networkFirst(req));
     return;
   }
   /* nhạc nền đi thẳng ra mạng: tệp lớn và trình duyệt cần tua theo từng đoạn */

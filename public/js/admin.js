@@ -31,7 +31,7 @@
   /* ---------- danh sách bài ---------- */
   function items() {
     var out = S.map(function (s) { return { id: s.id, title: s.title, group: 'Truyện', chunks: [s.title].concat(s.paras, [s.proverb.text]) }; });
-    BASE.concat(remote).forEach(function (r, k) {
+    mergedCn().forEach(function (r, k) {
       out.push({ id: 'r-' + rid(r, k), title: r.title, group: 'Chiêm nghiệm', chunks: [r.title].concat(r.paras) });
     });
     return out;
@@ -176,18 +176,38 @@
   $('recClose').addEventListener('click', closeRec);
 
   /* ---------- chiêm nghiệm chung ---------- */
+  /* bản trên máy chủ cùng id hoặc cùng tiêu đề với mục có sẵn thì thay mục đó (giống cách sách hiển thị) */
+  function baseAt(x) {
+    for (var k = 0; k < BASE.length; k++) if (rid(BASE[k], k) === x.id) return k;
+    for (var m = 0; m < BASE.length; m++) if (BASE[m].title === x.title) return m;
+    return -1;
+  }
+  function mergedCn() {
+    var out = BASE.slice(), extra = [];
+    remote.forEach(function (x) {
+      var at = baseAt(x);
+      if (at >= 0) out[at] = { id: rid(BASE[at], at), title: x.title, paras: x.paras }; else extra.push(x);
+    });
+    return out.concat(extra);
+  }
+  var editingBase = null;
   function renderCn() {
+    $('cnRev').textContent = 'File nội dung có sẵn đang tải: bản ' + ((window.CHIEM_NGHIEM && window.CHIEM_NGHIEM.rev) || 'cũ (chưa có số bản)') + '. Bản mới nhất là 28-11-b.';
     $('cnList').innerHTML = remote.length ? remote.map(function (r, k) {
       return '<div class="adm-cn"><b>' + esc(r.title) + '</b><p>' + esc(r.paras[0]).slice(0, 140) + (r.paras[0].length > 140 ? '…' : '') + '</p>' +
         '<span class="ops"><button class="mini" data-a="edit" data-k="' + k + '">Sửa</button><button class="mini" data-a="up" data-k="' + k + '">Lên</button><button class="mini" data-a="cdel" data-k="' + k + '">Xóa</button></span></div>';
     }).join('') : '<p class="empty">Chưa có điều nào được thêm từ trang này.</p>';
-    $('cnBase').innerHTML = BASE.map(function (r) { return '<div class="adm-cn"><b>' + esc(r.title) + '</b></div>'; }).join('');
+    $('cnBase').innerHTML = BASE.map(function (r, k) {
+      var over = remote.some(function (x) { return baseAt(x) === k; });
+      return '<div class="adm-cn"><b>' + esc(r.title) + '</b>' + (over ? '<p>Đang dùng bản đã sửa trên máy chủ.</p>' : '') +
+        '<span class="ops"><button class="mini" data-a="bedit" data-k="' + k + '">Sửa</button></span></div>';
+    }).join('');
   }
   function saveRemote() {
     return api('chiem-nghiem', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sections: remote }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
-  function resetCn() { editing = null; $('cnTitle').value = ''; $('cnText').value = ''; $('cnSave').textContent = 'Thêm điều này'; $('cnCancel').hidden = true; }
+  function resetCn() { editing = null; editingBase = null; $('cnTitle').value = ''; $('cnText').value = ''; $('cnSave').textContent = 'Thêm điều này'; $('cnCancel').hidden = true; }
   $('cnForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var title = $('cnTitle').value.trim();
@@ -195,7 +215,11 @@
     if (!title || !paras.length) { note('Cần có tiêu đề và nội dung'); return; }
     var before = remote.slice();
     if (editing !== null) remote[editing] = { id: remote[editing].id, title: title, paras: paras };
-    else {
+    else if (editingBase !== null) {
+      var bid = rid(BASE[editingBase], editingBase), at = -1;
+      remote.forEach(function (x, q) { if (baseAt(x) === editingBase) at = q; });
+      if (at >= 0) remote[at] = { id: remote[at].id, title: title, paras: paras }; else remote.push({ id: bid, title: title, paras: paras });
+    } else {
       var taken = BASE.map(rid).concat(remote.map(function (r) { return r.id; }));
       var id = (slug(title).slice(0, 40) || 'dieu') + '-' + Math.random().toString(36).slice(2, 6);
       while (taken.indexOf(id) >= 0) id += 'x';
@@ -205,6 +229,13 @@
       .catch(function () { remote = before; note('Không lưu được. Kiểm tra đăng nhập và mạng.'); });
   });
   $('cnCancel').addEventListener('click', resetCn);
+  $('cnBase').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a="bedit"]'); if (!b) return;
+    var k = parseInt(b.getAttribute('data-k'), 10), cur = mergedCn()[k];
+    resetCn(); editingBase = k;
+    $('cnTitle').value = cur.title; $('cnText').value = cur.paras.join('\n\n');
+    $('cnSave').textContent = 'Lưu bản sửa'; $('cnCancel').hidden = false; $('cnForm').scrollIntoView({ behavior: 'smooth' }); $('cnTitle').focus();
+  });
   $('cnList').addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return;
     var k = parseInt(b.getAttribute('data-k'), 10), a = b.getAttribute('data-a'), before = remote.slice();
@@ -220,6 +251,7 @@
         return;
       }
       remote.splice(k, 1);
+      if (editing !== null) resetCn();
     } else return;
     saveRemote().then(function () { renderCn(); renderRec(); }).catch(function () { remote = before; renderCn(); note('Không lưu được.'); });
   });
@@ -310,11 +342,29 @@
     }).catch(function () { S = before; stRemote = was; renderSt(); note('Không lưu được.'); });
   });
 
+  /* ---------- cài đặt nhạc nền ---------- */
+  $('setVol').addEventListener('input', function () { $('setVolV').textContent = $('setVol').value; });
+  function loadSet() {
+    return api('settings?fresh=1').then(function (r) { return r.ok ? r.json() : { settings: null }; }).then(function (d) {
+      var s = d.settings || { music: true, userControl: true, volume: 35 };
+      $('setMusic').checked = s.music !== false; $('setCtl').checked = s.userControl !== false;
+      $('setVol').value = s.volume; $('setVolV').textContent = s.volume;
+    });
+  }
+  $('setForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = { music: $('setMusic').checked, userControl: $('setCtl').checked, volume: +$('setVol').value };
+    api('settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ settings: s }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); note('Đã lưu cài đặt'); })
+      .catch(function () { note('Không lưu được. Kiểm tra đăng nhập và mạng.'); });
+  });
+
   /* ---------- đăng nhập và khởi động ---------- */
   function showPanel() {
     $('login').hidden = true; $('panel').hidden = false; $('logout').hidden = false;
     Promise.all([
       loadAudio(),
+      loadSet(),
       api('stories?fresh=1').then(function (r) { return r.ok ? r.json() : { stories: null }; }).then(function (d) {
         if (Array.isArray(d.stories) && d.stories.length) { S = d.stories; stRemote = true; }
         renderSt(); renderRec();
@@ -339,7 +389,7 @@
     b.addEventListener('click', function () {
       var t = b.getAttribute('data-tab');
       [].forEach.call(document.querySelectorAll('[data-tab]'), function (x) { x.setAttribute('aria-selected', String(x === b)); });
-      $('tabRec').hidden = t !== 'rec'; $('tabSt').hidden = t !== 'st'; $('tabCn').hidden = t !== 'cn';
+      $('tabRec').hidden = t !== 'rec'; $('tabSt').hidden = t !== 'st'; $('tabCn').hidden = t !== 'cn'; $('tabSet').hidden = t !== 'set';
     });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('rec').hidden) closeRec(); });
