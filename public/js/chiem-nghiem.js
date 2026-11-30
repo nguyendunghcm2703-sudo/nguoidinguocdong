@@ -41,7 +41,16 @@ window.CHIEM_NGHIEM = {
         'Trí tuệ không được đo bằng việc ta có thể bảo vệ quan điểm của mình mạnh mẽ đến đâu, mà bằng khả năng nhận ra giới hạn trong hiểu biết của bản thân. Người càng hiểu biết càng biết lắng nghe, càng trưởng thành càng biết hoài nghi những điều mình từng cho là hiển nhiên. Họ không xem việc thừa nhận sai lầm là yếu đuối, mà hiểu rằng thay đổi suy nghĩ trước một sự thật đúng đắn chính là biểu hiện của sự tiến bộ.',
         'Sự thật không phụ thuộc vào điều ta muốn tin, cũng không thay đổi chỉ vì ta cố bảo vệ một quan điểm. Vì thế, hãy giữ cho mình một tâm trí cởi mở, một cái nhìn đa chiều và sự tỉnh táo trước mọi kết luận. Đừng chỉ lắng nghe để tìm lý do phản bác, hãy lắng nghe để thực sự hiểu; đừng chỉ tìm kiếm những điều chứng minh mình đúng, hãy sẵn sàng đối diện với những điều cho thấy mình đã sai. Bởi người khôn ngoan không phải là người luôn có câu trả lời, mà là người luôn đủ khiêm nhường để tiếp tục tìm kiếm sự thật.'
       ]
-    }
+    },
+     {
+  id: 'tron-ven-trong-tung-khoanh-khac',
+  title: 'Trọn vẹn trong từng khoảnh khắc hiện tại',
+  paras: [
+    'Ở đời, có lẽ điều chắc chắn duy nhất là chẳng có gì thực sự chắc chắn. Những điều ta nghĩ sẽ còn mãi có thể đổi thay, những cuộc gặp gỡ tưởng như bình thường đôi khi lại trở thành kỷ niệm, và những cơ hội hôm nay chưa chắc ngày mai vẫn còn nguyên vẹn. Cuộc sống vốn không vận hành theo những dự định hay mong đợi của con người, bởi chẳng ai có thể biết trước điều gì đang chờ mình ở phía trước.',
+    'Vì thế, đừng quá dễ dàng nói rằng để ngày mai rồi tính, khi có những điều hôm nay ta hoàn toàn có thể làm. Nếu có điều muốn nói, hãy chân thành bày tỏ; nếu có người cần quan tâm, hãy dành cho họ sự quan tâm; nếu có điều tốt đẹp muốn trao đi, đừng ngần ngại trao đi khi còn có thể. Đừng để sự ngại ngần, những bận tâm vụn vặt hay suy nghĩ rằng vẫn còn nhiều thời gian khiến ta bỏ lỡ những điều vốn không dễ có lần thứ hai. Bởi không phải mọi cuộc gặp gỡ đều có một lần hẹn lại, không phải mọi cơ hội đều chờ ta sẵn sàng.',
+    'Hãy sống như thể mỗi ngày đều là một ngày cuối cùng, không phải để vội vàng hay lo âu, mà để biết trân trọng hơn những gì mình đang có. Hãy dành thời gian cho người mình thương quý, chân thành trong từng lời nói, tận tâm với những việc mình làm và đừng xem những điều bình dị là hiển nhiên. Bởi cuộc đời không hứa trước với ta về ngày mai, nhưng mỗi ngày đang có đều là một cơ hội để sống tốt hơn, yêu thương nhiều hơn và trao đi nhiều điều ý nghĩa hơn. Đừng đợi đến khi một điều trở thành ký ức mới nhận ra nó từng quý giá đến nhường nào.'
+  ]
+}
   ],
   closing: {
     label: 'Một câu kết cho cả bốn điều',
