@@ -559,3 +559,5 @@ html[data-novol="1"] .rvol { display: none; }
 
 .adm-chk { display: flex; align-items: center; gap: .6rem; margin: .5rem 0; font-size: 1.05rem; }
 .adm-chk input { width: 1.2rem; height: 1.2rem; }
+
+.refl-all { margin: .2rem 0 .6rem; }

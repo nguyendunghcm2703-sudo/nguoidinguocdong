@@ -523,6 +523,7 @@
       '<p class="kick">Chiêm nghiệm</p>' +
       '<h1 class="h-story">Những điều chiêm nghiệm về cuộc đời</h1>' +
       '<p class="lead">Khi ta nhận ra những điều mình từng ngộ nhận</p>' +
+      (reflTab === 'common' && R.length ? '<div class="btns refl-all"><button class="btn ghost" data-act="reflListen">' + ICO.speak + '<span data-bl data-lab="Nghe tất cả">Nghe tất cả</span></button></div>' : '') +
       '<div class="pills" role="tablist" aria-label="Loại chiêm nghiệm">' +
       '<button class="pill" role="tab" data-act="reflTab" data-tab="common" aria-selected="' + (reflTab === 'common') + '">Chung</button>' +
       '<button class="pill" role="tab" data-act="reflTab" data-tab="own" aria-selected="' + (reflTab === 'own') + '">Của bạn</button></div>' +
@@ -639,7 +640,7 @@
       el.querySelector('.ltime').textContent = t;
       el.querySelector('.lt').textContent = on ? 'Đang nghe' : (me && !play.tts && aud.currentTime > 0 ? 'Tạm dừng' : 'Nghe bài này');
     });
-    [].forEach.call(document.querySelectorAll('[data-bl]'), function (b) { b.textContent = play.book ? 'Dừng nghe' : 'Nghe cả sách'; });
+    [].forEach.call(document.querySelectorAll('[data-bl]'), function (b) { b.textContent = play.book ? 'Dừng nghe' : (b.getAttribute('data-lab') || 'Nghe cả sách'); });
     musFollow();
   }
   aud.addEventListener('timeupdate', syncListen);
@@ -734,6 +735,23 @@
     if (n !== i || view !== 'book') { keepPlay = true; go(n, 'next'); keepPlay = false; }
     play.book = true;
     startItem(S[n - FIRST].id, bookNext);
+  }
+  /* nghe tất cả các điều chiêm nghiệm chung, tự sang điều kế tiếp */
+  function reflListen() {
+    if (play.book) { stopPlay(); return; }
+    stopPlay();
+    if (!R.length) return;
+    keepPlay = true; showRefl(0, 'next'); keepPlay = false;
+    play.book = true;
+    startItem('r-' + rid(R[0], 0), reflNext(0));
+  }
+  function reflNext(k) {
+    return function () {
+      if (!play.book) return;
+      keepPlay = true;
+      if (k + 1 < R.length) { showRefl(k + 1, 'next'); keepPlay = false; startItem('r-' + rid(R[k + 1], k + 1), reflNext(k + 1)); }
+      else { play.book = false; showReflList('next', 'common'); keepPlay = false; play.playing = false; syncListen(); }
+    };
   }
   function bookNext() {
     if (!play.book) return;
@@ -951,6 +969,7 @@
     else if (a === 'save') toggleSave(b);
     else if (a === 'listen') { if (!play.playing) musPrime(); toggleListen(b.closest('.listen')); }
     else if (a === 'bookListen') { if (!play.book) musPrime(); bookListen(); }
+    else if (a === 'reflListen') { if (!play.book) musPrime(); reflListen(); }
     else if (a === 'skin') { skin = b.getAttribute('data-v'); put('tkk-skin', skin); applySkin(); closeSkin(); note('Giao diện: ' + SKIN_NAME[skin]); }
     else if (a === 'skinMenu') { var mpp = document.getElementById('muspop'); if (mpp) mpp.hidden = true; var pp = document.getElementById('skinpop'); pp.hidden = !pp.hidden; b.setAttribute('aria-expanded', String(!pp.hidden)); }
     else if (a === 'rewrite') rewrite();
