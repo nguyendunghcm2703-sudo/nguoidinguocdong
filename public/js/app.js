@@ -55,7 +55,10 @@
   var prevB = document.getElementById('prev');
   var nextB = document.getElementById('next');
   var noteEl = document.getElementById('note');
-  var ac, gain, musUp = false, musTimer = 0;
+  var musUp = false, musTimer = 0, musFade = 0, volOK = true;
+  /* iPhone không cho chỉnh âm lượng của thẻ audio: ở đó nhạc chỉ bật hoặc tắt */
+  try { var vt = new Audio(); vt.volume = 0.5; volOK = vt.volume === 0.5; } catch (e) { volOK = false; }
+  if (!volOK) document.documentElement.setAttribute('data-novol', '1');
   /* cài đặt chung do admin đặt; người đọc chỉ được chỉnh khi admin cho phép */
   var SET = { music: true, userControl: true, volume: 35 };
   try { var sc = JSON.parse(localStorage.getItem('tkk-settings') || 'null'); if (sc && typeof sc.volume === 'number') SET = sc; } catch (e) {}
@@ -746,22 +749,24 @@
     document.documentElement.setAttribute('data-musctl', on ? '1' : '0');
   }
   /* mức âm của nhạc nền: nhỏ phía sau giọng đọc */
-  function musGain() { return musVol() / 100 * 0.5; }
-  function musRamp(to, sec) { if (gain && ac) gain.gain.setTargetAtTime(to, ac.currentTime, sec / 3); }
+  function musGain() { return volOK ? musVol() / 100 * 0.5 : 1; }
+  function musRamp(to, sec) {
+    clearInterval(musFade);
+    if (!volOK) return;
+    var from = mus.volume, steps = Math.max(1, Math.round(sec * 20)), n = 0;
+    if (Math.abs(to - from) < 0.005) { mus.volume = to; return; }
+    musFade = setInterval(function () {
+      n++; mus.volume = Math.max(0, Math.min(1, from + (to - from) * n / steps));
+      if (n >= steps) clearInterval(musFade);
+    }, 50);
+  }
   /* gọi ngay trong cú chạm vào nút nghe, vì trình duyệt chỉ cho phát nhạc từ một thao tác của người dùng */
   function musPrime() {
     if (!musAllowed()) return;
     try {
-      if (!ac) {
-        ac = new (window.AudioContext || window.webkitAudioContext)();
-        mus.src = MUS_URL;
-        var node = ac.createMediaElementSource(mus);
-        gain = ac.createGain(); gain.gain.value = 0;
-        node.connect(gain); gain.connect(ac.destination);
-      }
-      if (ac.state === 'suspended') ac.resume();
+      if (!mus.src) mus.src = MUS_URL;
       clearTimeout(musTimer); musTimer = 0;
-      if (mus.paused) { var pr = mus.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (mus.paused) { if (volOK) mus.volume = 0; var pr = mus.play(); if (pr && pr.catch) pr.catch(function () {}); }
       musUp = true;
     } catch (e) {}
   }
@@ -769,7 +774,7 @@
     clearTimeout(musTimer); musTimer = 0;
     if (!musUp) return;
     musUp = false; musRamp(0, 2);
-    setTimeout(function () { if (!musUp) mus.pause(); }, 2200);
+    setTimeout(function () { if (!musUp) mus.pause(); }, volOK ? 2200 : 0);
   }
   /* nhạc đi theo việc nghe: có giọng đọc thì phát, hết bài hoặc dừng thì mờ dần rồi tắt */
   function musFollow() {
@@ -807,8 +812,6 @@
     if (r.ok && /audio|mpeg|octet/.test(r.headers.get('content-type') || '')) { musFile = true; musSync(); }
   }).catch(function () {});
   loadJson('api/settings', function (d) { loadSettings(d.settings); });
-  /* rời trang hoặc khóa màn hình thì nhạc tạm dừng */
-  document.addEventListener('visibilitychange', function () { if (document.hidden) musStop(); });
 
   function closeSkin() {
     var pp = document.getElementById('skinpop'), sb = document.getElementById('skinB');
