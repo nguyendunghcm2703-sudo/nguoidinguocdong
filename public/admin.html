@@ -38,7 +38,7 @@
     <div id="tabRec" class="page">
       <p class="kick">Thu âm</p>
       <h1 class="h-story">Giọng đọc cho từng bài</h1>
-      <p class="lead">Bài nào đã thu thì người đọc nghe giọng của bạn. Bài chưa thu vẫn dùng giọng máy.</p>
+      <p class="lead">Người đọc chỉ nghe được bài đã thu. Khi lưu, giọng của bạn được trộn sẵn với nhạc nền thành một file duy nhất.</p>
       <div id="recList"></div>
     </div>
 
@@ -78,14 +78,13 @@
     <div id="tabSet" class="page" hidden>
       <p class="kick">Cài đặt</p>
       <h1 class="h-story">Nhạc nền</h1>
-      <p class="lead">Nhạc nền chỉ phát khi người đọc bấm nghe, và dừng khi hết bài đọc. File nhạc đặt ở public/audio/nhac-nen.mp3.</p>
+      <p class="lead">Nhạc nền được trộn vào bản thu lúc lưu. File nhạc đặt ở public/audio/nhac-nen.mp3.</p>
       <form id="setForm" class="tam-form">
-        <label class="adm-chk"><input type="checkbox" id="setMusic"> Bật nhạc nền cho mọi người đọc</label>
-        <label class="adm-chk"><input type="checkbox" id="setCtl"> Cho người đọc bật/tắt nhạc nền và chỉnh âm lượng</label>
-        <label class="h2" for="setVol">Âm lượng nhạc nền cho cả app: <span id="setVolV">35</span>%</label>
+        <label class="h2" for="setVol">Mức nhạc nền mặc định khi trộn: <span id="setVolV">35</span>%</label>
         <input id="setVol" type="range" min="0" max="100" step="5" value="35">
-        <p class="src">Khi tắt ô thứ hai, nút nhạc nền không hiện cho người đọc; nhạc cứ chạy theo việc đọc ở âm lượng mặc định. Thay đổi đến người đọc sau tối đa khoảng một phút.</p>
-        <div class="btns"><button class="btn" type="submit" id="setSave">Lưu cài đặt</button></div>
+        <p class="src">Mức này áp dụng cho các bài thu mới. Đổi mức rồi bấm "Trộn lại tất cả" để áp dụng cho các bài đã thu, không cần thu lại (cần có bản gốc).</p>
+        <div class="btns"><button class="btn" type="submit" id="setSave">Lưu mức mặc định</button><button class="btn ghost" type="button" id="setRemix">Trộn lại tất cả</button></div>
+        <p class="voice-hint" id="setMsg" role="status" hidden></p>
       </form>
     </div>
 
@@ -117,11 +116,16 @@
     <div class="adm-script" id="recScript" tabindex="0"></div>
     <div class="adm-meter" aria-hidden="true"><i id="recLevel"></i></div>
     <p class="adm-time" id="recTime" role="status">0:00</p>
+    <div id="recMixBox" hidden>
+      <label class="h2" for="recMix">Mức nhạc nền: <span id="recMixV">35</span>%</label>
+      <input id="recMix" type="range" min="0" max="100" step="5" value="35">
+    </div>
     <audio id="recPlayer" controls hidden></audio>
     <p class="voice-hint" id="recMsg" role="status" hidden></p>
     <div class="btns">
       <button class="btn" id="recStart">Bắt đầu thu</button>
       <button class="btn" id="recStop" hidden>Dừng</button>
+      <button class="btn ghost" id="recPrev" hidden>Nghe thử bản trộn</button>
       <button class="btn" id="recSave" hidden>Lưu bài này</button>
       <button class="btn ghost" id="recAgain" hidden>Thu lại</button>
       <button class="btn ghost" id="recClose">Đóng</button>

@@ -78,3 +78,14 @@ test('worker: /api đi vào API, còn lại trả file tĩnh', async () => {
   assert.equal((await worker.fetch(new Request('https://x.test/api/me'), env, {})).status, 200);
   assert.equal(await (await worker.fetch(new Request('https://x.test/admin'), env, {})).text(), 'tinh');
 });
+
+test('bản gốc chưa trộn: chỉ admin đọc/ghi và bị xóa cùng bản trộn', async () => {
+  assert.equal((await call('audio/s05?raw=1')).status, 401);
+  assert.equal((await call('audio/s05?raw=1', { method: 'PUT', headers: { 'content-type': 'audio/webm' }, body: new Uint8Array([1]) })).status, 401);
+  assert.equal((await call('audio/s05?raw=1', { method: 'PUT', headers: { cookie, 'content-type': 'audio/webm' }, body: new Uint8Array([7, 8, 9]) })).status, 200);
+  assert.equal((await (await call('audio/s05?raw=1', { headers: { cookie } })).arrayBuffer()).byteLength, 3);
+  assert.equal((await call('audio/s05')).status, 404);
+  await call('audio/s05', { method: 'PUT', headers: { cookie, 'content-type': 'audio/wav' }, body: new Uint8Array([1, 2]) });
+  assert.equal((await call('audio/s05', { method: 'DELETE', headers: { cookie } })).status, 200);
+  assert.equal((await call('audio/s05?raw=1', { headers: { cookie } })).status, 404);
+});

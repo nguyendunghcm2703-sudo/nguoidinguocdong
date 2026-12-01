@@ -45,7 +45,7 @@
       html += '<div class="adm-row"><span class="t">' + esc(it.title) + '</span>' +
         '<span class="st' + (has ? ' ok' : '') + '">' + (has ? 'Đã có thu' : 'Chưa thu') + '</span>' +
         '<span class="ops"><button class="mini" data-a="rec" data-id="' + it.id + '">' + (has ? 'Thu lại' : 'Thu âm') + '</button>' +
-        (has ? '<button class="mini" data-a="play" data-id="' + it.id + '">' + (playing === it.id ? 'Dừng' : 'Nghe') + '</button>' +
+        (has ? '<button class="mini" data-a="remix" data-id="' + it.id + '">Trộn lại</button><button class="mini" data-a="play" data-id="' + it.id + '">' + (playing === it.id ? 'Dừng' : 'Nghe') + '</button>' +
           '<button class="mini" data-a="del" data-id="' + it.id + '">Xóa</button>' : '') + '</span></div>';
     });
     $('recList').innerHTML = html;
@@ -58,6 +58,7 @@
     var b = e.target.closest('[data-a]'); if (!b) return;
     var id = b.getAttribute('data-id'), a = b.getAttribute('data-a');
     if (a === 'rec') openRec(id);
+    else if (a === 'remix') { remixOne(id, b); }
     else if (a === 'play') {
       if (playing === id) { player.pause(); playing = null; renderRec(); return; }
       playing = id; player.src = 'api/audio/' + id + '?v=' + AUD[id]; player.play().catch(function () {});
@@ -82,6 +83,8 @@
     $('recStart').hidden = state !== 'idle';
     $('recStop').hidden = state !== 'rec';
     $('recSave').hidden = state !== 'review';
+    $('recPrev').hidden = state !== 'review';
+    $('recMixBox').hidden = state !== 'review';
     $('recAgain').hidden = state !== 'review';
     $('recPlayer').hidden = state !== 'review';
     $('rec').classList.toggle('adm-recording', state === 'rec');
@@ -89,7 +92,8 @@
   function openRec(id) {
     var it = items().filter(function (x) { return x.id === id; })[0]; if (!it) return;
     if (playing) { player.pause(); playing = null; renderRec(); }
-    rec.id = id; rec.blob = null; recMsg('');
+    rec.id = id; rec.blob = null; rec.mixed = null; recMsg('');
+    $('recMix').value = setVolume; $('recMixV').textContent = setVolume;
     $('recTitle').textContent = it.title;
     $('recScript').innerHTML = it.chunks.slice(1).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
     $('recTime').textContent = '0:00'; $('recLevel').style.width = '0';
@@ -156,22 +160,123 @@
         : 'Không mở được micro. Kiểm tra micro đã cắm và không bị ứng dụng khác chiếm.');
     });
   }
+  /* ---------- trộn nhạc nền vào giọng đọc (chạy ngay trên máy admin) ---------- */
+  var MUSIC_URL = 'audio/nhac-nen.mp3', setVolume = 35;
+  function decode(ac, buf) {
+    return new Promise(function (ok, fail) { var r = ac.decodeAudioData(buf, ok, fail); if (r && r.then) r.then(ok, fail); });
+  }
+  function wavOf(data, rate) {
+    var n = data.length, out = new DataView(new ArrayBuffer(44 + n * 2));
+    function str(o, t) { for (var k = 0; k < t.length; k++) out.setUint8(o + k, t.charCodeAt(k)); }
+    str(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+    out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+    out.setUint32(24, rate, true); out.setUint32(28, rate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+    str(36, 'data'); out.setUint32(40, n * 2, true);
+    for (var k = 0; k < n; k++) { var v = Math.max(-1, Math.min(1, data[k])); out.setInt16(44 + k * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
+    return new Blob([out], { type: 'audio/wav' });
+  }
+  function renderMix(voiceBuf, musicBuf, level, rate) {
+    var lead = 1.5, tail = 3, dur = lead + voiceBuf.duration + tail;
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var off = new OAC(1, Math.ceil(dur * rate), rate);
+    var peak = 0, ch = voiceBuf.getChannelData(0);
+    for (var k = 0; k < ch.length; k += 4) { var a = Math.abs(ch[k]); if (a > peak) peak = a; }
+    var gv = off.createGain(); gv.gain.value = peak > 0 ? Math.min(4, 0.9 / peak) : 1; gv.connect(off.destination);
+    var vs = off.createBufferSource(); vs.buffer = voiceBuf; vs.connect(gv); vs.start(lead);
+    if (musicBuf && level > 0) {
+      var m = Math.min(1, level / 100 * 0.4), gm = off.createGain();
+      gm.gain.setValueAtTime(0, 0); gm.gain.linearRampToValueAtTime(m, 1.2);
+      gm.gain.setValueAtTime(m, Math.max(1.3, dur - 2.5)); gm.gain.linearRampToValueAtTime(0, dur);
+      gm.connect(off.destination);
+      var ms = off.createBufferSource(); ms.buffer = musicBuf; ms.loop = true; ms.connect(gm); ms.start(0);
+    }
+    return off.startRendering();
+  }
+  /* trả về { blob, msg } ; msg khác rỗng khi phải bỏ nhạc hoặc hạ chất lượng */
+  function mixVoice(voiceBlob, level) {
+    var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), msg = '';
+    return voiceBlob.arrayBuffer().then(function (ab) { return decode(ac, ab); }).then(function (voice) {
+      return fetch(MUSIC_URL).then(function (r) {
+        if (!r.ok) throw new Error('nomusic');
+        return r.arrayBuffer();
+      }).then(function (mb) { return decode(ac, mb); }).catch(function () { msg = 'Chưa có file nhac-nen.mp3, bản thu được lưu không có nhạc nền. '; return null; })
+      .then(function (music) {
+        return renderMix(voice, music, level, 22050).then(function (r) {
+          var blob = wavOf(r.getChannelData(0), 22050);
+          if (blob.size <= 23.5 * 1024 * 1024) return { blob: blob, msg: msg };
+          return renderMix(voice, music, level, 16000).then(function (r2) {
+            var b2 = wavOf(r2.getChannelData(0), 16000);
+            if (b2.size > 23.5 * 1024 * 1024) throw new Error('toolong');
+            return { blob: b2, msg: msg + 'Bài dài nên hạ chất lượng âm thanh một chút. ' };
+          });
+        });
+      });
+    }).then(function (x) { try { ac.close(); } catch (e) {} return x; }, function (e) { try { ac.close(); } catch (e2) {} throw e; });
+  }
+  function mixErr(e) {
+    return e && e.message === 'toolong' ? 'Bài quá dài để lưu (tối đa khoảng 12 phút). Hãy chia nhỏ bài.' : 'Không trộn được bản thu trên trình duyệt này. Thử Chrome hoặc Edge mới.';
+  }
+  function putAudio(id, blob, raw) {
+    return api('audio/' + id + (raw ? '?raw=1' : ''), { method: 'PUT', headers: { 'content-type': blob.type || 'audio/webm' }, body: blob });
+  }
+  $('recMix').addEventListener('input', function () { $('recMixV').textContent = $('recMix').value; rec.mixed = null; });
+  $('recPrev').addEventListener('click', function () {
+    if (!rec.blob) return;
+    $('recPrev').disabled = true; recMsg('Đang trộn thử…');
+    mixVoice(rec.blob, +$('recMix').value).then(function (x) {
+      $('recPrev').disabled = false; recMsg(x.msg);
+      rec.mixed = { level: +$('recMix').value, blob: x.blob };
+      if (rec.url) URL.revokeObjectURL(rec.url);
+      rec.url = URL.createObjectURL(x.blob); $('recPlayer').src = rec.url; $('recPlayer').play().catch(function () {});
+    }).catch(function (e) { $('recPrev').disabled = false; recMsg(mixErr(e)); });
+  });
   function saveRec() {
     if (!rec.blob || !rec.id) return;
-    $('recSave').disabled = true; recMsg('Đang lưu…');
-    api('audio/' + rec.id, { method: 'PUT', headers: { 'content-type': rec.blob.type || 'audio/webm' }, body: rec.blob })
-      .then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }); })
-      .then(function (x) {
-        $('recSave').disabled = false;
-        if (x.r.ok) { AUD[rec.id] = x.d.v; renderRec(); closeRec(); note('Đã lưu bản thu'); }
-        else if (x.r.status === 401) recMsg('Phiên đăng nhập đã hết hạn. Hãy tải lại trang và đăng nhập lại.');
-        else if (x.r.status === 413) recMsg('File quá lớn (tối đa 24 MB). Hãy thu ngắn hơn.');
-        else recMsg('Không lưu được (' + x.r.status + ').');
-      }).catch(function () { $('recSave').disabled = false; recMsg('Không kết nối được. Kiểm tra mạng rồi bấm lưu lại.'); });
+    $('recSave').disabled = true; recMsg('Đang trộn và lưu…');
+    var level = +$('recMix').value, id = rec.id;
+    var pre = rec.mixed && rec.mixed.level === level ? Promise.resolve({ blob: rec.mixed.blob, msg: '' }) : mixVoice(rec.blob, level);
+    pre.then(function (x) {
+      return putAudio(id, rec.blob, true).then(function (rr) {
+        if (!rr.ok) throw { status: rr.status };
+        return putAudio(id, x.blob, false);
+      }).then(function (r) { return r.json().then(function (d) { return { r: r, d: d, msg: x.msg }; }); });
+    }).then(function (x) {
+      $('recSave').disabled = false;
+      if (x.r.ok) { AUD[id] = x.d.v; renderRec(); closeRec(); note(x.msg + 'Đã lưu bản thu'); }
+      else if (x.r.status === 413) recMsg('File quá lớn (tối đa 24 MB). Hãy thu ngắn hơn.');
+      else recMsg('Không lưu được (' + x.r.status + ').');
+    }).catch(function (e) {
+      $('recSave').disabled = false;
+      if (e && e.status === 401) recMsg('Phiên đăng nhập đã hết hạn. Hãy tải lại trang và đăng nhập lại.');
+      else if (e && e.status) recMsg('Không lưu được bản gốc (' + e.status + ').');
+      else if (e && (e.message === 'toolong' || e.name === 'EncodingError' || e.name === 'DOMException' || /decode/i.test(String(e.message)))) recMsg(mixErr(e));
+      else recMsg('Không kết nối được hoặc không trộn được. Kiểm tra mạng rồi bấm lưu lại.');
+    });
+  }
+  /* trộn lại một bài từ bản gốc đã lưu */
+  function remixOne(id, btn) {
+    var old = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Đang trộn…'; }
+    function done() { if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = old; } }
+    return api('audio/' + id + '?raw=1').then(function (r) {
+      if (r.status === 404) throw { gone: true };
+      if (!r.ok) throw { status: r.status };
+      return r.blob();
+    }).then(function (raw) { return mixVoice(raw, setVolume); }).then(function (x) {
+      return putAudio(id, x.blob, false).then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }); });
+    }).then(function (x) {
+      done();
+      if (x.r.ok) { AUD[id] = x.d.v; renderRec(); note('Đã trộn lại'); return true; }
+      note('Không lưu được (' + x.r.status + ')'); return false;
+    }).catch(function (e) {
+      done();
+      note(e && e.gone ? 'Bài này chưa có bản gốc, hãy thu lại' : (e && e.status ? 'Không đọc được bản gốc (' + e.status + ')' : mixErr(e)));
+      return false;
+    });
   }
   $('recStart').addEventListener('click', startRec);
   $('recStop').addEventListener('click', function () { if (rec.mr && rec.mr.state === 'recording') rec.mr.stop(); });
-  $('recAgain').addEventListener('click', function () { rec.blob = null; recMsg(''); $('recTime').textContent = '0:00'; recUi('idle'); });
+  $('recAgain').addEventListener('click', function () { rec.blob = null; rec.mixed = null; recMsg(''); $('recTime').textContent = '0:00'; recUi('idle'); });
   $('recSave').addEventListener('click', saveRec);
   $('recClose').addEventListener('click', closeRec);
 
@@ -344,19 +449,35 @@
 
   /* ---------- cài đặt nhạc nền ---------- */
   $('setVol').addEventListener('input', function () { $('setVolV').textContent = $('setVol').value; });
+  function setMsg(m) { var el = $('setMsg'); el.textContent = m || ''; el.hidden = !m; }
   function loadSet() {
     return api('settings?fresh=1').then(function (r) { return r.ok ? r.json() : { settings: null }; }).then(function (d) {
-      var s = d.settings || { music: true, userControl: true, volume: 35 };
-      $('setMusic').checked = s.music !== false; $('setCtl').checked = s.userControl !== false;
-      $('setVol').value = s.volume; $('setVolV').textContent = s.volume;
+      var s = d.settings || { volume: 35 };
+      setVolume = typeof s.volume === 'number' ? s.volume : 35;
+      $('setVol').value = setVolume; $('setVolV').textContent = setVolume;
     });
+  }
+  function saveSet() {
+    var v = +$('setVol').value;
+    return api('settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ settings: { music: true, userControl: false, volume: v } }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); setVolume = v; });
   }
   $('setForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var s = { music: $('setMusic').checked, userControl: $('setCtl').checked, volume: +$('setVol').value };
-    api('settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ settings: s }) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); note('Đã lưu cài đặt'); })
-      .catch(function () { note('Không lưu được. Kiểm tra đăng nhập và mạng.'); });
+    saveSet().then(function () { note('Đã lưu mức mặc định'); }).catch(function () { note('Không lưu được. Kiểm tra đăng nhập và mạng.'); });
+  });
+  $('setRemix').addEventListener('click', function () {
+    var ids = Object.keys(AUD), n = 0, bad = 0, btn = $('setRemix');
+    if (!ids.length) { setMsg('Chưa có bài nào đã thu.'); return; }
+    btn.disabled = true;
+    saveSet().then(function () {
+      return ids.reduce(function (p, id) {
+        return p.then(function () { setMsg('Đang trộn ' + (n + bad + 1) + '/' + ids.length + '…'); return remixOne(id).then(function (ok) { if (ok) n++; else bad++; }); });
+      }, Promise.resolve());
+    }).then(function () {
+      btn.disabled = false;
+      setMsg('Xong: trộn lại ' + n + ' bài' + (bad ? ', ' + bad + ' bài bỏ qua (chưa có bản gốc hoặc lỗi), hãy thu lại các bài đó.' : '.'));
+    }).catch(function () { btn.disabled = false; setMsg('Không lưu được mức nhạc. Kiểm tra đăng nhập và mạng.'); });
   });
 
   /* ---------- đăng nhập và khởi động ---------- */

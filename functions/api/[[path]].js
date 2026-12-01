@@ -156,6 +156,26 @@ export async function onRequest(context) {
     var id = am[1];
     if (!ID_RE.test(id)) return json({ error: 'bad-id' }, 400);
     var key = 'audio:' + id;
+    /* ?raw=1: bản thu gốc chưa trộn nhạc, chỉ admin đọc/ghi, để trộn lại khi đổi mức nhạc */
+    if (url.searchParams.get('raw')) {
+      if (!(await isAdmin(req, env))) return json({ error: 'unauthorized' }, 401);
+      var rkey = 'audioraw:' + id;
+      if (method === 'GET') {
+        var rg = await env.STORE.getWithMetadata(rkey, { type: 'arrayBuffer' });
+        if (!rg || !rg.value) return json({ error: 'not-found' }, 404);
+        return new Response(rg.value, { headers: { 'content-type': (rg.metadata && rg.metadata.type) || 'audio/webm', 'cache-control': 'no-store' } });
+      }
+      if (method === 'PUT') {
+        var rtype = (req.headers.get('content-type') || '').split(';')[0];
+        if (!/^audio\//.test(rtype) && rtype !== 'video/webm' && rtype !== 'video/mp4') return json({ error: 'bad-type' }, 415);
+        var rbuf = await req.arrayBuffer();
+        if (!rbuf.byteLength) return json({ error: 'empty' }, 400);
+        if (rbuf.byteLength > MAX_AUDIO) return json({ error: 'too-large' }, 413);
+        await env.STORE.put(rkey, rbuf, { metadata: { type: req.headers.get('content-type') || rtype } });
+        return json({ ok: true, size: rbuf.byteLength });
+      }
+      return json({ error: 'method' }, 405);
+    }
     if (method === 'GET' || method === 'HEAD') {
       var got = await env.STORE.getWithMetadata(key, { type: 'arrayBuffer', cacheTtl: 60 });
       if (!got || !got.value) return json({ error: 'not-found' }, 404);
@@ -195,6 +215,7 @@ export async function onRequest(context) {
     }
     if (method === 'DELETE') {
       await env.STORE.delete(key);
+      await env.STORE.delete('audioraw:' + id);
       var idx2 = await readIndex();
       delete idx2[id];
       await env.STORE.put('audio-index', JSON.stringify(idx2));

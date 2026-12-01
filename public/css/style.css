@@ -486,8 +486,6 @@ html[data-skin="sang"] .seal, html[data-skin="toi"] .seal { display: none; }
 
 
 /* ---------- nhạc nền cạnh nút nghe, khay giao diện ---------- */
-#musB { display: none; }
-html[data-musctl="1"] #musB { display: grid; }
 .muspop { right: 54px; min-width: 14rem; }
 html[data-novol="1"] .rvol { display: none; }
 .mus-note { margin: 4px 6px 2px; font-size: .78rem; color: var(--mut); }
@@ -562,3 +560,6 @@ html[data-novol="1"] .rvol { display: none; }
 .adm-chk input { width: 1.2rem; height: 1.2rem; }
 
 .refl-all { margin: .2rem 0 .6rem; }
+
+.listen.none { opacity: .55; }
+.listen.none .lbtn { cursor: default; }

@@ -55,25 +55,6 @@
   var prevB = document.getElementById('prev');
   var nextB = document.getElementById('next');
   var noteEl = document.getElementById('note');
-  var musUp = false, musTimer = 0, musFade = 0, volOK = true;
-  /* iPhone không cho chỉnh âm lượng của thẻ audio: ở đó nhạc chỉ bật hoặc tắt */
-  try { var vt = new Audio(); vt.volume = 0.5; volOK = vt.volume === 0.5; } catch (e) { volOK = false; }
-  if (!volOK) document.documentElement.setAttribute('data-novol', '1');
-  /* cài đặt chung do admin đặt; người đọc chỉ được chỉnh khi admin cho phép */
-  var SET = { music: true, userControl: true, volume: 35 };
-  try { var sc = JSON.parse(localStorage.getItem('tkk-settings') || 'null'); if (sc && typeof sc.volume === 'number') SET = sc; } catch (e) {}
-  var MUS_URL = 'audio/nhac-nen.mp3';
-  var mus = new Audio(); mus.loop = true; mus.preload = 'none';
-  var musFile = false;
-  function musOff() { return SET.userControl && get('tkk-musoff') === '1'; }
-  /* mức riêng của người đọc (0-100, mặc định 100) chỉ co lại so với mức chung do admin đặt */
-  function musUser() {
-    if (!SET.userControl) return 100;
-    var v = parseInt(get('tkk-mus2'), 10);
-    return v >= 0 && v <= 100 ? v : 100;
-  }
-  function musVol() { return musUser(); }
-  function musAllowed() { return SET.music && musFile && !musOff(); }
   var SKINS = ['co', 'den', 'sang', 'toi'];
   var SKIN_NAME = { co: 'Cổ', den: 'Đèn dầu', sang: 'Sáng', toi: 'Tối' };
   var SKIN_BAR = { co: '#d9c08c', den: '#2c1d0f', sang: '#f4f2f8', toi: '#1b1730' };
@@ -337,11 +318,6 @@
     return ios ? 'Trên iPhone: bấm nút Chia sẻ của Safari, chọn "Thêm vào MH chính" để cài sách.' : '';
   }
 
-  function musPopHtml() {
-    return '<div class="rain"><button class="rbtn" data-act="music" aria-pressed="' + !musOff() + '" aria-label="Bật hoặc tắt nhạc nền">' + ICO.music + '<span>Nhạc nền</span></button>' +
-      '<input class="rvol" type="range" min="0" max="100" step="5" value="' + musVol() + '" aria-label="Âm lượng nhạc nền"></div>' +
-      '<p class="mus-note">Nhạc nền chỉ phát khi bạn bấm nghe.</p>';
-  }
   function listenBar(id) {
     return '<div class="listen" data-id="' + id + '" role="group" aria-label="Nghe bài">' +
       '<button class="lbtn" data-act="listen" aria-label="Nghe hoặc dừng bài này">' + ICO.play + ICO.pause + '</button>' +
@@ -611,11 +587,10 @@
 
   /* đọc to: chỉ dùng giọng tiếng Việt có sẵn trên thiết bị, nếu không có thì hướng dẫn cách cài */
   /* ---------- nghe: file thu âm của admin, hoặc giọng máy tiếng Việt nếu bài chưa có thu ---------- */
-  var VOICE_MSG = 'Trình duyệt này chưa có giọng đọc tiếng Việt. Bạn có thể mở sách bằng Microsoft Edge, hoặc cài giọng Việt: trên Windows vào Cài đặt, Thời gian và ngôn ngữ, Giọng nói, rồi Thêm giọng; trên Android cài Google Text-to-speech và tải giọng Tiếng Việt.';
   var AUD = {};                         /* id bài -> mốc tải lên của file thu */
   var aud = new Audio(); aud.preload = 'none';
-  var play = { id: null, playing: false, tts: false, book: false, prog: 0 };
-  var keepPlay = false, ttsRun = 0;
+  var play = { id: null, playing: false, book: false };
+  var keepPlay = false;
 
   function textOf(id) {
     var s = /^s\d+$/.test(id) ? byId(id) : null;
@@ -627,107 +602,62 @@
   function showVoiceHint(msg) {
     var el = stage.querySelector('.voice-hint');
     if (!el) { note('Chưa đọc to được trên thiết bị này'); return; }
-    el.textContent = msg || VOICE_MSG; el.hidden = false;
+    el.textContent = msg || 'Bài này chưa có bản thu.'; el.hidden = false;
   }
   function syncListen() {
     [].forEach.call(stage.querySelectorAll('.listen[data-id]'), function (el) {
       var id = el.getAttribute('data-id'), me = play.id === id, on = me && play.playing, pct = 0, t = '';
       if (me) {
-        if (play.tts) pct = play.prog * 100;
-        else if (aud.duration) { pct = aud.currentTime / aud.duration * 100; t = fmt(aud.currentTime) + ' / ' + fmt(aud.duration); }
+        if (aud.duration) { pct = aud.currentTime / aud.duration * 100; t = fmt(aud.currentTime) + ' / ' + fmt(aud.duration); }
       }
       el.classList.toggle('on', on);
-      el.querySelector('.lsrc').textContent = AUD[id] ? 'Giọng người đọc' : 'Giọng máy';
+      var has = !!AUD[id];
+      el.classList.toggle('none', !has);
+      el.querySelector('.lbtn').disabled = !has;
+      el.querySelector('.lsrc').textContent = has ? 'Giọng người đọc' : '';
       el.querySelector('.lbar i').style.width = pct + '%';
       el.querySelector('.ltime').textContent = t;
-      el.querySelector('.lt').textContent = on ? 'Đang nghe' : (me && !play.tts && aud.currentTime > 0 ? 'Tạm dừng' : 'Nghe bài này');
+      el.querySelector('.lt').textContent = !has ? 'Chưa có bản thu' : (on ? 'Đang nghe' : (me && aud.currentTime > 0 ? 'Tạm dừng' : 'Nghe bài này'));
     });
     [].forEach.call(document.querySelectorAll('[data-bl]'), function (b) { b.textContent = play.book ? 'Dừng nghe' : (b.getAttribute('data-lab') || 'Nghe cả sách'); });
-    musFollow();
   }
   aud.addEventListener('timeupdate', syncListen);
   aud.addEventListener('loadedmetadata', syncListen);
 
   function stopCore() {
-    ttsRun++;
-    play.playing = false; play.tts = false; play.prog = 0;
+    play.playing = false;
     aud.onended = null; aud.onerror = null;
     try { aud.pause(); } catch (e) {}
-    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   }
   function stopPlay() {
     stopCore();
     play.id = null; play.book = false;
     try { aud.currentTime = 0; } catch (e) {}
-    musStop(true);
     syncListen();
   }
-  function withVoices(cb) {
-    var ss = window.speechSynthesis, v = ss.getVoices();
-    if (v.length) { cb(v); return; }
-    var done = false;
-    function fin() {
-      if (done) return;
-      done = true;
-      try { ss.removeEventListener('voiceschanged', fin); } catch (e) {}
-      cb(ss.getVoices());
-    }
-    try { ss.addEventListener('voiceschanged', fin); } catch (e) {}
-    setTimeout(fin, 1200);
-  }
-  function giveUp(msg) {
-    play.playing = false; play.id = null; play.book = false;
-    showVoiceHint(msg); syncListen();
-  }
-  function startTTS(id, it, onEnd) {
-    var ss = window.speechSynthesis;
-    if (!ss || !window.SpeechSynthesisUtterance) { giveUp('Trình duyệt này không hỗ trợ đọc to. Bạn thử mở sách bằng Microsoft Edge hoặc Chrome mới nhất.'); return; }
-    var run = ++ttsRun;
-    play.tts = true; play.prog = 0;
-    withVoices(function (vs) {
-      if (run !== ttsRun) return;
-      var vi = vs.filter(function (v) { return /^vi([-_]|$)/i.test(v.lang); });
-      if (!vi.length) { giveUp(); return; }
-      vi.sort(function (a, b) { return (/natural|online/i.test(b.name) ? 1 : 0) - (/natural|online/i.test(a.name) ? 1 : 0); });
-      var hint = stage.querySelector('.voice-hint'); if (hint) hint.hidden = true;
-      var n = it.chunks.length;
-      try {
-        it.chunks.forEach(function (t, k) {      /* chia đoạn để Chrome không tự dừng giữa chừng */
-          var u = new SpeechSynthesisUtterance(t);
-          u.lang = vi[0].lang; u.voice = vi[0]; u.rate = .92;
-          u.onstart = function () { if (run === ttsRun) { play.prog = k / n; syncListen(); } };
-          u.onerror = function (e) {
-            if (run !== ttsRun) return;
-            if (e.error === 'language-unavailable' || e.error === 'voice-unavailable') giveUp();
-          };
-          if (k === n - 1) u.onend = function () { if (run !== ttsRun) return; play.playing = false; play.prog = 1; syncListen(); if (onEnd) onEnd(); };
-          ss.speak(u);
-        });
-      } catch (e) { giveUp(); }
-    });
-  }
+  /* chỉ có một luồng âm thanh duy nhất: bản thu đã trộn sẵn nhạc nền */
   function startItem(id, onEnd) {
-    var it = textOf(id); if (!it) return;
+    if (!AUD[id]) { play.playing = false; showVoiceHint('Bài này chưa có bản thu.'); syncListen(); return false; }
     stopCore();
     play.id = id; play.playing = true;
-    if (AUD[id]) {
-      aud.src = 'api/audio/' + id + '?v=' + AUD[id];
-      aud.onended = function () { play.playing = false; syncListen(); if (onEnd) onEnd(); };
-      aud.onerror = function () { delete AUD[id]; if (play.id === id) { aud.onerror = null; startTTS(id, it, onEnd); syncListen(); } };
-      var pr = aud.play();
-      if (pr && pr.catch) pr.catch(function (err) {
-        if (err && err.name === 'NotAllowedError') { play.playing = false; syncListen(); note('Chạm nút nghe một lần nữa để phát'); }
-      });
-    } else startTTS(id, it, onEnd);
+    aud.src = 'api/audio/' + id + '?v=' + AUD[id];
+    aud.onended = function () { play.playing = false; syncListen(); if (onEnd) onEnd(); };
+    aud.onerror = function () { play.playing = false; showVoiceHint('Không tải được bản thu. Kiểm tra mạng rồi thử lại.'); syncListen(); };
+    var pr = aud.play();
+    if (pr && pr.catch) pr.catch(function (err) {
+      if (err && err.name === 'NotAllowedError') { play.playing = false; syncListen(); note('Chạm nút nghe một lần nữa để phát'); }
+    });
+    try {
+      if ('mediaSession' in navigator && window.MediaMetadata) { var it = textOf(id); navigator.mediaSession.metadata = new MediaMetadata({ title: it ? it.chunks[0] : 'Từng Khoảnh Khắc', artist: 'Từng Khoảnh Khắc' }); }
+    } catch (e) {}
     syncListen();
+    return true;
   }
   function toggleListen(bar) {
     var id = bar.getAttribute('data-id');
-    if (play.id === id && play.playing) {
-      if (!play.tts) { aud.pause(); play.playing = false; musStop(true); syncListen(); } else stopPlay();
-      return;
-    }
-    if (play.id === id && !play.tts && aud.currentTime > 0 && !aud.ended) { aud.play(); play.playing = true; syncListen(); return; }
+    if (!AUD[id]) { showVoiceHint('Bài này chưa có bản thu.'); return; }
+    if (play.id === id && play.playing) { aud.pause(); play.playing = false; syncListen(); return; }
+    if (play.id === id && aud.currentTime > 0 && !aud.ended) { aud.play(); play.playing = true; syncListen(); return; }
     play.book = false;
     startItem(id, null);
   }
@@ -735,132 +665,52 @@
     if (play.book) { stopPlay(); return; }
     stopPlay();
     var n = (view === 'book' && i >= FIRST && i < LAST) ? i : FIRST;
+    while (n < LAST && !AUD[S[n - FIRST].id]) n++;
+    if (n >= LAST) { note('Chưa có bản thu nào để nghe'); return; }
     if (n !== i || view !== 'book') { keepPlay = true; go(n, 'next'); keepPlay = false; }
     play.book = true;
     startItem(S[n - FIRST].id, bookNext);
   }
-  /* nghe tất cả các điều chiêm nghiệm chung, tự sang điều kế tiếp */
+  /* nghe tất cả các điều chiêm nghiệm chung, tự sang điều kế tiếp (bỏ qua điều chưa thu) */
   function reflListen() {
     if (play.book) { stopPlay(); return; }
     stopPlay();
-    if (!R.length) return;
-    keepPlay = true; showRefl(0, 'next'); keepPlay = false;
+    var k = 0;
+    while (k < R.length && !AUD['r-' + rid(R[k], k)]) k++;
+    if (k >= R.length) { note('Chưa có bản thu nào để nghe'); return; }
+    keepPlay = true; showRefl(k, 'next'); keepPlay = false;
     play.book = true;
-    startItem('r-' + rid(R[0], 0), reflNext(0));
+    startItem('r-' + rid(R[k], k), reflNext(k));
   }
   function reflNext(k) {
     return function () {
       if (!play.book) return;
+      var n = k + 1;
+      while (n < R.length && !AUD['r-' + rid(R[n], n)]) n++;
       keepPlay = true;
-      if (k + 1 < R.length) { showRefl(k + 1, 'next'); keepPlay = false; startItem('r-' + rid(R[k + 1], k + 1), reflNext(k + 1)); }
+      if (n < R.length) { showRefl(n, 'next'); keepPlay = false; startItem('r-' + rid(R[n], n), reflNext(n)); }
       else { play.book = false; showReflList('next', 'common'); keepPlay = false; play.playing = false; syncListen(); }
     };
   }
   function bookNext() {
     if (!play.book) return;
+    var n = i + 1;
+    while (n < LAST && !AUD[S[n - FIRST].id]) n++;
     keepPlay = true;
-    if (i + 1 < LAST) { go(i + 1, 'next'); keepPlay = false; startItem(S[i - FIRST].id, bookNext); }
+    if (n < LAST) { go(n, 'next'); keepPlay = false; startItem(S[n - FIRST].id, bookNext); }
     else { play.book = false; go(LAST, 'next'); keepPlay = false; play.playing = false; syncListen(); }
   }
 
-  function musSync() {
-    var pp = document.getElementById('muspop');
-    if (pp && !pp.hidden) pp.innerHTML = musPopHtml();
-    var on = SET.music && musFile && SET.userControl;
-    document.documentElement.setAttribute('data-musctl', on ? '1' : '0');
-  }
-  /* mức âm của nhạc nền: nhỏ phía sau giọng đọc */
-  function musGain() { return volOK ? SET.volume / 100 * musUser() / 100 * 0.5 : 1; }
-  function musRamp(to, sec) {
-    clearInterval(musFade);
-    if (!volOK) return;
-    var from = mus.volume, steps = Math.max(1, Math.round(sec * 20)), n = 0;
-    if (Math.abs(to - from) < 0.005) { mus.volume = to; return; }
-    musFade = setInterval(function () {
-      n++; mus.volume = Math.max(0, Math.min(1, from + (to - from) * n / steps));
-      if (n >= steps) clearInterval(musFade);
-    }, 50);
-  }
-  /* gọi ngay trong cú chạm vào nút nghe, vì trình duyệt chỉ cho phát nhạc từ một thao tác của người dùng */
-  function musPrime() {
-    if (!musAllowed()) return;
-    try {
-      if (!mus.src) mus.src = MUS_URL;
-      clearTimeout(musTimer); musTimer = 0;
-      if (mus.paused) { if (volOK) mus.volume = 0; var pr = mus.play(); if (pr && pr.catch) pr.catch(function () {}); }
-      musUp = true;
-    } catch (e) {}
-  }
-  function musStop(fast) {
-    clearTimeout(musTimer); musTimer = 0;
-    if (!musUp) return;
-    musUp = false;
-    if (fast || !volOK) { clearInterval(musFade); try { mus.pause(); } catch (e) {} return; }
-    musRamp(0, 1.2);
-    setTimeout(function () { if (!musUp) mus.pause(); }, 1300);
-  }
-  /* nhạc đi theo việc nghe: có giọng đọc thì phát, hết bài hoặc dừng thì mờ dần rồi tắt */
-  function musFollow() {
-    if (play.playing || (play.book && play.id)) {
-      if (!musAllowed()) { musStop(); return; }
-      if (!musUp) musPrime();
-      clearTimeout(musTimer); musTimer = 0;
-      musRamp(musGain(), 1.5);
-    } else if (musUp && !musTimer) {
-      /* chỉ chờ một nhịp khi đang chuyển từ bài này sang bài kế; còn lại dừng ngay */
-      if (play.book) musTimer = setTimeout(function () { musStop(false); }, 1200);
-      else musStop(true);
-    }
-  }
-  /* giọng đọc là chủ: tạm dừng, tiếp tục hay hết đều kéo nhạc theo (kể cả nút trên màn hình khoá) */
-  aud.addEventListener('pause', function () {
-    setTimeout(function () {
-      if (play.tts || !play.id || !aud.paused || aud.ended) return;
-      play.playing = false; musStop(true); syncListen();
-    }, 250);
-  });
-  aud.addEventListener('playing', function () {
-    if (play.tts || !play.id) return;
-    play.playing = true; syncListen();
-    if (musAllowed()) { if (!musUp) musPrime(); musRamp(musGain(), .8); }
-  });
-  /* nếu hệ thống tự tắt nhạc trong khi giọng vẫn đọc thì thử bật lại */
-  setInterval(function () {
-    if (!musUp || !play.playing) return;
-    if (mus.paused) { var pr = mus.play(); if (pr && pr.catch) pr.catch(function () {}); }
-  }, 2000);
+  /* nút trên màn hình khoá và tai nghe */
+  aud.addEventListener('pause', function () { if (play.id && !aud.ended && play.playing && aud.paused) { play.playing = false; syncListen(); } });
+  aud.addEventListener('playing', function () { if (play.id) { play.playing = true; syncListen(); } });
   if ('mediaSession' in navigator) {
     try {
-      navigator.mediaSession.setActionHandler('play', function () { if (play.id && !play.tts) { aud.play(); play.playing = true; syncListen(); } });
-      navigator.mediaSession.setActionHandler('pause', function () { if (play.id && !play.tts) { aud.pause(); play.playing = false; syncListen(); } });
+      navigator.mediaSession.setActionHandler('play', function () { if (play.id) aud.play(); });
+      navigator.mediaSession.setActionHandler('pause', function () { if (play.id) aud.pause(); });
       navigator.mediaSession.setActionHandler('stop', function () { stopPlay(); });
     } catch (e) {}
   }
-  document.addEventListener('input', function (e) {
-    if (!e.target.classList || !e.target.classList.contains('rvol')) return;
-    if (!SET.userControl) return;
-    put('tkk-mus2', String(+e.target.value));
-    if (musUp) musRamp(musGain(), .4);
-  });
-  function toggleMusic() {
-    if (!SET.userControl) return;
-    var off = !musOff();
-    put('tkk-musoff', off ? '1' : '0');
-    if (off) musStop(); else if (play.playing || play.book) musFollow();
-    musSync();
-  }
-  function loadSettings(s) {
-    if (!s || typeof s.volume !== 'number') return;
-    SET = { music: s.music !== false, userControl: s.userControl !== false, volume: s.volume };
-    put('tkk-settings', JSON.stringify(SET));
-    if (!SET.music) musStop();
-    musSync();
-  }
-  /* chỉ dùng nhạc khi đã có file trong thư mục audio */
-  fetch(MUS_URL, { method: 'HEAD' }).then(function (r) {
-    if (r.ok && /audio|mpeg|octet/.test(r.headers.get('content-type') || '')) { musFile = true; musSync(); }
-  }).catch(function () {});
-  loadJson('api/settings', function (d) { loadSettings(d.settings); });
 
   function closeSkin() {
     var pp = document.getElementById('skinpop'), sb = document.getElementById('skinB');
@@ -964,7 +814,6 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]');
     if (!e.target.closest('#skinpop') && !(b && b.getAttribute('data-act') === 'skinMenu')) closeSkin();
-    if (!e.target.closest('#muspop') && !(b && b.getAttribute('data-act') === 'musMenu')) { var mq = document.getElementById('muspop'); if (mq) mq.hidden = true; var mb = document.getElementById('musB'); if (mb) mb.setAttribute('aria-expanded', 'false'); }
     if (!b) return;
     var a = b.getAttribute('data-act');
     if (a === 'open') go(1);
@@ -999,11 +848,11 @@
     else if (a === 'task') startTask(b);
     else if (a === 'breath') startBreath(b);
     else if (a === 'save') toggleSave(b);
-    else if (a === 'listen') { if (!play.playing) musPrime(); toggleListen(b.closest('.listen')); }
-    else if (a === 'bookListen') { if (!play.book) musPrime(); bookListen(); }
-    else if (a === 'reflListen') { if (!play.book) musPrime(); reflListen(); }
+    else if (a === 'listen') { toggleListen(b.closest('.listen')); }
+    else if (a === 'bookListen') { bookListen(); }
+    else if (a === 'reflListen') { reflListen(); }
     else if (a === 'skin') { skin = b.getAttribute('data-v'); put('tkk-skin', skin); applySkin(); closeSkin(); note('Giao diện: ' + SKIN_NAME[skin]); }
-    else if (a === 'skinMenu') { var mpp = document.getElementById('muspop'); if (mpp) mpp.hidden = true; var pp = document.getElementById('skinpop'); pp.hidden = !pp.hidden; b.setAttribute('aria-expanded', String(!pp.hidden)); }
+    else if (a === 'skinMenu') { var pp = document.getElementById('skinpop'); pp.hidden = !pp.hidden; b.setAttribute('aria-expanded', String(!pp.hidden)); }
     else if (a === 'rewrite') rewrite();
     else if (a === 'penpref') {
       penPref = b.getAttribute('data-v'); put('tkk-pen', penPref);
@@ -1014,8 +863,6 @@
     else if (a === 'shShare') shareCard();
     else if (a === 'shSave') saveCard();
     else if (a === 'shClose') document.getElementById('sheet').hidden = true;
-    else if (a === 'music') toggleMusic();
-    else if (a === 'musMenu') { var mp = document.getElementById('muspop'); mp.hidden = !mp.hidden; b.setAttribute('aria-expanded', String(!mp.hidden)); if (!mp.hidden) { mp.innerHTML = musPopHtml(); closeSkin(); } }
     else if (a === 'reload') location.reload();
     else if (a === 'install' && deferred) {
       deferred.prompt();
