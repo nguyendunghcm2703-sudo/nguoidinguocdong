@@ -114,6 +114,11 @@
   <div class="adm-rec-in">
     <h2 id="recTitle" class="h-story adm-rec-h"></h2>
     <div class="adm-script" id="recScript" tabindex="0"></div>
+    <div class="adm-prompt" id="recPrompt">
+      <label for="recSpeed">Tốc độ cuộn</label>
+      <select id="recSpeed" class="adm-in"><option value="slow">Chậm</option><option value="mid">Vừa</option><option value="fast">Nhanh</option></select>
+      <button class="btn ghost" type="button" id="recScroll" hidden>Tạm dừng cuộn</button>
+    </div>
     <div class="adm-meter" aria-hidden="true"><i id="recLevel"></i></div>
     <p class="adm-time" id="recTime" role="status">0:00</p>
     <div id="recMixBox" hidden>
