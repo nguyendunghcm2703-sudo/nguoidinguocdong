@@ -77,19 +77,19 @@
   });
 
   /* ---------- thu âm ---------- */
-  var rec = { cd: 0, sraf: 0, auto: false, id: null, mr: null, chunks: [], stream: null, blob: null, t0: 0, tick: 0, ac: null, raf: 0, url: '' };
+  var rec = { sraf: 0, auto: false, id: null, mr: null, chunks: [], stream: null, blob: null, t0: 0, tick: 0, ac: null, raf: 0, url: '' };
   function recMsg(m) { var el = $('recMsg'); el.textContent = m || ''; el.hidden = !m; }
   function recUi(state) {
     $('recStart').hidden = state !== 'idle';
     $('recStop').hidden = state !== 'rec';
     $('recSave').hidden = state !== 'review';
+    $('recPrompt').hidden = state === 'review';
+    $('recScroll').hidden = state !== 'rec';
     $('recPrev').hidden = state !== 'review';
     $('recMixBox').hidden = state !== 'review';
     $('recAgain').hidden = state !== 'review';
     $('recPlayer').hidden = state !== 'review';
     $('rec').classList.toggle('adm-recording', state === 'rec');
-    $('recPrompt').hidden = state === 'review';
-    $('recScroll').hidden = state !== 'rec';
   }
   /* chữ tự cuộn như máy nhắc chữ, theo tốc độ đọc; vuốt tay thì dừng, bấm nút để cuộn tiếp */
   var WPS = { slow: 1.9, mid: 2.4, fast: 3.0 };
@@ -142,7 +142,7 @@
     $('rec').hidden = false;
   }
   function cleanup() {
-    cancelAnimationFrame(rec.raf); clearInterval(rec.tick); clearInterval(rec.cd); rec.cd = 0; scrollStop();
+    cancelAnimationFrame(rec.raf); clearInterval(rec.tick); scrollStop();
     if (rec.stream) rec.stream.getTracks().forEach(function (t) { t.stop(); });
     if (rec.ac) { try { rec.ac.close(); } catch (e) {} rec.ac = null; }
     rec.stream = null;
@@ -157,11 +157,11 @@
   function startRec() {
     recMsg('');
     if (!navigator.mediaDevices || !window.MediaRecorder) { recMsg('Trình duyệt này không thu âm được. Hãy dùng Chrome, Edge, Firefox hoặc Safari mới.'); return; }
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }).then(function (stream) {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (stream) {
       rec.stream = stream; rec.chunks = [];
       var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
       var mt = types.filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0] || '';
-      var mr = new MediaRecorder(stream, mt ? { mimeType: mt, audioBitsPerSecond: 128000 } : { audioBitsPerSecond: 128000 });
+      var mr = new MediaRecorder(stream, mt ? { mimeType: mt, audioBitsPerSecond: 64000 } : { audioBitsPerSecond: 64000 });
       rec.mr = mr;
       mr.ondataavailable = function (e) { if (e.data && e.data.size) rec.chunks.push(e.data); };
       mr.onstop = function () {
@@ -188,24 +188,15 @@
           rec.raf = requestAnimationFrame(loop);
         })();
       } catch (e) {}
-      /* đếm ngược 3 giây để kịp đặt tay và hít thở; thanh mức âm vẫn chạy để kiểm tra micro */
-      var cd = 3; recUi('count'); $('recTime').textContent = 'Chuẩn bị… ' + cd;
-      rec.cd = setInterval(function () {
-        cd--;
-        if (cd > 0) { $('recTime').textContent = 'Chuẩn bị… ' + cd; return; }
-        clearInterval(rec.cd); rec.cd = 0; begin();
-      }, 1000);
-      function begin() {
-        rec.t0 = Date.now();
-        rec.tick = setInterval(function () {
-          var s = Math.floor((Date.now() - rec.t0) / 1000);
-          $('recTime').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-          if (s >= 15 * 60) $('recStop').click();
-        }, 250);
-        mr.start(1000);
-        recUi('rec');
-        scrollStart();
-      }
+      rec.t0 = Date.now();
+      rec.tick = setInterval(function () {
+        var s = Math.floor((Date.now() - rec.t0) / 1000);
+        $('recTime').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+        if (s >= 15 * 60) $('recStop').click();
+      }, 250);
+      mr.start(1000);
+      recUi('rec');
+      scrollStart();
     }).catch(function (err) {
       recMsg(err && err.name === 'NotAllowedError'
         ? 'Chưa được phép dùng micro. Hãy bấm vào biểu tượng ổ khóa cạnh địa chỉ trang, cho phép micro rồi thử lại.'
@@ -227,30 +218,14 @@
     for (var k = 0; k < n; k++) { var v = Math.max(-1, Math.min(1, data[k])); out.setInt16(44 + k * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
     return new Blob([out], { type: 'audio/wav' });
   }
-  /* nếu có đỉnh vượt 0,95 thì hạ cả bài xuống cho khỏi méo */
-  function safe(d) {
-    var pk = 0; for (var k = 0; k < d.length; k++) { var a = Math.abs(d[k]); if (a > pk) pk = a; }
-    if (pk > 0.95) { var g = 0.95 / pk; for (var j = 0; j < d.length; j++) d[j] *= g; }
-    return d;
-  }
   function renderMix(voiceBuf, musicBuf, level, rate) {
     var lead = 1.5, tail = 3, dur = lead + voiceBuf.duration + tail;
     var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     var off = new OAC(1, Math.ceil(dur * rate), rate);
-    /* âm lượng theo mức trung bình của phần có tiếng nói (bỏ qua quãng lặng), nên một tiếng bụp không kéo cả bài */
-    var ch = voiceBuf.getChannelData(0), win = Math.max(1, Math.round(voiceBuf.sampleRate * 0.05)), sum = 0, cnt = 0;
-    for (var w = 0; w + win <= ch.length; w += win) {
-      var e2 = 0; for (var k = w; k < w + win; k++) e2 += ch[k] * ch[k];
-      e2 /= win; if (e2 > 0.0001) { sum += e2; cnt++; }
-    }
-    var rms = cnt ? Math.sqrt(sum / cnt) : 0;
-    var gv = off.createGain(); gv.gain.value = rms > 0 ? Math.min(6, 0.12 / rms) : 1;
-    /* lọc bỏ dải rất thấp (tiếng bụp từ âm b, p và tiếng ù) */
-    var hp = off.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90; hp.Q.value = 0.7;
-    /* nén nhẹ để giọng đều và không bị méo đỉnh */
-    var cp = off.createDynamicsCompressor();
-    cp.threshold.value = -20; cp.knee.value = 12; cp.ratio.value = 3; cp.attack.value = 0.01; cp.release.value = 0.2;
-    var vs = off.createBufferSource(); vs.buffer = voiceBuf; vs.connect(hp); hp.connect(gv); gv.connect(cp); cp.connect(off.destination); vs.start(lead);
+    var peak = 0, ch = voiceBuf.getChannelData(0);
+    for (var k = 0; k < ch.length; k += 4) { var a = Math.abs(ch[k]); if (a > peak) peak = a; }
+    var gv = off.createGain(); gv.gain.value = peak > 0 ? Math.min(4, 0.9 / peak) : 1; gv.connect(off.destination);
+    var vs = off.createBufferSource(); vs.buffer = voiceBuf; vs.connect(gv); vs.start(lead);
     if (musicBuf && level > 0) {
       var m = Math.min(1, level / 100 * 0.4), gm = off.createGain();
       gm.gain.setValueAtTime(0, 0); gm.gain.linearRampToValueAtTime(m, 1.2);
@@ -270,10 +245,10 @@
       }).then(function (mb) { return decode(ac, mb); }).catch(function () { msg = 'Chưa có file nhac-nen.mp3, bản thu được lưu không có nhạc nền. '; return null; })
       .then(function (music) {
         return renderMix(voice, music, level, 22050).then(function (r) {
-          var blob = wavOf(safe(r.getChannelData(0)), 22050);
+          var blob = wavOf(r.getChannelData(0), 22050);
           if (blob.size <= 23.5 * 1024 * 1024) return { blob: blob, msg: msg };
           return renderMix(voice, music, level, 16000).then(function (r2) {
-            var b2 = wavOf(safe(r2.getChannelData(0)), 16000);
+            var b2 = wavOf(r2.getChannelData(0), 16000);
             if (b2.size > 23.5 * 1024 * 1024) throw new Error('toolong');
             return { blob: b2, msg: msg + 'Bài dài nên hạ chất lượng âm thanh một chút. ' };
           });

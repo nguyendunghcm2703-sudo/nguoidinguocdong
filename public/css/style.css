@@ -567,11 +567,10 @@ html[data-novol="1"] .rvol { display: none; }
 .adm-prompt { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font: 500 .9rem/1 var(--f-ui); }
 .adm-prompt select { width: auto; min-width: 6rem; }
 .adm-prompt .btn { margin-left: auto; padding: .5rem .9rem; }
+.adm-script { position: relative; width: 100%; min-width: 0; box-sizing: border-box; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.adm-script p { margin: 0 0 .8em; }
 .adm-script .sp { display: block; flex: none; }
 .adm-script.going p { opacity: .4; transition: opacity .3s; }
 .adm-script.going p.on { opacity: 1; }
 .adm-script.going { overflow: hidden; }
 .adm-script.going.hand { overflow: auto; }
-.adm-script { width: 100%; min-width: 0; box-sizing: border-box; grid-template-columns: minmax(0, 1fr); gap: 0; }
-.adm-script p { margin: 0 0 .8em; }
-.adm-script { position: relative; }
