@@ -1,21 +1,16 @@
 (function () {
   'use strict';
 
-  var B = window.BOOK, ORDER = B.order, PARTS = B.parts;
+  var B = window.BOOK;
   /* truyện do admin sửa: dùng bản đã lưu ở lần mở trước (nếu có), bản trong sách là dự phòng */
   function goodStories(l) {
     return Array.isArray(l) && l.length > 0 && l.every(function (s) {
-      return s && s.id && s.title && ORDER.indexOf(s.part) >= 0 && Array.isArray(s.paras) && s.paras.length && s.proverb && s.proverb.text;
+      return s && s.id && s.title && Array.isArray(s.paras) && s.paras.length && s.proverb && s.proverb.text;
     });
-  }
-  function byPart(l) {
-    return l.map(function (s, k) { return { s: s, k: k }; }).sort(function (a, b) {
-      return ORDER.indexOf(a.s.part) - ORDER.indexOf(b.s.part) || a.k - b.k;
-    }).map(function (o) { return o.s; });
   }
   try {
     var cs = JSON.parse(localStorage.getItem('tkk-stories') || 'null');
-    if (goodStories(cs)) B.stories = byPart(cs);
+    if (goodStories(cs)) B.stories = cs;
   } catch (e) {}
   var S = B.stories;
   var X = window.CHIEM_NGHIEM || { sections: [] };
@@ -68,16 +63,7 @@
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   /* ---------- tiện ích ---------- */
-  function partNow() {
-    var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
-    if (h >= 4.5 && h < 7.5) return 'dawn';
-    if (h >= 7.5 && h < 11) return 'morning';
-    if (h >= 11 && h < 15) return 'noon';
-    if (h >= 15 && h < 19) return 'dusk';
-    return 'night';
-  }
   function hhmm() { var d = new Date(); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
-  function firstOf(part) { return S.findIndex(function (s) { return s.part === part; }); }
   function byId(id) { return S.find(function (s) { return s.id === id; }); }
   function dayPick() { return Math.floor((Date.now() + 7 * 3600000) / 86400000) % S.length; }
   function by(p) { return p.by ? p.by : ''; }
@@ -352,18 +338,16 @@
   }
 
   function toc() {
-    var cur = partNow(), ci = firstOf(cur), d = S[dayPick()];
-    var parts = ORDER.map(function (k) {
-      var items = S.map(function (s, n) { return { s: s, n: n }; }).filter(function (o) { return o.s.part === k; });
-      return '<section class="toc-part"><h2>' + PARTS[k].name + ' · ' + PARTS[k].tag + '<span>' + PARTS[k].time + '</span></h2>' +
-        '<ol class="toc-list">' + items.map(function (o) {
-          return '<li><button data-act="goto" data-n="' + (o.n + FIRST) + '"><em>' + o.s.title + '</em>' +
-            '<span class="tk">' + (isSaved('s:' + o.s.id) ? ICO.heart : '') + '</span></button></li>';
-        }).join('') + '</ol></section>';
-    }).join('');
+    var d = S[dayPick()], lr = parseInt(get('tkk-last'), 10);
+    var list = '<section class="toc-part"><ol class="toc-list">' + S.map(function (st, n) {
+      return '<li><button data-act="goto" data-n="' + (n + FIRST) + '"><em>' + st.title + '</em>' +
+        '<span class="tk">' + (isSaved('s:' + st.id) ? ICO.heart : '') + '</span></button></li>';
+    }).join('') + '</ol></section>';
+    var resume = (lr >= FIRST && lr < LAST && S[lr - FIRST])
+      ? '<button class="now" data-act="goto" data-n="' + lr + '"><span class="now-t">Đọc tiếp</span><span class="now-n">“' + S[lr - FIRST].title + '”</span></button>' : '';
     return '<article class="page toc">' +
       '<p class="kick">Mục lục</p>' +
-      '<h1 class="h-story">Một ngày, năm chặng đường</h1>' +
+      '<h1 class="h-story">Các câu chuyện</h1>' +
       '<section class="today"><span class="t-lab">Phương ngôn hôm nay</span><q>' + d.proverb.text + '</q><span class="by">' + by(d.proverb) + '</span>' +
       '<div class="btns"><button class="chip" data-act="goto" data-n="' + (dayPick() + FIRST) + '">Đọc truyện “' + d.title + '”</button></div></section>' +
       '<div class="dual">' +
@@ -373,14 +357,14 @@
         '<span class="dv">Trải qua một cuộc bể dâu,<br>Những điều trông thấy mà đau đớn lòng.</span>' +
         '<em>Những điều chiêm nghiệm về cuộc đời</em><small>' + R.length + ' điều chung, và chỗ để bạn tự viết</small></button>' +
       '</div>' +
-      '<button class="now" data-act="goto" data-n="' + (ci + FIRST) + '"><span class="now-t">Bây giờ ' + hhmm() + '</span><span class="now-n">Truyện hợp giờ này: “' + S[ci].title + '”</span></button>' +
-      parts + penPrefHtml() + '</article>';
+      resume +
+      list + penPrefHtml() + '</article>';
   }
 
   function story(s) {
-    var p = PARTS[s.part], on = isSaved('s:' + s.id);
+    var on = isSaved('s:' + s.id), num = S.indexOf(s) + 1;
     return '<article class="page story">' +
-      '<p class="kick">' + p.name + ' · ' + p.time + (s.kind === 'real' ? ' · Chuyện có thật' : '') + '</p>' +
+      '<p class="kick">Truyện ' + num + ' / ' + S.length + (s.kind === 'real' ? ' · Chuyện có thật' : '') + '</p>' +
       '<h1 class="h-story">' + s.title + '</h1>' +
       listenBar(s.id) +
       '<div class="prose">' + s.paras.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' +
@@ -418,11 +402,10 @@
     return story(S[n - FIRST]);
   }
 
+  /* thanh tiến độ đọc: truyện đang đọc trên tổng số truyện */
   function drawStrip(cur) {
-    stripEl.innerHTML = ORDER.map(function (k, n) {
-      return '<li><button class="seg' + (n <= cur ? ' on' : '') + (n === cur ? ' cur' : '') + '" data-act="goto" data-n="' + (firstOf(k) + FIRST) + '" aria-label="' + PARTS[k].name + '">' +
-        '<span class="bar"></span><span class="lbl">' + PARTS[k].name + '</span></button></li>';
-    }).join('');
+    var pct = cur >= 0 ? Math.round((cur + 1) / S.length * 100) : 0;
+    stripEl.innerHTML = '<li><span class="bar"><i style="width:' + pct + '%"></i></span></li>';
   }
 
   /* hiện một trang vào khung đọc, dùng chung cho sách, Chiêm nghiệm và Ghi tâm */
@@ -430,14 +413,14 @@
     clearAll(); penStop();
     if (!keepPlay) stopPlay();
     var y = window.scrollY;
-    root.setAttribute('data-part', o.part);
+    root.setAttribute('data-part', o.refl ? 'refl' : 'read');
     setMenu(o.menu || 'read');
     document.body.classList.toggle('reading', !o.cover);
     stage.innerHTML = html;
     if (!o.keep && stage.firstElementChild) stage.firstElementChild.classList.add('turn-' + (o.dir || 'next'));
     setupPen(o.penKey, !!o.penAlways);
     drawStrip(o.cur);
-    stripEl.hidden = o.menu === 'refl';
+    stripEl.hidden = o.menu === 'refl' || !(o.cur >= 0);
     posEl.textContent = o.pos;
     navPrev = o.prev || null; navNext = o.next || null;
     prevB.style.visibility = navPrev ? 'visible' : 'hidden';
@@ -455,11 +438,11 @@
     n = Math.max(0, Math.min(LAST, n));
     dir = dir || (n >= i ? 'next' : 'prev');
     i = n; view = 'book'; put('tkk-page', String(i));
+    if (n >= FIRST && n < LAST) put('tkk-last', String(n));
     var s = (i >= FIRST && i < LAST) ? S[i - FIRST] : null;
     curStory = s;
     mount(pageHtml(i), {
-      part: s ? s.part : (i === LAST ? 'night' : partNow()),
-      cur: s ? ORDER.indexOf(s.part) : (i === LAST ? ORDER.length - 1 : -1),
+      cur: s ? i - FIRST : -1,
       cover: i === 0, dir: dir,
       pos: 'Trang ' + (i + 1) + ' / ' + TOTAL,
       prev: i > 0 ? function () { go(i - 1, 'prev'); } : null,
@@ -508,7 +491,7 @@
       (reflTab === 'common' ? commonHtml() : ownHtml()) +
       '</article>';
     mount(html, {
-      menu: 'refl', part: 'night', cur: -1, dir: dir || 'next', keep: !!keep, pos: 'Chiêm nghiệm',
+      menu: 'refl', refl: true, cur: -1, dir: dir || 'next', keep: !!keep, pos: 'Chiêm nghiệm',
       prev: function () { view = 'book'; go(i, 'prev'); },
       next: (reflTab === 'common' && R.length) ? function () { showRefl(0, 'next'); } : null,
       penKey: 'refl-list'
@@ -527,7 +510,7 @@
       '<div class="acts"><button class="chip" data-act="save" data-ref="' + ref + '" aria-pressed="' + on + '">' + ICO.heart + '<span>' + (on ? 'Đã ghi tâm' : 'Ghi tâm') + '</span></button></div>' +
       '</article>';
     mount(html, {
-      menu: 'refl', part: 'night', cur: -1, dir: dir || 'next', pos: 'Chiêm nghiệm ' + (k + 1) + ' / ' + R.length,
+      menu: 'refl', refl: true, cur: -1, dir: dir || 'next', pos: 'Chiêm nghiệm ' + (k + 1) + ' / ' + R.length,
       prev: function () { if (k > 0) showRefl(k - 1, 'prev'); else showReflList('prev', 'common'); },
       next: function () { if (k < R.length - 1) showRefl(k + 1, 'next'); else showReflList('next', 'common'); }
     });
@@ -734,13 +717,7 @@
   }
 
   /* ---------- thẻ phương ngôn (ảnh) ---------- */
-  var PAL = {
-    dawn:    ['#1f1a33', '#6b3f6e', '#ffc8a0'],
-    morning: ['#1b2a1d', '#6f7a2e', '#f4e28a'],
-    noon:    ['#12263a', '#2f7aa3', '#bfe7ff'],
-    dusk:    ['#2a1612', '#a8452a', '#ffd0a1'],
-    night:   ['#0f1228', '#2b2f66', '#c9c6ff']
-  };
+  var PAL = ['#2a1612', '#a8452a', '#ffd0a1'];
   var cardBlob = null, cardUrl = '';
   function wrap(x, text, maxW) {
     var words = text.split(' '), lines = [], line = '';
@@ -753,7 +730,7 @@
   }
   function makeCard(s, done) {
     var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
-    var x = c.getContext('2d'), p = PAL[s.part];
+    var x = c.getContext('2d'), p = PAL;
     function draw() {
       var g = x.createLinearGradient(0, 0, 0, 1350);
       g.addColorStop(0, p[0]); g.addColorStop(1, p[1]);
@@ -763,8 +740,7 @@
       x.fillStyle = r; x.fillRect(0, 500, 1080, 850);
       x.fillStyle = p[2]; x.globalAlpha = .9; x.beginPath(); x.arc(540, 1180, 70, 0, 7); x.fill(); x.globalAlpha = 1;
       x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, 1180, 1080, 170);
-      x.fillStyle = p[2]; x.font = '600 30px "Be Vietnam Pro", sans-serif';
-      x.textBaseline = 'alphabetic'; x.fillText(PARTS[s.part].name.toUpperCase(), 90, 150);
+      x.textBaseline = 'alphabetic';
       x.fillStyle = '#fff';
       var size = 100, lines;
       do { x.font = '600 ' + size + 'px "Dancing Script", Fraunces, Georgia, serif'; lines = wrap(x, s.proverb.text, 900); size -= 4; }
@@ -904,7 +880,7 @@
   });
   loadJson('api/stories', function (d) {
     if (!goodStories(d.stories)) return;
-    var next = byPart(d.stories);
+    var next = d.stories;
     if (JSON.stringify(next) === JSON.stringify(S)) return;
     put('tkk-stories', JSON.stringify(next));
     /* đang đọc dở thì để bản mới cho lần mở sau, kẻo trang đang đọc bị lệch */

@@ -1,53 +1,12 @@
-/* Nội dung sách "Từng Khoảnh Khắc": các truyện.
-   Thêm truyện: thêm một đối tượng vào mảng stories, chọn part là một trong
-   dawn / morning / noon / dusk / night. Mỗi phần nên có 4 truyện cho cân đối.
+/* Nội dung sách "Từng Khoảnh Khắc": các truyện, hiện theo đúng thứ tự trong mảng stories.
+   Thêm truyện: thêm một đối tượng vào mảng stories (id, title, paras, proverb, task).
    kind: 'real' = chuyện có thật kể lại từ báo (cần source), 'idea' = truyện sáng tác lấy ý từ một bài báo.
    Truyện không có kind là truyện sáng tác.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
-  "order": [
-    "dawn",
-    "morning",
-    "noon",
-    "dusk",
-    "night"
-  ],
-  "parts": {
-    "dawn": {
-      "name": "Bình minh",
-      "time": "5:30",
-      "tag": "Bắt đầu",
-      "line": "Chưa ai thấy bạn bước đi, và đó là lúc bước đi đẹp nhất."
-    },
-    "morning": {
-      "name": "Buổi sáng",
-      "time": "8:00",
-      "tag": "Làm",
-      "line": "Vụng về cũng được. Việc nào cũng bắt đầu bằng đôi tay chưa quen."
-    },
-    "noon": {
-      "name": "Buổi trưa",
-      "time": "12:00",
-      "tag": "Kết nối",
-      "line": "Đi ngược dòng không có nghĩa là không ai đi cùng, chỉ cần mở lời trước."
-    },
-    "dusk": {
-      "name": "Chiều tà",
-      "time": "17:30",
-      "tag": "Vững vàng",
-      "line": "Cuối ngày là lúc nhìn lại xem mình đã đứng vững thế nào."
-    },
-    "night": {
-      "name": "Đêm",
-      "time": "21:00",
-      "tag": "Biết ơn",
-      "line": "Đêm đến, đặt gánh xuống. Ngày mai là một trang mới."
-    }
-  },
   "stories": [
     {
       "id": "s01",
-      "part": "dawn",
       "title": "Tiệm sửa đồng hồ cuối phố",
       "paras": [
         "Cuối con phố nhỏ có một tiệm sửa đồng hồ đã tồn tại gần bốn mươi năm. Cửa tiệm hẹp, biển hiệu bạc màu, bên trong lúc nào cũng có tiếng tích tắc chồng lên nhau. Ông chủ đã già, đôi mắt phải dùng kính lúp mới nhìn rõ những bánh răng bé xíu. Mỗi ngày, ông mở cửa từ rất sớm, kể cả những hôm chẳng có khách.",
@@ -62,7 +21,6 @@ window.BOOK = {
     },
     {
       "id": "s10",
-      "part": "dawn",
       "title": "Chuyến xe buýt đầu tiên",
       "paras": [
         "Chuyến xe buýt đầu tiên trong ngày thường có rất ít hành khách. Bác tài quen từng ổ gà, từng khúc cua và cả chiếc đèn giao thông hay chuyển màu chậm ở ngã tư. Trên xe, những người ngồi cách nhau vài hàng ghế, mỗi người mang theo một buổi sáng chưa bắt đầu hẳn.",
@@ -77,7 +35,6 @@ window.BOOK = {
     },
     {
       "id": "s02",
-      "part": "morning",
       "title": "Những chiếc lon trên ban công",
       "paras": [
         "Ban công căn hộ của bà Mai không có những chậu cây đắt tiền. Bà tận dụng những chiếc lon sữa, hộp bánh và chai nhựa đã cắt đôi để trồng rau thơm. Mỗi chiếc đều được rửa sạch, đục vài lỗ nhỏ dưới đáy rồi xếp ngay ngắn dọc theo lan can. Nhìn từ xa, ban công giống một cửa hàng tạp hóa tí hon vừa được phủ lên màu xanh.",
@@ -92,7 +49,6 @@ window.BOOK = {
     },
     {
       "id": "s03",
-      "part": "morning",
       "title": "Người giữ lại những chiếc bút chì",
       "paras": [
         "Trong một cửa hàng văn phòng phẩm, có người đàn ông chuyên thu gom những chiếc bút chì bị bỏ quên. Chúng thường nằm dưới gầm bàn, trong ngăn kéo cũ hoặc lẫn giữa những món đồ thanh lý. Phần lớn chỉ còn một đoạn ngắn, lớp sơn trầy xước và đầu bút đã cùn.",
@@ -107,7 +63,6 @@ window.BOOK = {
     },
     {
       "id": "s04",
-      "part": "noon",
       "title": "Bữa trưa dưới mái hiên",
       "paras": [
         "Quán cơm nhỏ nằm ở góc đường, chỉ có vài chiếc bàn inox và một mái hiên đủ che nắng. Buổi trưa, nơi ấy đông người đến mức tiếng muỗng đũa hòa vào tiếng xe ngoài phố. Có người tranh thủ ăn thật nhanh để quay lại văn phòng, có người vừa ăn vừa xem điện thoại, cũng có người chỉ lặng lẽ nhìn dòng xe qua lại.",
@@ -122,7 +77,6 @@ window.BOOK = {
     },
     {
       "id": "s05",
-      "part": "noon",
       "title": "Con đường có thêm một khúc quanh",
       "paras": [
         "Con đường đến trường của Minh vốn rất thẳng. Từ nhà đến cổng trường chỉ mất mười phút đi bộ, nhưng từ ngày con hẻm bên cạnh được mở rộng, Minh bắt đầu đi vòng qua đó. Con đường mới dài hơn một chút, có hàng cây thấp và một bức tường được phủ đầy những hình vẽ trẻ con.",
@@ -137,7 +91,6 @@ window.BOOK = {
     },
     {
       "id": "s06",
-      "part": "dusk",
       "title": "Người thợ vá lưới",
       "paras": [
         "Ở bến sông, có một người thợ già chuyên vá lưới đánh cá. Công việc của ông diễn ra bên chiếc ghế gỗ thấp, giữa những cuộn dây đủ màu và mùi nước sông ngai ngái. Những tấm lưới mang đến thường rách ở nhiều chỗ, có chỗ chỉ một mắt lưới bị đứt, có chỗ cả mảng lớn đã bung ra.",
@@ -152,7 +105,6 @@ window.BOOK = {
     },
     {
       "id": "s07",
-      "part": "dusk",
       "title": "Bản nhạc từ những ô cửa",
       "paras": [
         "Khu tập thể cũ có một âm thanh rất riêng vào mỗi buổi chiều. Từ tầng hai vọng xuống tiếng máy may, tầng ba có tiếng dao thớt, tầng bốn là tiếng nước chảy qua vòi. Thỉnh thoảng, một chiếc radio phát bản nhạc cũ, rồi nhanh chóng bị tiếng xe ngoài đường lấn át.",
@@ -167,7 +119,6 @@ window.BOOK = {
     },
     {
       "id": "s08",
-      "part": "night",
       "title": "Chiếc ghế được sơn màu xanh",
       "paras": [
         "Ở công viên gần nhà, có một chiếc ghế gỗ cũ nằm dưới tán cây. Lớp sơn nâu đã bong tróc, vài thanh gỗ xuất hiện những vết nứt nhỏ. Người ta thường ngồi ở đó để nghỉ chân, buộc dây giày hoặc chờ người thân tập thể dục.",
@@ -182,7 +133,6 @@ window.BOOK = {
     },
     {
       "id": "s09",
-      "part": "night",
       "title": "Ánh đèn trong căn bếp nhỏ",
       "paras": [
         "Mỗi tối, căn bếp của ông Thành luôn sáng đèn lâu hơn những phòng khác trong khu nhà. Ông sống một mình và có thói quen nấu nhiều hơn một phần ăn. Không phải vì ông ăn khỏe, mà vì ông thường chia thức ăn vào những chiếc hộp nhỏ, để sẵn trong tủ lạnh cho những ngày bận rộn.",

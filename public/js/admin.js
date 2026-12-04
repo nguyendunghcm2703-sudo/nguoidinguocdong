@@ -2,8 +2,7 @@
    Mọi thao tác ghi đều đi qua /api và chỉ chạy khi đã đăng nhập bằng mật khẩu (secret ADMIN_PASSWORD trên Cloudflare). */
 (function () {
   'use strict';
-  var BASE_S = window.BOOK.stories, S = BASE_S.slice(), ORDER = window.BOOK.order, PN = {};
-  ORDER.forEach(function (k) { PN[k] = window.BOOK.parts[k].name; });
+  var BASE_S = window.BOOK.stories, S = BASE_S.slice();
   var stRemote = false, stEditing = null;
   var BASE = (window.CHIEM_NGHIEM && window.CHIEM_NGHIEM.sections) || [];
   var $ = function (id) { return document.getElementById(id); };
@@ -405,19 +404,13 @@
   });
 
   /* ---------- truyện ---------- */
-  function stSort() {
-    S = S.map(function (s, k) { return { s: s, k: k }; }).sort(function (a, b) {
-      return ORDER.indexOf(a.s.part) - ORDER.indexOf(b.s.part) || a.k - b.k;
-    }).map(function (o) { return o.s; });
-  }
   function renderSt() {
     $('stState').textContent = stRemote
       ? 'Danh sách dưới đây lưu trên máy chủ và là bản người đọc đang thấy.'
       : 'Chưa sửa lần nào: đang hiện bản có sẵn trong sách. Lần lưu đầu tiên sẽ chuyển cả danh sách lên máy chủ, từ đó sửa ở đây.';
-    var last = '', html = '';
+    var html = '';
     S.forEach(function (s, k) {
-      if (s.part !== last) { html += '<h2 class="h2" style="margin-top:1rem">' + esc(PN[s.part]) + '</h2>'; last = s.part; }
-      var same = (S[k - 1] && S[k - 1].part === s.part), sameN = (S[k + 1] && S[k + 1].part === s.part);
+      var same = k > 0, sameN = k < S.length - 1;
       html += '<div class="adm-cn"><b>' + esc(s.title) + (s.kind === 'real' ? ' · có thật' : '') + '</b><p>' + esc(s.paras[0]).slice(0, 120) + '…</p>' +
         '<span class="ops"><button class="mini" data-a="sedit" data-k="' + k + '">Sửa</button>' +
         (same ? '<button class="mini" data-a="sup" data-k="' + k + '">Lên</button>' : '') +
@@ -427,7 +420,6 @@
     $('stList').innerHTML = html;
   }
   function saveStories() {
-    stSort();
     return api('stories', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stories: S }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); stRemote = true; });
   }
@@ -445,7 +437,7 @@
     var title = $('stTitle').value.trim(), prov = $('stProv').value.trim();
     var paras = $('stText').value.split(/\n\s*\n/).map(function (p) { return p.replace(/\s*\n\s*/g, ' ').trim(); }).filter(Boolean);
     if (!title || !paras.length || !prov) { note('Cần có tiêu đề, nội dung và phương ngôn'); return; }
-    var o = { id: stEditing !== null ? S[stEditing].id : nextStoryId(), part: $('stPart').value, title: title };
+    var o = { id: stEditing !== null ? S[stEditing].id : nextStoryId(), title: title };
     var kind = $('stKind').value;
     if (kind) {
       var url = $('stSrcUrl').value.trim(), name = $('stSrcName').value.trim();
@@ -467,7 +459,7 @@
     var k = parseInt(b.getAttribute('data-k'), 10), a = b.getAttribute('data-a'), before = S.slice(), was = stRemote, gone = null;
     if (a === 'sedit') {
       var s = S[k]; stEditing = k;
-      $('stPart').value = s.part; $('stTitle').value = s.title; $('stText').value = s.paras.join('\n\n');
+      $('stTitle').value = s.title; $('stText').value = s.paras.join('\n\n');
       $('stProv').value = s.proverb.text; $('stBy').value = s.proverb.by || ''; $('stTask').value = s.task || '';
       $('stKind').value = s.kind || ''; $('stSrc').hidden = !s.kind;
       $('stSrcName').value = s.source ? s.source.name : ''; $('stSrcUrl').value = s.source ? s.source.url : ''; $('stSrcIdea').value = s.source && s.source.idea || '';

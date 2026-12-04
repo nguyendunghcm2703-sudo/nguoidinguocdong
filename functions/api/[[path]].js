@@ -70,7 +70,6 @@ function cleanSections(list) {
   return out;
 }
 
-var PARTS_OK = ['dawn', 'morning', 'noon', 'dusk', 'night'];
 function txt(v, max) { return String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, max); }
 function cleanStories(list) {
   if (!Array.isArray(list) || list.length < 1 || list.length > 300) return null;
@@ -83,9 +82,9 @@ function cleanStories(list) {
     var paras = s.paras.map(function (p) { return txt(p, 4000); }).filter(Boolean).slice(0, 30);
     var pv = s.proverb && typeof s.proverb === 'object' ? s.proverb : {};
     var ptext = txt(pv.text, 400);
-    if (!ID_RE.test(id) || seen[id] || PARTS_OK.indexOf(s.part) < 0 || !title || !paras.length || !ptext) return null;
+    if (!ID_RE.test(id) || seen[id] || !title || !paras.length || !ptext) return null;
     seen[id] = 1;
-    var o = { id: id, part: s.part, title: title };
+    var o = { id: id, title: title };
     if (s.kind === 'real' || s.kind === 'idea') o.kind = s.kind;
     o.paras = paras;
     o.proverb = { text: ptext };

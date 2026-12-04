@@ -52,11 +52,8 @@
   --on-l: .2;
   color-scheme: dark;
 }
-:root[data-part="dawn"]    { --h: 310; }
-:root[data-part="morning"] { --h: 105; }
-:root[data-part="noon"]    { --h: 215; }
-:root[data-part="dusk"]    { --h: 28; }
-:root[data-part="night"]   { --h: 268; }
+:root[data-part="read"] { --h: 28; }
+:root[data-part="refl"] { --h: 268; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -151,7 +148,7 @@ body.reading .hero-kick { opacity: 0; visibility: hidden; }
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.strip { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.strip { list-style: none; margin: 14px 0; padding: 0; display: block; }
 .strip li { min-width: 0; }
 .seg { width: 100%; background: none; border: 0; padding: 4px 0 0; text-align: left; display: grid; gap: 5px; }
 .seg .bar { height: 4px; border-radius: 2px; background: var(--ln); transition: background .4s; }
@@ -574,3 +571,6 @@ html[data-novol="1"] .rvol { display: none; }
 .adm-script.going p.on { opacity: 1; }
 .adm-script.going { overflow: hidden; }
 .adm-script.going.hand { overflow: auto; }
+
+.strip .bar { display: block; height: 4px; border-radius: 2px; background: var(--ln); overflow: hidden; }
+.strip .bar i { display: block; height: 100%; background: var(--ac); border-radius: 2px; transition: width .4s; }
