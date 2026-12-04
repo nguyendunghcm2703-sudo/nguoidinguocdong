@@ -144,6 +144,76 @@ window.BOOK = {
         "by": "Từng Khoảnh Khắc"
       },
       "task": "Chuẩn bị một điều nhỏ cho ngày mai, để bản thân hoặc một người khác có khởi đầu dễ chịu hơn."
-    }
+    },     
+  {
+    "id": "s11",
+    "title": "Khu vườn sau hiên nhà",
+    "paras": [
+      "Sau căn nhà nhỏ của ông Lâm có một khoảng sân hẹp, đủ để đặt vài chậu cây và một chiếc ghế gỗ. Trước đây, ông chỉ trồng mấy loại rau quen thuộc. Nhưng từ ngày mua được một gói hạt giống hoa, ông bắt đầu dành nhiều thời gian hơn cho khoảng sân ấy. Ông tận dụng những chiếc chậu cũ, thay đất, vun từng luống nhỏ rồi đặt chúng ở nơi có nhiều nắng.",
+      "Có những hạt giống nảy mầm chỉ sau vài ngày, cũng có những chậu đất nằm im rất lâu. Ông vẫn tưới nước đều đặn, thỉnh thoảng cúi xuống quan sát một chiếc lá mới hoặc nhặt đi vài chiếc lá úa. Một buổi sáng, khi đang định dọn chiếc chậu tưởng đã bỏ quên, ông bất ngờ nhìn thấy một nụ hoa nhỏ đang hé mở.",
+      "Từ hôm ấy, ông thường ra sân sớm hơn. Không phải ngày nào cũng có hoa mới, cũng chẳng phải cây nào cũng lớn lên như mong đợi. Nhưng mỗi sáng đều có một điều gì đó khác hôm qua: một chiếc lá non, một giọt sương còn đọng, hay một cánh bướm ghé qua rồi bay mất. Khoảng sân vẫn nhỏ như trước, chỉ có những buổi sáng dường như dài hơn."
+    ],
+    "proverb": {
+      "text": "Có những niềm vui không cần tìm kiếm ở đâu xa, chúng lớn lên từ những điều ta kiên nhẫn chăm sóc mỗi ngày.",
+      "by": "Từng Khoảnh Khắc"
+    },
+    "task": "Dành một chút thời gian chăm sóc không gian sống của mình. Có thể tưới cây, dọn một góc bàn hoặc đặt thêm một chậu hoa nhỏ."
+  },
+  {
+    "id": "s12",
+    "title": "Chuyến tàu qua cánh đồng xanh",
+    "paras": [
+      "Mỗi tháng, anh Minh đều đi chuyến tàu buổi sáng qua một vùng ngoại ô. Anh thường chọn ghế cạnh cửa sổ, mang theo một quyển sách và chai nước nhỏ. Những ngày đầu, anh chỉ xem chuyến đi như khoảng thời gian cần thiết để đến nơi mình muốn. Cảnh vật bên ngoài lướt qua nhanh đến mức chẳng để lại điều gì trong trí nhớ.",
+      "Rồi một hôm, anh để ý đến cánh đồng nằm sau một khúc quanh. Lần trước, nơi ấy chỉ là một khoảng đất nâu vừa được cày xới. Vài tuần sau, những hàng mạ non đã phủ lên mặt ruộng một màu xanh mỏng. Đến chuyến đi tiếp theo, mặt nước phản chiếu bầu trời, còn những người nông dân đang cúi mình giữa các luống cây.",
+      "Từ đó, anh bắt đầu mong đến đoạn đường ấy. Có tháng trời mưa, cánh đồng chìm trong màn nước trắng đục. Có tháng nắng lên, màu xanh trải dài đến tận chân trời. Một lần, chuyến tàu chạy chậm hơn thường lệ vì phải chờ tín hiệu ở ga nhỏ. Anh đặt quyển sách xuống, nhìn những đám mây trôi qua cánh đồng. Khi tàu tiếp tục chuyển bánh, anh vẫn giữ nguyên nụ cười rất khẽ trên gương mặt."
+    ],
+    "proverb": {
+      "text": "Cảnh vật vẫn ở đó, nhưng mỗi lần nhìn lại, ta có thể tìm thấy một vẻ đẹp khác.",
+      "by": "Từng Khoảnh Khắc"
+    },
+    "task": "Hãy dành vài phút nhìn ngắm cảnh vật trên đường đi hôm nay, thay vì chỉ chăm chú vào điểm đến."
+  },
+  {
+    "id": "s13",
+    "title": "Tiệm bánh mở cửa lúc sáu giờ",
+    "paras": [
+      "Ở đầu con phố có một tiệm bánh nhỏ mở cửa từ sáu giờ sáng. Người chủ là một phụ nữ trung niên, ngày nào cũng đến từ khi đường phố còn thưa xe. Bà bật đèn, lau mặt kính, xếp những khay bánh vừa ra lò lên kệ. Mùi bơ và bánh mì nóng thường lan ra tận vỉa hè, khiến những người đi tập thể dục đôi khi phải bước chậm lại.",
+      "Bà có thói quen giữ lại một chiếc bánh đẹp nhất trong mỗi mẻ. Không phải để bán với giá cao hơn, mà để đặt ở góc khay gần cửa sổ, nơi ánh nắng buổi sáng có thể chiếu vào. Chiếc bánh ấy thường được mua rất sớm. Có hôm là một người công nhân, có hôm là cô nhân viên văn phòng, cũng có hôm là một đứa trẻ được mẹ dắt đi học.",
+      "Một ngày trời trở lạnh, bà thay chiếc khăn trải bàn bằng màu vàng nhạt và đặt thêm bình hoa nhỏ cạnh quầy. Tiệm bánh chẳng rộng hơn, những chiếc bánh cũng không khác trước. Nhưng từ hôm ấy, mỗi lần mở cửa, bà đều dành thêm một chút thời gian để chỉnh lại bình hoa. Ngoài phố, ngày mới bắt đầu bằng tiếng xe, tiếng bước chân và mùi bánh nóng quen thuộc."
+    ],
+    "proverb": {
+      "text": "Một ngày bình thường cũng có thể trở nên đáng nhớ nhờ cách ta đón nhận nó.",
+      "by": "Từng Khoảnh Khắc"
+    },
+    "task": "Tự chuẩn bị cho mình một bữa sáng tử tế hoặc thưởng thức một món ăn yêu thích mà không vội vàng."
+  },
+  {
+    "id": "s14",
+    "title": "Chiếc máy ảnh cũ",
+    "paras": [
+      "Trong ngăn kéo của một chiếc tủ gỗ có chiếc máy ảnh cũ đã lâu không được sử dụng. Nó không còn hiện đại, màn hình nhỏ và đôi khi lấy nét chậm hơn những chiếc máy ảnh mới. Một buổi chiều, anh Phúc lấy nó ra, lau lớp bụi trên ống kính rồi mang theo khi đi dạo quanh khu phố.",
+      "Anh không tìm một cảnh đẹp đặc biệt. Anh chụp chiếc bóng cây đổ trên bức tường, một chiếc xe đạp dựng cạnh hàng rào, vài chiếc lá nằm trên mặt đường sau cơn mưa. Có bức ảnh hơi nhòe, có bức ánh sáng quá mạnh, nhưng anh vẫn giữ lại. Những ngày sau đó, anh tiếp tục mang máy ảnh theo, mỗi lần chỉ chụp vài tấm.",
+      "Cuối tháng, anh in những bức ảnh ra giấy và xếp chúng thành một tập nhỏ. Khi xem lại, anh nhận ra mình đã đi qua nhiều con đường hơn tưởng tượng. Có những góc phố trước đây chỉ lướt qua trong vội vã, nay hiện lên với màu sắc và hình dáng riêng. Anh đặt tập ảnh lên bàn, bên cạnh chiếc máy ảnh vừa được sạc đầy pin."
+    ],
+    "proverb": {
+      "text": "Đôi khi, điều làm nên một ngày đẹp đẽ không phải là nơi ta đến, mà là những gì ta đã kịp nhận ra trên đường.",
+      "by": "Từng Khoảnh Khắc"
+    },
+    "task": "Ghi lại ba điều dễ chịu bạn bắt gặp hôm nay, bằng một bức ảnh, vài dòng chữ hoặc đơn giản là lưu giữ trong trí nhớ."
+  },
+  {
+    "id": "s15",
+    "title": "Ngọn đèn bên cửa sổ",
+    "paras": [
+      "Trên tầng cao của một khu nhà cũ, có căn phòng luôn đặt một chiếc đèn nhỏ bên cửa sổ. Người sống trong căn phòng ấy có thói quen bật đèn vào mỗi buổi tối, sau khi đã dọn dẹp xong mọi việc. Ánh sáng vàng không quá mạnh, chỉ vừa đủ soi rõ chiếc bàn, bình nước và mấy cuốn sách đặt cạnh nhau.",
+      "Một hôm, bóng đèn bất ngờ hỏng. Người chủ phải mang chiếc đèn xuống cửa hàng sửa chữa, rồi tiện đường ghé qua hiệu sách ở góc phố. Anh mua một cuốn sách đã định đọc từ lâu, sau đó đi bộ về nhà qua con đường có hàng cây vừa được cắt tỉa. Tối hôm ấy, căn phòng tối hơn thường lệ, nhưng anh vẫn ngồi bên cửa sổ đọc sách dưới ánh đèn từ con phố hắt vào.",
+      "Ngày hôm sau, chiếc đèn được sửa xong. Anh đặt nó trở lại vị trí cũ, thay một bóng đèn mới có ánh sáng dịu hơn. Trên bàn, cuốn sách mua hôm trước vẫn mở ở trang đầu tiên. Ngoài cửa sổ, vài ô đèn trong những căn hộ đối diện lần lượt sáng lên. Thành phố bước vào buổi tối, mỗi căn phòng giữ một khoảng sáng riêng."
+    ],
+    "proverb": {
+      "text": "Bình yên đôi khi bắt đầu từ việc biết tạo cho mình một góc nhỏ để nghỉ ngơi.",
+      "by": "Từng Khoảnh Khắc"
+    },
+    "task": "Tạo một khoảng thời gian yên tĩnh cho riêng mình tối nay: đọc vài trang sách, nghe một bản nhạc nhẹ hoặc ngồi bên cửa sổ."
+  }
   ]
 };
