@@ -44,337 +44,157 @@ window.BOOK = {
       "line": "Đêm đến, đặt gánh xuống. Ngày mai là một trang mới."
     }
   },
+ {
   "stories": [
     {
       "id": "s01",
       "part": "dawn",
-      "title": "Mặt trời không đợi ai",
+      "title": "Tiệm sửa đồng hồ cuối phố",
       "paras": [
-        "Anh Quân ba mươi bốn tuổi, nghe bảo ngắm bình minh tốt cho đầu óc nên thử đạp xe lên cầu lúc năm rưỡi sáng. Mấy hôm đầu trời xám xịt, chẳng có gì để ngắm ngoài gió lạnh và những ngọn đèn đường chưa kịp tắt.",
-        "Anh vẫn đi. Đến sáng thứ mười hai, mây tản ra, một vệt cam đỏ trồi lên sau dãy nhà, rồi cả dòng sông sáng bừng. Anh dựng xe, đứng im, và thấy lồng ngực mình mở rộng thêm một chút.",
-        "Anh chợt hiểu: mặt trời không hỏi hôm qua của ai ra sao, nó vẫn lên đúng giờ. Mỗi buổi sáng là một lời mời bắt đầu lại, và ai cũng được nhận. Anh đạp xuống cầu, nhanh hơn lúc đi lên."
+        "Cuối con phố nhỏ có một tiệm sửa đồng hồ đã tồn tại gần bốn mươi năm. Cửa tiệm hẹp, biển hiệu bạc màu, bên trong lúc nào cũng có tiếng tích tắc chồng lên nhau. Ông chủ đã già, đôi mắt phải dùng kính lúp mới nhìn rõ những bánh răng bé xíu. Mỗi ngày, ông mở cửa từ rất sớm, kể cả những hôm chẳng có khách.",
+        "Một buổi sáng, chiếc đồng hồ treo tường của tiệm bất ngờ ngừng chạy. Ông tháo nó xuống, đặt lên bàn, kiên nhẫn tìm nguyên nhân. Hóa ra chỉ là một hạt bụi nhỏ mắc giữa hai bánh răng. Ông lau sạch, lên dây cót rồi treo nó trở lại. Tiếng tích tắc quen thuộc tiếp tục vang lên, đều đặn như chưa từng có gián đoạn.",
+        "Ngoài cửa, thành phố đang bắt đầu một ngày mới. Những người đi làm vội vã lướt qua, mỗi người mang theo một lịch trình riêng. Trong tiệm, ông chủ vẫn cúi trên chiếc đồng hồ nhỏ. Nắng sớm chạm vào mặt kính, khiến những chiếc kim ánh lên như đang mang theo một chút bình minh."
       ],
       "proverb": {
-        "text": "Hành trình ngàn dặm bắt đầu từ một bước chân.",
-        "by": "Lão Tử, Đạo Đức Kinh"
+        "text": "Có những điều quý giá không cần chạy nhanh, chỉ cần không ngừng chuyển động.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Đứng dậy, vươn vai thật dài và hít sâu ba lần. Rồi nói với mình: hôm nay mình bắt đầu."
+      "task": "Hãy dành vài phút làm một việc đang bị trì hoãn, dù chỉ là một việc rất nhỏ."
     },
     {
       "id": "s02",
-      "part": "dawn",
-      "title": "Đôi giày để ở cửa",
+      "part": "morning",
+      "title": "Những chiếc lon trên ban công",
       "paras": [
-        "Anh Phúc muốn chạy bộ từ nhiều năm, và năm nào cũng bắt đầu vào thứ hai tuần sau. Tháng này anh đổi cách: không hứa chạy bao nhiêu cây số, chỉ hứa mang giày vào và bước ra khỏi cửa.",
-        "Ngày đầu, anh đi bộ hết một vòng khu phố, thở phì phò. Ngày thứ tư, anh chạy được hai trăm mét đến cột đèn. Ngày thứ mười, anh chạy hết vòng mà không dừng. Chẳng ai vỗ tay, chỉ có tiếng giày nện xuống mặt đường đều đều.",
-        "Một buổi sáng, anh quay về, ngồi bậc thềm cởi giày, mồ hôi nhỏ giọt xuống nền gạch. Anh nghĩ: điều khó nhất chưa bao giờ là chạy, mà là đứng dậy mang giày vào. Và việc đó, anh làm được mỗi ngày."
+        "Ban công căn hộ của bà Mai không có những chậu cây đắt tiền. Bà tận dụng những chiếc lon sữa, hộp bánh và chai nhựa đã cắt đôi để trồng rau thơm. Mỗi chiếc đều được rửa sạch, đục vài lỗ nhỏ dưới đáy rồi xếp ngay ngắn dọc theo lan can. Nhìn từ xa, ban công giống một cửa hàng tạp hóa tí hon vừa được phủ lên màu xanh.",
+        "Có những hạt giống nảy mầm rất nhanh, cũng có những hạt nằm im suốt nhiều tuần. Bà không vội thay đất hay trách chúng. Mỗi sáng, bà tưới một ít nước, nhặt lá khô và xoay những chiếc lon để cây nhận được ánh sáng đều hơn. Một hôm, giữa chiếc lon đựng cà phê cũ, hai chiếc lá non bất ngờ nhô lên.",
+        "Từ đó, ban công có thêm một sắc xanh mới. Những chiếc lon từng chờ ngày bị bỏ đi giờ đón nắng, giữ đất và nuôi những mầm cây bé nhỏ. Trên con phố đông đúc, một khu vườn vẫn âm thầm lớn lên từ những thứ tưởng như đã hết giá trị."
       ],
       "proverb": {
-        "text": "Giọt nước nhỏ rơi mãi rồi cũng đầy bình.",
-        "by": "Kinh Pháp Cú (ý)"
+        "text": "Một mầm xanh nhỏ cũng có thể làm dịu cả một góc trời.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Đặt sẵn đôi giày hoặc quyển sách ngay cạnh cửa, để sáng mai việc đầu tiên đã sẵn sàng."
+      "task": "Chăm sóc một chậu cây hoặc gieo một hạt giống. Nếu chưa có cây, hãy thử bắt đầu bằng một chiếc cốc nhỏ."
     },
     {
       "id": "s03",
-      "part": "dawn",
-      "title": "Con đường không có trên bản đồ",
-      "kind": "real",
+      "part": "morning",
+      "title": "Người giữ lại những chiếc bút chì",
       "paras": [
-        "Hai mươi sáu tuổi, một chàng trai ở Mỹ kể rằng anh chưa từng học đại học. Không có học bổng, học phí lại tăng mỗi năm, nên thay vì đi vay, anh đi làm sớm, trong lúc bạn bè cùng tuổi còn ngồi giảng đường.",
-        "Anh thử vài nghề rồi dừng lại ở nghề thợ hàn, vì làm thử thấy mình làm tốt, và anh tin đây là nghề khó bị máy móc thay thế. Nhiều người khuyên anh đi con đường quen thuộc, nhưng anh chọn đi theo điều mình đã thử và thấy hợp.",
-        "Giờ anh làm năm ngày mỗi tuần, thu nhập đủ để mua nhà và lo cho gia đình. Câu chuyện không nói rằng ai cũng nên bỏ học. Nó nói rằng con đường hợp với mình đôi khi không nằm trên tấm bản đồ mà ai cũng đang cầm."
+        "Trong một cửa hàng văn phòng phẩm, có người đàn ông chuyên thu gom những chiếc bút chì bị bỏ quên. Chúng thường nằm dưới gầm bàn, trong ngăn kéo cũ hoặc lẫn giữa những món đồ thanh lý. Phần lớn chỉ còn một đoạn ngắn, lớp sơn trầy xước và đầu bút đã cùn.",
+        "Ông mang chúng về, gọt lại bằng chiếc gọt bút chì bằng tay. Những đoạn quá ngắn được đặt vào một chiếc hộp riêng, những chiếc còn dùng tốt được xếp theo màu. Công việc ấy chẳng đem lại bao nhiêu tiền. Nhưng mỗi khi nhìn thấy một chiếc bút được viết tiếp sau nhiều tháng nằm im, ông lại thấy vui như vừa tìm được một món đồ thất lạc.",
+        "Một ngày nọ, chiếc hộp bút chì cũ được đặt cạnh quầy tính tiền. Một đứa trẻ chọn lấy chiếc màu vàng ngắn nhất. Nó vừa đủ để bàn tay nhỏ nắm chắc. Khi đứa trẻ rời đi, trên mặt bàn còn sót lại một mẩu gỗ li ti và vài nét chì vụn."
       ],
       "proverb": {
-        "text": "Trên đời vốn không có đường, người ta đi mãi thì thành đường.",
-        "by": "Lỗ Tấn, Cố hương (ý)"
+        "text": "Giá trị của một điều không chỉ nằm ở vẻ ngoài hay quãng đường nó đã đi qua.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Viết ra một con đường bạn muốn thử, dù chưa ai đi trước. Rồi ghi bước nhỏ đầu tiên.",
-      "source": {
-        "name": "Báo Đại biểu Nhân dân, 25/01/2026",
-        "url": "https://daibieunhandan.vn/26-tuoi-bo-dai-hoc-kiem-100-000-usd-moi-nam-nho-nghe-tho-han-10404846.html"
-      }
+      "task": "Tìm một món đồ cũ vẫn còn sử dụng được và trao cho nó một công dụng mới."
     },
     {
       "id": "s04",
-      "part": "dawn",
-      "title": "Hai mươi phút đầu ngày",
+      "part": "noon",
+      "title": "Bữa trưa dưới mái hiên",
       "paras": [
-        "Anh Huy có thói quen mở điện thoại ngay khi mở mắt, và hai mươi phút sau anh đã thấy mình mệt như vừa chạy xong một chặng đường, dù chưa làm gì. Một hôm anh tự đặt ra luật: hai mươi phút đầu tiên của ngày thuộc về mình, điện thoại để ở phòng khác.",
-        "Những ngày đầu anh ngồi không, lúng túng như người thiếu việc làm. Rồi anh thử tưới cây, kéo giãn người, nhìn bầu trời đổi màu ngoài cửa sổ. Lần đầu tiên sau nhiều năm, anh nghe rõ tiếng chim trước hiên.",
-        "Một tháng sau, anh đi vào ngày mới bằng đôi chân vững hơn. Không ai bắt anh làm vậy, và cũng không ai kiểm tra. Chính vì thế, mỗi sáng làm được, anh lại tin mình thêm một chút."
+        "Quán cơm nhỏ nằm ở góc đường, chỉ có vài chiếc bàn inox và một mái hiên đủ che nắng. Buổi trưa, nơi ấy đông người đến mức tiếng muỗng đũa hòa vào tiếng xe ngoài phố. Có người tranh thủ ăn thật nhanh để quay lại văn phòng, có người vừa ăn vừa xem điện thoại, cũng có người chỉ lặng lẽ nhìn dòng xe qua lại.",
+        "Một hôm trời đổ mưa bất chợt. Nước từ mái hiên chảy thành từng dòng, khiến vài người đi đường phải nép sát vào cửa quán. Bà chủ kéo thêm chiếc ghế nhựa ra ngoài, dời những chậu cây vào trong và để lại một khoảng trống khô ráo dưới mái che. Không ai phải gọi món hay giải thích điều gì.",
+        "Mưa kéo dài gần hết buổi trưa. Khi trời tạnh, những người trú mưa lần lượt rời đi. Trên chiếc ghế nhựa còn một vệt nước nhỏ, cạnh đó là chiếc lá bàng vừa rơi xuống. Bữa cơm của bà chủ đã nguội, nhưng nồi canh vẫn còn ấm."
       ],
       "proverb": {
-        "text": "Hãy tự thắp đuốc lên mà đi.",
-        "by": "Lời Phật dạy, Kinh Đại Bát Niết Bàn"
+        "text": "Lòng tốt đôi khi chỉ cần một khoảng nhỏ để người khác được bình yên.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Sáng mai, để điện thoại ở phòng khác và dành 20 phút đầu tiên cho chính mình."
+      "task": "Hãy để ý một người xung quanh và làm một việc nhỏ giúp họ thuận tiện hơn hôm nay."
     },
     {
       "id": "s05",
-      "part": "morning",
-      "title": "Đôi tay học lại nghề cũ",
-      "kind": "real",
+      "part": "afternoon",
+      "title": "Con đường có thêm một khúc quanh",
       "paras": [
-        "Ở Bắc Ninh, một chàng trai hai mươi tư tuổi tốt nghiệp đại học rồi làm đủ việc: nhân viên khu công nghiệp, bán hàng, quản lý ngành hàng. Việc nào cũng ổn, nhưng không việc nào là của anh. Trong khi đó, nghề nặn phỗng đất của gia đình ngày một thưa người làm.",
-        "Ông nội anh, bảy mươi bốn tuổi, là một trong những nghệ nhân cuối cùng còn giữ nghề. Nhìn ông ngày một cao tuổi, anh quyết định nghỉ việc để học lại từ đầu, từ khâu chuẩn bị đất đến tạo hình từng con phỗng. Đôi tay quen gõ phím phải làm quen với đất sét.",
-        "Anh còn kể về nghề trên mạng xã hội và mở những buổi trải nghiệm cho người trẻ. Đơn đặt hàng vẫn đến quanh năm, và ông nội vui khi thấy lớp trẻ bắt đầu để ý đến nghề của mình. Có những điều quý nằm ngay trong nhà, chỉ chờ một người chịu quay lại học."
+        "Con đường đến trường của Minh vốn rất thẳng. Từ nhà đến cổng trường chỉ mất mười phút đi bộ, nhưng từ ngày con hẻm bên cạnh được mở rộng, Minh bắt đầu đi vòng qua đó. Con đường mới dài hơn một chút, có hàng cây thấp và một bức tường được phủ đầy những hình vẽ trẻ con.",
+        "Ban đầu, Minh chỉ chọn lối ấy vì ít xe cộ. Sau vài tuần, cậu nhận ra buổi chiều ở đây có những điều mà con đường cũ không có: tiếng chổi quét sân từ một căn nhà, mùi bánh nướng thoảng ra từ cửa tiệm, bóng một chú mèo nằm dài trên nắp cống. Có hôm cậu đi chậm đến mức chiếc xe đạp của bạn cùng lớp đã vượt qua từ lâu.",
+        "Một ngày cuối học kỳ, bức tường được sơn lại màu trắng. Những hình vẽ biến mất, con hẻm trông rộng và sạch hơn. Minh vẫn đi qua đó. Cậu phát hiện ở góc tường mới có một nhánh cây nhỏ mọc ra từ khe gạch, xanh đến mức khó có thể bỏ qua."
       ],
       "proverb": {
-        "text": "Ôn điều cũ mà biết điều mới.",
-        "by": "Khổng Tử, Luận Ngữ"
+        "text": "Đôi khi, đi chậm hơn một chút lại giúp ta nhìn thấy nhiều hơn.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Hỏi một người lớn tuổi trong nhà về một việc họ làm giỏi, và nhờ họ chỉ bạn một bước.",
-      "source": {
-        "name": "Tiền Phong, 13/10/2026",
-        "url": "https://tienphong.vn/chang-trai-bac-ninh-nghi-viec-noi-nghe-nan-phong-dat-cung-ong-noi-post1884637.tpo"
-      }
+      "task": "Thử thay đổi một lộ trình quen thuộc hôm nay và quan sát một điều bạn chưa từng chú ý."
     },
     {
       "id": "s06",
-      "part": "morning",
-      "title": "Ba năm học buổi tối",
-      "kind": "real",
+      "part": "dusk",
+      "title": "Người thợ vá lưới",
       "paras": [
-        "Một anh công nhân quê Cà Mau, làm việc ở Đồng Nai, tình cờ thấy trên mạng xã hội nghề làm mô hình nhà miền Tây thu nhỏ. Anh không có thầy, không có xưởng, chỉ có những buổi tối sau giờ tan ca.",
-        "Từ năm 2022, anh tự học chế tác vào mỗi buổi tối. Ban ngày anh vẫn đi làm như mọi người, chẳng ai biết sau giờ làm anh đang dựng lên một ngôi nhà khác, từng chi tiết một.",
-        "Đến giữa năm 2025, anh nghỉ việc, về quê mở xưởng thủ công ngay tại nhà. Giờ nghề ấy cho anh thu nhập gần nửa tỷ đồng mỗi năm, và quan trọng hơn, cho anh một việc để mỗi sáng thức dậy thấy đáng làm. Ba năm học buổi tối hóa ra là chặng chuẩn bị dài nhất, và đáng nhất."
+        "Ở bến sông, có một người thợ già chuyên vá lưới đánh cá. Công việc của ông diễn ra bên chiếc ghế gỗ thấp, giữa những cuộn dây đủ màu và mùi nước sông ngai ngái. Những tấm lưới mang đến thường rách ở nhiều chỗ, có chỗ chỉ một mắt lưới bị đứt, có chỗ cả mảng lớn đã bung ra.",
+        "Ông không bao giờ bắt đầu từ chỗ rách lớn nhất. Ông đặt tấm lưới lên đùi, tìm một đầu dây còn chắc rồi lần theo từng mắt lưới. Có khi một đoạn vá xong lại phát hiện thêm một chỗ hỏng khác. Ông cứ thế làm, cho đến khi tấm lưới có thể được cuộn lại gọn gàng.",
+        "Chiều xuống, những chiếc thuyền lần lượt rời bến. Một tấm lưới vừa vá xong được đặt lên mạn thuyền, còn đọng vài giọt nước. Người thợ già thu dọn dây, phủi những sợi xơ trên đầu gối rồi nhìn mặt sông đang chuyển màu. Ngày mai, những tấm lưới khác lại được mang đến."
       ],
       "proverb": {
-        "text": "Có công mài sắt, có ngày nên kim.",
-        "by": "Tục ngữ Việt Nam"
+        "text": "Điều được gìn giữ bằng sự kiên nhẫn thường bền hơn điều được làm trong vội vã.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Dành 20 phút tối nay cho một kỹ năng bạn muốn học. Chỉ 20 phút thôi.",
-      "source": {
-        "name": "Tiền Phong, 06/08/2026",
-        "url": "https://tienphong.vn/bo-pho-ve-que-lam-mo-hinh-nha-mien-tay-thu-gan-nua-ti-moi-nam-post1865293.tpo"
-      }
+      "task": "Chọn một việc còn dang dở và kiên nhẫn hoàn thành từng phần, không cần vội."
     },
     {
       "id": "s07",
-      "part": "morning",
-      "title": "Bản vẽ bị trả lại",
+      "part": "afternoon",
+      "title": "Bản nhạc từ những ô cửa",
       "paras": [
-        "Anh Sơn nộp bản thiết kế lần thứ nhất thì bị trả lại, lần thứ hai cũng thế. Lần thứ ba, sếp chỉ nhìn một lúc rồi nói: \"Em làm lại phần mặt tiền.\" Anh về chỗ ngồi, mặt nóng bừng, định bỏ hết.",
-        "Nhưng tối đó anh ngồi đọc lại từng ghi chú của sếp, và nhận ra những chỗ bị gạch đều có lý. Anh vẽ lại, lần này không còn vẽ để được duyệt, mà vẽ để hiểu vì sao căn nhà cần đón nắng từ hướng đó. Mỗi lần bị trả lại, anh học thêm một điều mà sách chưa dạy.",
-        "Bản thứ tư được nhận, và hơn thế nữa, sếp giao anh phụ trách cả công trình sau đó. Anh hiểu rằng tảng đá chắn đường năm nào chính là bậc thang anh đã bước lên."
+        "Khu tập thể cũ có một âm thanh rất riêng vào mỗi buổi chiều. Từ tầng hai vọng xuống tiếng máy may, tầng ba có tiếng dao thớt, tầng bốn là tiếng nước chảy qua vòi. Thỉnh thoảng, một chiếc radio phát bản nhạc cũ, rồi nhanh chóng bị tiếng xe ngoài đường lấn át.",
+        "Một ngày mất điện, những âm thanh quen thuộc bỗng trở nên rõ ràng hơn. Không còn tiếng quạt máy hay tiếng tivi, người ta nghe thấy tiếng chim trên dây điện, tiếng dép kéo trên cầu thang và tiếng gió lùa qua những ô cửa mở. Một đứa trẻ ngồi bên cửa sổ thổi sáo, âm thanh còn vụng về nhưng vang xa giữa các tầng nhà.",
+        "Điện có lại sau gần một giờ. Quạt quay, tivi sáng, những căn phòng tiếp tục nhịp sống thường ngày. Nhưng trong vài ngày sau đó, người ta vẫn thường mở cửa sổ lâu hơn một chút. Bản nhạc từ những ô cửa không còn nguyên vẹn như buổi mất điện, nhưng khu tập thể dường như đã có thêm một điều gì đó."
       ],
       "proverb": {
-        "text": "Điều cản đường chính là con đường.",
-        "by": "Marcus Aurelius, Suy tưởng (ý)"
+        "text": "Thế giới quanh ta luôn có âm thanh đẹp đẽ, miễn là ta còn dành chỗ để lắng nghe.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Nghĩ về một trở ngại hiện tại và viết ra một điều nó đang dạy bạn."
+      "task": "Tắt các thiết bị phát âm thanh trong vài phút và lắng nghe những âm thanh tự nhiên quanh bạn."
     },
     {
       "id": "s08",
-      "part": "morning",
-      "title": "Xe cà phê đầu hẻm",
+      "part": "evening",
+      "title": "Chiếc ghế được sơn màu xanh",
       "paras": [
-        "Ngày đầu bán cà phê bằng chiếc xe đẩy cũ, anh Bình chỉ bán được ba ly, trong đó có một ly là của chính anh. Tối về anh ngồi nhìn đống ly nhựa còn nguyên, tự hỏi mình có làm đúng không.",
-        "Sáng hôm sau anh vẫn ra, đến sớm hơn nửa tiếng, lau xe sạch bóng. Anh nhớ tên từng khách, nhớ ai uống ít đường, ai thích thêm đá. Tuần thứ ba, có người đứng chờ anh pha xong ly trước mặt họ.",
-        "Một năm sau, anh thuê được mặt bằng nhỏ có mái che. Ngày khai trương, anh vẫn dùng chiếc xe đẩy cũ làm quầy pha. Anh bảo nó là người thầy đầu tiên, đã dạy anh rằng mọi thứ lớn đều bắt đầu từ ba ly cà phê."
+        "Ở công viên gần nhà, có một chiếc ghế gỗ cũ nằm dưới tán cây. Lớp sơn nâu đã bong tróc, vài thanh gỗ xuất hiện những vết nứt nhỏ. Người ta thường ngồi ở đó để nghỉ chân, buộc dây giày hoặc chờ người thân tập thể dục.",
+        "Một buổi sáng, chiếc ghế được mang đi sửa. Vài ngày sau, nó trở lại với lớp sơn màu xanh lá. Màu xanh hơi khác với màu của những chiếc ghế còn lại, nổi bật giữa nền gạch xám và những tán cây. Ban đầu, nhiều người đi ngang còn ngập ngừng trước sự thay đổi ấy. Rồi một bà cụ đặt chiếc túi xuống, một người chạy bộ ngồi nghỉ, một cậu bé dùng ngón tay vẽ một vòng tròn trên lớp sơn đã khô.",
+        "Từ đó, chiếc ghế xanh trở thành điểm hẹn không chính thức của công viên. Không có bảng tên, cũng chẳng có ai nhận mình là người chọn màu. Mỗi chiều, khi nắng nghiêng qua tán lá, chiếc ghế lại sáng lên giữa những khoảng bóng râm."
       ],
       "proverb": {
-        "text": "Trời sắp trao trọng trách cho ai, ắt trước hết rèn chí người ấy.",
-        "by": "Mạnh Tử (ý)"
+        "text": "Một thay đổi nhỏ cũng có thể mở ra một cách nhìn mới về những điều quen thuộc.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Viết ra một việc khó bạn đang làm dở, rồi tự nói với mình: mình đang được rèn."
+      "task": "Thay đổi một góc nhỏ trong không gian sống của bạn để mang đến cảm giác mới mẻ."
     },
     {
       "id": "s09",
-      "part": "noon",
-      "title": "Mười lăm phút trong hàng đợi",
-      "kind": "real",
+      "part": "night",
+      "title": "Ánh đèn trong căn bếp nhỏ",
       "paras": [
-        "Ở Kenya, một người đứng xếp hàng trong tiệm bánh để ý dòng chữ viết tắt trên chiếc áo phông của người đứng trước. Anh tò mò, và quyết định hỏi thẳng: chữ ấy có nghĩa là gì?",
-        "Câu hỏi nhỏ ấy mở ra một cuộc trò chuyện kéo dài mười lăm phút, và cả hai đều thấy vui. Họ không cần biết nhau từ trước, cũng không cần chủ đề gì to tát, chỉ có một chiếc áo và một chút tò mò.",
-        "Nhà tâm lý học Gillian Sandstrom đã nghiên cứu những cuộc trò chuyện thoáng qua với người lạ, và thấy chúng đủ làm tâm trạng khá lên. Ta hay nghĩ phải thân thì mới nên nói. Đôi khi chỉ cần một câu hỏi tò mò là đủ để hôm nay nhẹ hơn."
+        "Mỗi tối, căn bếp của ông Thành luôn sáng đèn lâu hơn những phòng khác trong khu nhà. Ông sống một mình và có thói quen nấu nhiều hơn một phần ăn. Không phải vì ông ăn khỏe, mà vì ông thường chia thức ăn vào những chiếc hộp nhỏ, để sẵn trong tủ lạnh cho những ngày bận rộn.",
+        "Ông nấu không cầu kỳ. Một nồi canh rau, đĩa trứng chiên, đôi khi thêm ít cá kho. Khi thức ăn nguội, ông ghi ngày tháng lên từng chiếc hộp rồi xếp chúng ngay ngắn. Có hôm nấu nhiều, ông mang một phần sang cho người hàng xóm mới chuyển đến. Có hôm chẳng có ai nhận, ông lại để dành cho ngày hôm sau.",
+        "Đêm xuống, ánh đèn bếp hắt qua ô cửa nhỏ. Trên bàn là chiếc khăn lau đã gấp gọn, bên cạnh một bát trái cây và quyển lịch mở sẵn. Căn phòng không rộng, nhưng mọi thứ đều có chỗ của mình. Ngoài kia, thành phố vẫn sáng bởi hàng nghìn ô cửa khác."
       ],
       "proverb": {
-        "text": "Một câu hỏi nhỏ có thể mở ra một cuộc trò chuyện dài.",
-        "by": ""
+        "text": "Sự ấm áp không nhất thiết phải đến từ những điều lớn lao.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Hôm nay hỏi một người ít quen một câu nhỏ, như về chiếc áo họ mặc hay món họ đang chọn.",
-      "source": {
-        "name": "NPR (đăng lại trên KUNC), 06/09/2026",
-        "url": "https://www.kunc.org/npr-news/2026-09-06/whatever-happened-to-kindness-spoiler-alert-our-readers-prove-its-alive-and-well"
-      }
+      "task": "Chuẩn bị một điều nhỏ cho ngày mai, để bản thân hoặc một người khác có khởi đầu dễ chịu hơn."
     },
     {
       "id": "s10",
-      "part": "noon",
-      "title": "Những đôi tay nhỏ ngoài sân lúa",
-      "kind": "real",
+      "part": "dawn",
+      "title": "Chuyến xe buýt đầu tiên",
       "paras": [
-        "Trời sắp mưa, lúa trên sân còn chưa kịp thu. Một bé gái loay hoay không xuể, và bật khóc.",
-        "Nghe tiếng khóc, mấy bạn nhỏ hàng xóm chạy sang, không ai nhờ, không ai bảo. Các bạn cùng nhau dọn lúa giúp bé gái trước cơn mưa. Đoạn video ghi lại cảnh ấy được đăng trên Tuổi Trẻ, và nhiều người xem xong đều thấy lòng ấm lên.",
-        "Người lớn thường nghĩ giúp đỡ cần cân nhắc, cần một lý do. Trẻ con thì chỉ cần nghe tiếng ai đó cần mình. Có lẽ ta nên giữ lại một chút phản xạ ấy, để khi có tiếng gọi, mình là người chạy sang đầu tiên."
+        "Chuyến xe buýt đầu tiên trong ngày thường có rất ít hành khách. Bác tài quen từng ổ gà, từng khúc cua và cả chiếc đèn giao thông hay chuyển màu chậm ở ngã tư. Trên xe, những người ngồi cách nhau vài hàng ghế, mỗi người mang theo một buổi sáng chưa bắt đầu hẳn.",
+        "Có một cô gái thường lên ở trạm thứ ba, mang theo chiếc túi vải và một bình nước nhỏ. Một bác công nhân xuống ở trạm thứ năm, một người bán hoa lên ở trạm thứ bảy với những bó cúc còn đẫm sương. Họ hiếm khi nhìn nhau, nhưng dần trở thành những gương mặt quen thuộc trong cùng một hành trình.",
+        "Một hôm, người bán hoa không xuất hiện. Chiếc ghế gần cửa sổ trống suốt chuyến đi. Đến trạm cuối, bác tài nhìn thấy một cánh hoa cúc mắc ở khe ghế. Bác nhặt lên, đặt cạnh bảng điều khiển rồi tắt máy. Sáng hôm sau, chuyến xe lại lăn bánh, những gương mặt quen thuộc lần lượt xuất hiện."
       ],
       "proverb": {
-        "text": "Bán anh em xa, mua láng giềng gần.",
-        "by": "Tục ngữ Việt Nam"
+        "text": "Những cuộc gặp gỡ bình dị đôi khi làm nên vẻ đẹp của một hành trình dài.",
+        "by": "Từng Khoảnh Khắc"
       },
-      "task": "Hôm nay làm một việc nhỏ giúp người xung quanh mà không chờ ai nhờ: giữ cửa, nhấc hộ một món đồ, hay dọn giúp một góc chung.",
-      "source": {
-        "name": "Tuổi Trẻ, mục Ấm lòng, 19/10/2026",
-        "url": "https://tuoitre.vn/am-long.html"
-      }
-    },
-    {
-      "id": "s11",
-      "part": "noon",
-      "title": "Điều chưa nói trong cuộc họp",
-      "paras": [
-        "Trong cuộc họp, anh Tín thường là người nói nhiều nhất. Hôm ấy, anh thử làm ngược lại: ngồi yên, lắng nghe đến khi mọi người nói xong. Cô đồng nghiệp ít lời nhất nhóm bỗng đưa ra một ý khiến cả phòng im lặng.",
-        "Anh ghi lại ý đó, hỏi thêm hai câu để hiểu cho rõ chứ không vội phản biện. Hóa ra điều cô ấy lo lắng bấy lâu chính là chỗ cả dự án đang hở. Chỉ vì có người nghe, điều đó mới được nói thành lời.",
-        "Sau buổi họp, anh nhận ra mình chưa bao giờ hiểu hết một ai, và có lẽ cũng không cần. Chỉ cần hiểu đủ để người ta thấy mình được tôn trọng, là đủ để làm việc cùng nhau."
-      ],
-      "proverb": {
-        "text": "Hiểu người là trí, hiểu mình mới là sáng.",
-        "by": "Lão Tử, Đạo Đức Kinh"
-      },
-      "task": "Trong cuộc trò chuyện tiếp theo, đợi người kia nói xong rồi hãy trả lời."
-    },
-    {
-      "id": "s12",
-      "part": "noon",
-      "title": "Góp ý sau cánh cửa",
-      "paras": [
-        "Anh Thiện thấy cậu nhân viên mới làm sai một con số trong báo cáo, mà cuộc họp sắp bắt đầu. Anh định chỉ ngay trước mọi người, vì nghĩ thẳng thắn là tốt.",
-        "Nhưng anh nhớ lại lần mình bị chỉ lỗi trước cả phòng, mặt nóng bừng và không nghe lọt một lời nào. Anh nhắn riêng: \"Em xem lại ô thứ ba nhé, anh nghĩ có nhầm số.\" Cậu ấy sửa trong hai phút, rồi nhắn lại một chữ: \"Cảm ơn anh.\"",
-        "Cuộc họp trôi qua êm. Anh học được rằng góp ý có thể thẳng mà vẫn nhẹ, và rằng cách ta nói quan trọng không kém điều ta nói."
-      ],
-      "proverb": {
-        "text": "Điều mình không muốn, đừng làm cho người.",
-        "by": "Khổng Tử, Luận Ngữ"
-      },
-      "task": "Nếu cần góp ý ai hôm nay, hãy nói riêng và nói bằng giọng bạn muốn được nghe."
-    },
-    {
-      "id": "s13",
-      "part": "dusk",
-      "title": "Ổ bánh mì chua thứ bảy",
-      "kind": "idea",
-      "paras": [
-        "Anh Hiếu ba mươi sáu tuổi quyết định học làm bánh mì chua vì nghe nói nó khó. Ổ đầu tiên cứng như gạch, ổ thứ hai dẹt lép, ổ thứ ba chua đến nhăn mặt. Anh bật cười, ghi vào cuốn sổ nhỏ: “Men chưa chịu mình, hoặc mình chưa chịu nó.”",
-        "Mỗi tối anh dành mười lăm phút nuôi men, nhào bột, chờ bột nở. Anh học cách nhìn bọt khí, ngửi mùi men, đoán lúc bột đủ chín. Những điều ấy không có trong công thức, chỉ đến khi tay làm đủ lâu mới biết.",
-        "Ổ thứ bảy phồng lên, vỏ vàng nâu, nứt một đường đẹp như vẽ. Anh cắt một lát, mùi thơm lan khắp bếp. Anh mang nửa ổ sang cho người hàng xóm, và nhận lại một lời khen làm anh cười cả buổi tối. Kiên nhẫn hóa ra là một kỹ năng, và anh học được nó từ một cục bột."
-      ],
-      "proverb": {
-        "text": "Việc khó trong thiên hạ đều bắt đầu từ chỗ dễ.",
-        "by": "Lão Tử, Đạo Đức Kinh (ý)"
-      },
-      "task": "Chọn một kỹ năng mới và dành 15 phút tối nay cho nó. Hôm sau lặp lại.",
-      "source": {
-        "name": "Hawaii News Now, 30/09/2026",
-        "url": "https://www.hawaiinewsnow.com/2026/09/30/learning-new-tricks-surprising-way-new-hobbies-boost-your-brain-you-age/",
-        "idea": "Các chuyên gia lão hóa trong bài cho biết học một kỹ năng mới giúp não hình thành thêm kết nối, và cần thời gian, kiên nhẫn."
-      }
-    },
-    {
-      "id": "s14",
-      "part": "dusk",
-      "title": "Chiếc xe đạp cũ",
-      "paras": [
-        "Chiếc xe đạp của anh Hải nằm ở góc sân đã hai năm, xích rỉ, lốp xẹp. Chiều thứ bảy, anh lôi nó ra, trải tờ báo xuống nền, và quyết định xem mình có sửa nổi không.",
-        "Mất cả buổi chiều. Anh tra cách tra dầu xích trên điện thoại, vá lốp lần đầu thì hụt hơi, lần hai mới kín. Tay lấm lem, tóc dính mồ hôi. Đến lúc nắng nhuộm vàng góc sân, anh dắt xe ra cổng, ngồi lên và đạp thử.",
-        "Bánh xe quay êm. Gió chiều thổi qua mái tóc, mát rượi. Anh đạp một vòng quanh dãy nhà, vừa đạp vừa bật cười thành tiếng. Người anh thắng hôm nay không phải ai khác, mà chính là cái giọng nói bảo \"thôi để mai\"."
-      ],
-      "proverb": {
-        "text": "Thắng ngàn quân không bằng thắng chính mình.",
-        "by": "Kinh Pháp Cú (ý)"
-      },
-      "task": "Làm ngay một việc bạn vẫn để dành cho \"để mai\". Chỉ cần bắt đầu."
-    },
-    {
-      "id": "s15",
-      "part": "dusk",
-      "title": "Cơn mưa giữa đường",
-      "paras": [
-        "Anh Khải đang trên đường đi họp thì mưa đổ xuống, không áo mưa. Phản xạ đầu tiên là bực bội: sao lại hôm nay? Anh tấp vào mái hiên một quán nhỏ, nhìn đồng hồ, nhìn áo ướt.",
-        "Rồi anh chợt để ý: mưa chưa từng nhắm vào anh. Cơn mưa vẫn rơi như đã rơi cho mọi mái nhà. Anh gọi điện báo trễ mười phút, rồi đứng nhìn hạt mưa nhảy trên mặt đường, ngửi mùi đất ẩm bốc lên. Mười phút ấy, anh thở ra thật dài.",
-        "Khi mưa nhỏ dần, anh đi tiếp, áo còn ẩm nhưng đầu óc nhẹ. Cuộc họp hôm đó diễn ra tốt hơn anh nghĩ. Anh chợt hiểu thứ làm mình khổ hôm nay chưa chắc là cơn mưa, mà là cách mình đứng nhìn nó."
-      ],
-      "proverb": {
-        "text": "Điều làm ta bất an không phải sự việc, mà là cách ta nhìn sự việc.",
-        "by": "Epictetus (ý)"
-      },
-      "task": "Lần tới bực vì điều không đổi được, hít vào bốn nhịp, thở ra sáu nhịp, rồi hỏi: mình làm được gì ngay bây giờ?"
-    },
-    {
-      "id": "s16",
-      "part": "dusk",
-      "title": "Nỗi sợ to hơn sự thật",
-      "paras": [
-        "Suốt một tuần, anh Vinh mường tượng buổi phỏng vấn như một phiên tòa: người đối diện lạnh lùng, câu hỏi hóc búa, và anh nói lắp ngay từ câu chào. Đêm trước, anh gần như không ngủ.",
-        "Sáng hôm sau anh bước vào phòng, và người phỏng vấn chỉ là một người đàn ông mỉm cười, hỏi han như hỏi chuyện. Anh trả lời thật, có câu vấp, có câu không biết thì nói không biết. Buổi gặp kéo dài hai mươi phút và dễ chịu hơn mọi điều anh tưởng.",
-        "Anh không trúng tuyển, nhưng lúc bước ra, anh cười với chính mình. Cả tuần lo sợ hóa ra chỉ là cái bóng, lớn gấp mười lần vật thật. Từ đó, mỗi khi sợ, anh hỏi: đây là điều đã xảy ra, hay điều mình đang tưởng tượng?"
-      ],
-      "proverb": {
-        "text": "Ta thường sợ trong tưởng tượng nhiều hơn chịu đựng trong thực tế.",
-        "by": "Seneca (ý)"
-      },
-      "task": "Viết ra một nỗi lo hiện tại, rồi gạch dưới phần nào là thật và phần nào mới chỉ là tưởng tượng."
-    },
-    {
-      "id": "s17",
-      "part": "night",
-      "title": "Cuốn sổ ba dòng",
-      "paras": [
-        "Anh Minh ba mươi hai tuổi có thói quen viết ba dòng vào cuốn sổ bìa xanh trước khi đi ngủ. Chỉ ba điều anh làm được trong ngày, không cần dài.",
-        "Có hôm anh viết: \"Chạy xong năm vòng. Nấu bữa tối. Gọi điện cho mẹ.\" Có hôm bận rộn hơn, anh chỉ viết: \"Dậy đúng giờ. Đi làm. Đi ngủ sớm.\" Anh không đem ngày này ra so với ngày khác, vì ngày nào cũng có ba dòng của riêng nó.",
-        "Đêm giao thừa, anh lật lại cuốn sổ đã dày lên, thấy cả một năm dài làm bằng những việc nhỏ xíu mà mình chưa từng bỏ. Anh gấp sổ lại, mỉm cười, và nói với chính mình: cảm ơn nhé."
-      ],
-      "proverb": {
-        "text": "Ngày hôm nay đã xong, và bạn đã làm hết sức mình. Thế là đủ.",
-        "by": ""
-      },
-      "task": "Viết ba điều bạn làm được hôm nay lên một mảnh giấy, rồi tự nói với mình: cảm ơn nhé."
-    },
-    {
-      "id": "s18",
-      "part": "night",
-      "title": "Mười hơi thở trên sân thượng",
-      "paras": [
-        "Cuối ngày, anh Đông lên sân thượng với ly trà nguội. Đầu óc anh còn đầy tiếng họp, tin nhắn, danh sách việc chưa xong, ồn như chợ vỡ.",
-        "Anh ngồi xuống, đếm mười hơi thở. Hơi thứ ba, anh nghĩ đến báo cáo. Hơi thứ sáu, anh nghĩ đến bữa tối. Anh mỉm cười, kéo tâm trí về, đếm lại từ một. Đến lần thứ ba, tiếng ồn trong đầu lắng xuống, và anh nghe được gió thổi qua mái tôn, nghe tiếng ai đó gọi con về ăn cơm.",
-        "Ngôi sao đầu tiên hiện lên giữa dải trời tím. Anh ngồi thêm một lúc, rồi xuống nhà. Anh hiểu rằng bình yên không cần đi đâu xa, nó nằm ngay sau mười hơi thở, miễn là mình chịu ngồi xuống."
-      ],
-      "proverb": {
-        "text": "Mọi việc đều do tâm dẫn đầu.",
-        "by": "Kinh Pháp Cú (ý)"
-      },
-      "task": "Ngồi yên đếm mười hơi thở. Nếu tâm trí đi lạc, mỉm cười và đếm lại từ một."
-    },
-    {
-      "id": "s19",
-      "part": "night",
-      "title": "Bàn tay mở ra",
-      "paras": [
-        "Anh Nghĩa có thói quen siết chặt mọi thứ: kế hoạch, thời tiết, cả cách người khác nghĩ về mình. Tối nào anh cũng nằm mà đầu chạy lại những chuyện không kiểm soát nổi.",
-        "Một hôm, anh kẻ một đường giữa tờ giấy. Bên trái ghi những việc nằm trong tay mình: giờ dậy, bữa ăn, lời nói, bài tập hôm nay. Bên phải ghi những việc không phải của mình: mưa nắng, lời bàn tán, kết quả. Anh nhìn bên phải một lúc, rồi gập tờ giấy lại.",
-        "Từ đó anh dồn sức cho cột bên trái. Anh vẫn có những ngày bực dọc, nhưng bàn tay anh đã biết mở ra. Khi thôi nắm chặt, anh nhận ra tay mình còn nhiều chỗ để cầm những điều đáng cầm."
-      ],
-      "proverb": {
-        "text": "Có việc nằm trong tay ta, có việc không. Hãy dồn sức cho việc thứ nhất.",
-        "by": "Epictetus (ý)"
-      },
-      "task": "Kẻ một đường giữa tờ giấy: bên trái việc nằm trong tay bạn, bên phải việc không. Hôm nay chỉ làm cột trái."
-    },
-    {
-      "id": "s20",
-      "part": "night",
-      "title": "Thư gửi mình một năm sau",
-      "paras": [
-        "Đêm cuối năm, anh Trung viết một lá thư cho chính mình của một năm sau. Anh kể điều mình đang cố, điều mình sợ, điều mình mong. Viết xong, anh bỏ vào phong bì, dán kín, ghi ngày mở.",
-        "Anh nhận ra trong lúc viết, mình bắt đầu thấy rõ điều gì thật sự quan trọng. Không phải chiếc xe mới, không phải lời khen, mà là những buổi sáng dậy đúng giờ, những bữa cơm nấu tử tế, những cuộc gọi về nhà.",
-        "Anh cất lá thư vào ngăn kéo. Thời gian không hề ít đi, chỉ là mình có dành nó cho điều đáng dành hay không. Anh tắt đèn, đi ngủ, và lần đầu cảm thấy một năm trước mặt là một trang giấy mời mình viết lên."
-      ],
-      "proverb": {
-        "text": "Không phải ta có quá ít thời gian, mà ta bỏ phí quá nhiều.",
-        "by": "Seneca (ý)"
-      },
-      "task": "Viết ba dòng gửi chính mình của một năm sau, rồi cất vào ngăn kéo."
+      "task": "Hãy để ý một gương mặt quen thuộc quanh bạn và dành cho họ một lời chào chân thành."
     }
   ]
-};
+}};
