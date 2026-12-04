@@ -43,8 +43,7 @@ window.BOOK = {
       "tag": "Biết ơn",
       "line": "Đêm đến, đặt gánh xuống. Ngày mai là một trang mới."
     }
-  },
- {
+  }, 
   "stories": [
     {
       "id": "s01",
@@ -197,4 +196,4 @@ window.BOOK = {
       "task": "Hãy để ý một gương mặt quen thuộc quanh bạn và dành cho họ một lời chào chân thành."
     }
   ]
-}};
+};
