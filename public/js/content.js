@@ -43,7 +43,7 @@ window.BOOK = {
       "tag": "Biết ơn",
       "line": "Đêm đến, đặt gánh xuống. Ngày mai là một trang mới."
     }
-  }, 
+  },
   "stories": [
     {
       "id": "s01",
@@ -59,6 +59,21 @@ window.BOOK = {
         "by": "Từng Khoảnh Khắc"
       },
       "task": "Hãy dành vài phút làm một việc đang bị trì hoãn, dù chỉ là một việc rất nhỏ."
+    },
+    {
+      "id": "s10",
+      "part": "dawn",
+      "title": "Chuyến xe buýt đầu tiên",
+      "paras": [
+        "Chuyến xe buýt đầu tiên trong ngày thường có rất ít hành khách. Bác tài quen từng ổ gà, từng khúc cua và cả chiếc đèn giao thông hay chuyển màu chậm ở ngã tư. Trên xe, những người ngồi cách nhau vài hàng ghế, mỗi người mang theo một buổi sáng chưa bắt đầu hẳn.",
+        "Có một cô gái thường lên ở trạm thứ ba, mang theo chiếc túi vải và một bình nước nhỏ. Một bác công nhân xuống ở trạm thứ năm, một người bán hoa lên ở trạm thứ bảy với những bó cúc còn đẫm sương. Họ hiếm khi nhìn nhau, nhưng dần trở thành những gương mặt quen thuộc trong cùng một hành trình.",
+        "Một hôm, người bán hoa không xuất hiện. Chiếc ghế gần cửa sổ trống suốt chuyến đi. Đến trạm cuối, bác tài nhìn thấy một cánh hoa cúc mắc ở khe ghế. Bác nhặt lên, đặt cạnh bảng điều khiển rồi tắt máy. Sáng hôm sau, chuyến xe lại lăn bánh, những gương mặt quen thuộc lần lượt xuất hiện."
+      ],
+      "proverb": {
+        "text": "Những cuộc gặp gỡ bình dị đôi khi làm nên vẻ đẹp của một hành trình dài.",
+        "by": "Từng Khoảnh Khắc"
+      },
+      "task": "Hãy để ý một gương mặt quen thuộc quanh bạn và dành cho họ một lời chào chân thành."
     },
     {
       "id": "s02",
@@ -107,7 +122,7 @@ window.BOOK = {
     },
     {
       "id": "s05",
-      "part": "afternoon",
+      "part": "noon",
       "title": "Con đường có thêm một khúc quanh",
       "paras": [
         "Con đường đến trường của Minh vốn rất thẳng. Từ nhà đến cổng trường chỉ mất mười phút đi bộ, nhưng từ ngày con hẻm bên cạnh được mở rộng, Minh bắt đầu đi vòng qua đó. Con đường mới dài hơn một chút, có hàng cây thấp và một bức tường được phủ đầy những hình vẽ trẻ con.",
@@ -137,7 +152,7 @@ window.BOOK = {
     },
     {
       "id": "s07",
-      "part": "afternoon",
+      "part": "dusk",
       "title": "Bản nhạc từ những ô cửa",
       "paras": [
         "Khu tập thể cũ có một âm thanh rất riêng vào mỗi buổi chiều. Từ tầng hai vọng xuống tiếng máy may, tầng ba có tiếng dao thớt, tầng bốn là tiếng nước chảy qua vòi. Thỉnh thoảng, một chiếc radio phát bản nhạc cũ, rồi nhanh chóng bị tiếng xe ngoài đường lấn át.",
@@ -152,7 +167,7 @@ window.BOOK = {
     },
     {
       "id": "s08",
-      "part": "evening",
+      "part": "night",
       "title": "Chiếc ghế được sơn màu xanh",
       "paras": [
         "Ở công viên gần nhà, có một chiếc ghế gỗ cũ nằm dưới tán cây. Lớp sơn nâu đã bong tróc, vài thanh gỗ xuất hiện những vết nứt nhỏ. Người ta thường ngồi ở đó để nghỉ chân, buộc dây giày hoặc chờ người thân tập thể dục.",
@@ -179,21 +194,6 @@ window.BOOK = {
         "by": "Từng Khoảnh Khắc"
       },
       "task": "Chuẩn bị một điều nhỏ cho ngày mai, để bản thân hoặc một người khác có khởi đầu dễ chịu hơn."
-    },
-    {
-      "id": "s10",
-      "part": "dawn",
-      "title": "Chuyến xe buýt đầu tiên",
-      "paras": [
-        "Chuyến xe buýt đầu tiên trong ngày thường có rất ít hành khách. Bác tài quen từng ổ gà, từng khúc cua và cả chiếc đèn giao thông hay chuyển màu chậm ở ngã tư. Trên xe, những người ngồi cách nhau vài hàng ghế, mỗi người mang theo một buổi sáng chưa bắt đầu hẳn.",
-        "Có một cô gái thường lên ở trạm thứ ba, mang theo chiếc túi vải và một bình nước nhỏ. Một bác công nhân xuống ở trạm thứ năm, một người bán hoa lên ở trạm thứ bảy với những bó cúc còn đẫm sương. Họ hiếm khi nhìn nhau, nhưng dần trở thành những gương mặt quen thuộc trong cùng một hành trình.",
-        "Một hôm, người bán hoa không xuất hiện. Chiếc ghế gần cửa sổ trống suốt chuyến đi. Đến trạm cuối, bác tài nhìn thấy một cánh hoa cúc mắc ở khe ghế. Bác nhặt lên, đặt cạnh bảng điều khiển rồi tắt máy. Sáng hôm sau, chuyến xe lại lăn bánh, những gương mặt quen thuộc lần lượt xuất hiện."
-      ],
-      "proverb": {
-        "text": "Những cuộc gặp gỡ bình dị đôi khi làm nên vẻ đẹp của một hành trình dài.",
-        "by": "Từng Khoảnh Khắc"
-      },
-      "task": "Hãy để ý một gương mặt quen thuộc quanh bạn và dành cho họ một lời chào chân thành."
     }
   ]
 };
