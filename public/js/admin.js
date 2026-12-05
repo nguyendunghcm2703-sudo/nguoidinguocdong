@@ -156,7 +156,7 @@
   function startRec() {
     recMsg('');
     if (!navigator.mediaDevices || !window.MediaRecorder) { recMsg('Trình duyệt này không thu âm được. Hãy dùng Chrome, Edge, Firefox hoặc Safari mới.'); return; }
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }).then(function (stream) {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (stream) {
       rec.stream = stream; rec.chunks = [];
       var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
       var mt = types.filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0] || '';
@@ -246,7 +246,7 @@
 
     /* giọng: cắt trầm 110 Hz (loại tiếng chạm máy) -> gain theo RMS -> fade vào/ra */
     var hp = off.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 110; hp.Q.value = 0.7;
-    var gv = off.createGain(), g = vr > 0 ? Math.min(8, TARGET / vr) : 1;
+    var gv = off.createGain(), g = vr > 0 ? Math.min(4, TARGET / vr) : 1;
     gv.gain.setValueAtTime(0, lead);
     gv.gain.linearRampToValueAtTime(g, lead + 0.05);
     gv.gain.setValueAtTime(g, lead + vDur - 0.05);
