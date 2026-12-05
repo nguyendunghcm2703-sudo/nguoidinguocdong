@@ -156,7 +156,7 @@
   function startRec() {
     recMsg('');
     if (!navigator.mediaDevices || !window.MediaRecorder) { recMsg('Trình duyệt này không thu âm được. Hãy dùng Chrome, Edge, Firefox hoặc Safari mới.'); return; }
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (stream) {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }).then(function (stream) {
       rec.stream = stream; rec.chunks = [];
       var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
       var mt = types.filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0] || '';
@@ -217,19 +217,52 @@
     for (var k = 0; k < n; k++) { var v = Math.max(-1, Math.min(1, data[k])); out.setInt16(44 + k * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
     return new Blob([out], { type: 'audio/wav' });
   }
+  function rmsOf(ch, gate) {
+    var s = 0, n = 0;
+    for (var k = 0; k < ch.length; k += 2) { var a = ch[k]; if (Math.abs(a) > gate) { s += a * a; n++; } }
+    return n ? Math.sqrt(s / n) : 0;
+  }
+  function norm(d) {
+    var p = 0, k;
+    for (k = 0; k < d.length; k++) { var a = Math.abs(d[k]); if (a > p) p = a; }
+    if (p > 0) { var g = 0.95 / p; for (k = 0; k < d.length; k++) d[k] *= g; }
+    return d;
+  }
   function renderMix(voiceBuf, musicBuf, level, rate) {
-    var lead = 1.5, tail = 3, dur = lead + voiceBuf.duration + tail;
+    var lead = 1.5, tail = 3, TRIM = 0.3;               /* bỏ 0.3s đầu và cuối (tiếng bấm Thu/Dừng) */
+    var vDur = Math.max(0.2, voiceBuf.duration - TRIM * 2);
+    var dur = lead + vDur + tail;
     var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     var off = new OAC(1, Math.ceil(dur * rate), rate);
-    var peak = 0, ch = voiceBuf.getChannelData(0);
-    for (var k = 0; k < ch.length; k += 4) { var a = Math.abs(ch[k]); if (a > peak) peak = a; }
-    var gv = off.createGain(); gv.gain.value = peak > 0 ? Math.min(4, 0.9 / peak) : 1; gv.connect(off.destination);
-    var vs = off.createBufferSource(); vs.buffer = voiceBuf; vs.connect(gv); vs.start(lead);
+
+    var TARGET = 0.1;                                    /* độ to giọng đọc (RMS) */
+    var vr = rmsOf(voiceBuf.getChannelData(0), 0.01);
+
+    /* master: nén nhẹ để không méo khi giọng + nhạc cộng lại */
+    var comp = off.createDynamicsCompressor();
+    comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 12;
+    comp.attack.value = 0.003; comp.release.value = 0.15;
+    comp.connect(off.destination);
+
+    /* giọng: cắt trầm 110 Hz (loại tiếng chạm máy) -> gain theo RMS -> fade vào/ra */
+    var hp = off.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 110; hp.Q.value = 0.7;
+    var gv = off.createGain(), g = vr > 0 ? Math.min(8, TARGET / vr) : 1;
+    gv.gain.setValueAtTime(0, lead);
+    gv.gain.linearRampToValueAtTime(g, lead + 0.05);
+    gv.gain.setValueAtTime(g, lead + vDur - 0.05);
+    gv.gain.linearRampToValueAtTime(0, lead + vDur);
+    hp.connect(gv); gv.connect(comp);
+    var vs = off.createBufferSource(); vs.buffer = voiceBuf; vs.connect(hp);
+    vs.start(lead, TRIM, vDur);
+
+    /* nhạc: độ to theo giọng đọc. mức 30 ~ -12 dB, mức 100 ~ -2 dB so với giọng */
     if (musicBuf && level > 0) {
-      var m = Math.min(1, level / 100 * 0.4), gm = off.createGain();
+      var mr = rmsOf(musicBuf.getChannelData(0), 0.001);
+      var m = mr > 0 ? Math.min(30, (level / 100 * 0.8) * TARGET / mr) : 0;
+      var gm = off.createGain();
       gm.gain.setValueAtTime(0, 0); gm.gain.linearRampToValueAtTime(m, 1.2);
       gm.gain.setValueAtTime(m, Math.max(1.3, dur - 2.5)); gm.gain.linearRampToValueAtTime(0, dur);
-      gm.connect(off.destination);
+      gm.connect(comp);
       var ms = off.createBufferSource(); ms.buffer = musicBuf; ms.loop = true; ms.connect(gm); ms.start(0);
     }
     return off.startRendering();
@@ -244,10 +277,10 @@
       }).then(function (mb) { return decode(ac, mb); }).catch(function () { msg = 'Chưa có file nhac-nen.mp3, bản thu được lưu không có nhạc nền. '; return null; })
       .then(function (music) {
         return renderMix(voice, music, level, 22050).then(function (r) {
-          var blob = wavOf(r.getChannelData(0), 22050);
+          var blob = wavOf(norm(r.getChannelData(0)), 22050);
           if (blob.size <= 23.5 * 1024 * 1024) return { blob: blob, msg: msg };
           return renderMix(voice, music, level, 16000).then(function (r2) {
-            var b2 = wavOf(r2.getChannelData(0), 16000);
+            var b2 = wavOf(norm(r2.getChannelData(0)), 16000);
             if (b2.size > 23.5 * 1024 * 1024) throw new Error('toolong');
             return { blob: b2, msg: msg + 'Bài dài nên hạ chất lượng âm thanh một chút. ' };
           });
