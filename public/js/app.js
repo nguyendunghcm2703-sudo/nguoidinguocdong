@@ -16,7 +16,7 @@
   var X = window.CHIEM_NGHIEM || { sections: [] };
   var RBASE = X.sections || [], R = RBASE.slice();
   /* điều lưu trên máy chủ: cùng id (hoặc cùng tiêu đề) với một mục có sẵn thì thay đúng mục đó, còn lại thì thêm vào cuối */
-  function setRemote(list) {
+  function setRemote(list, order) {
     var seen = {}, extra = [], next = RBASE.slice();
     var byId = {}, byTitle = {};
     RBASE.forEach(function (x, k) { byId[rid(x, k)] = k; byTitle[x.title] = k; });
@@ -28,6 +28,13 @@
       else extra.push(x);
     });
     R = next.concat(extra);
+    /* thứ tự do admin sắp: điều nào chưa có trong danh sách thì nằm cuối, giữ nguyên thứ tự cũ */
+    if (Array.isArray(order) && order.length) {
+      var pos = {};
+      order.forEach(function (id, n) { pos[id] = n; });
+      R = R.map(function (x, k) { return { x: x, k: k, p: pos[rid(x, k)] != null ? pos[rid(x, k)] : 1e6 }; })
+        .sort(function (a, b) { return a.p - b.p || a.k - b.k; }).map(function (o) { return o.x; });
+    }
   }
   /* trang sách: 0 bìa, 1 mục lục, 2... các truyện, LAST trang cuối.
      Chiêm nghiệm và Ghi tâm là khu riêng, không nằm trong dòng lật trang. */
@@ -873,7 +880,7 @@
     fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) cb(d); }).catch(function () {});
   }
   try { var c1 = JSON.parse(get('tkk-aud') || 'null'); if (c1 && typeof c1 === 'object') AUD = c1; } catch (e) {}
-  try { var c2 = JSON.parse(get('tkk-cn') || 'null'); if (c2) setRemote(c2.sections); } catch (e) {}
+  try { var c2 = JSON.parse(get('tkk-cn') || 'null'); if (c2) setRemote(c2.sections, c2.order); } catch (e) {}
   go(0, 'next');
   loadJson('api/audio-list', function (d) {
     if (d.items) { AUD = d.items; put('tkk-aud', JSON.stringify(AUD)); syncListen(); }
@@ -892,7 +899,7 @@
   });
   loadJson('api/chiem-nghiem', function (d) {
     if (!Array.isArray(d.sections)) return;
-    put('tkk-cn', JSON.stringify(d)); setRemote(d.sections);
+    put('tkk-cn', JSON.stringify(d)); setRemote(d.sections, d.order);
     if (view === 'refl' && stage.querySelector('.refl-list')) showReflList(null, null, true);
   });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

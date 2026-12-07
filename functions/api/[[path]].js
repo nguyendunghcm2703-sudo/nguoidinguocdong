@@ -8,11 +8,15 @@
      GET  /api/stories           danh sách truyện do admin sửa (null nếu chưa sửa lần nào, khi đó dùng bản trong sách)
    Chỉ admin (cần đăng nhập bằng mật khẩu):
      POST /api/login, POST /api/logout, GET /api/me
-     PUT/DELETE /api/audio/<id>, PUT /api/chiem-nghiem, PUT /api/stories, PUT /api/settings */
+     PUT/DELETE /api/audio/<id>, PUT /api/chiem-nghiem, PUT /api/stories, PUT /api/settings,
+     GET /api/audio-meta, PUT /api/audio-meta/<id> */
 
 var MAX_AUDIO = 24 * 1024 * 1024;     /* KV cho tối đa 25 MiB mỗi giá trị */
 var SESSION_SECONDS = 8 * 3600;
 var ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+var MAX_PARA = 8000, MAX_PARAS = 60, MAX_STORIES = 200;   /* giới hạn nội dung: ký tự mỗi đoạn, số đoạn, số truyện */
+var TRACK_RE = /^[\p{L}\p{N} _().\-]{1,120}\.(mp3|m4a|wav|ogg)$/iu;   /* tên file nhạc nền trong public/audio */
+var KEY_RE = /^[A-Za-z0-9_-]{1,80}$/;
 var enc = new TextEncoder();
 
 function json(data, status, extra) {
@@ -55,6 +59,41 @@ function cookie(value, maxAge) {
 }
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
+/* báo rõ lý do khi nội dung quá dài, thay vì âm thầm cắt bớt */
+function lenProblem(list, withExtras) {
+  if (!Array.isArray(list)) return '';
+  for (var i = 0; i < list.length; i++) {
+    var s = list[i];
+    if (!s || typeof s !== 'object') continue;
+    var name = '“' + String(s.title || '').trim().slice(0, 40) + '”';
+    if (String(s.title || '').trim().length > 200) return name + ': tiêu đề quá dài (tối đa 200 ký tự).';
+    if (Array.isArray(s.paras)) {
+      var paras = s.paras.map(function (p) { return String(p == null ? '' : p).trim(); }).filter(Boolean);
+      if (paras.length > MAX_PARAS) return name + ': có ' + paras.length + ' đoạn, tối đa ' + MAX_PARAS + ' đoạn.';
+      for (var j = 0; j < paras.length; j++) {
+        if (paras[j].length > MAX_PARA) return name + ': đoạn ' + (j + 1) + ' dài ' + paras[j].length + ' ký tự, tối đa ' + MAX_PARA + '. Hãy tách thành nhiều đoạn bằng một dòng trống.';
+      }
+    }
+    if (withExtras) {
+      var pv = s.proverb && typeof s.proverb === 'object' ? s.proverb : {};
+      if (String(pv.text || '').trim().length > 400) return name + ': phương ngôn dài quá 400 ký tự.';
+      if (String(s.task || '').trim().length > 600) return name + ': việc nhỏ dài quá 600 ký tự.';
+    }
+  }
+  return '';
+}
+function cleanOrder(v) {
+  if (!Array.isArray(v) || v.length > 400) return [];
+  var seen = {}, out = [];
+  v.forEach(function (x) { x = String(x == null ? '' : x); if (KEY_RE.test(x) && !seen[x]) { seen[x] = 1; out.push(x); } });
+  return out;
+}
+function cleanTrack(v) {
+  v = String(v == null ? '' : v).trim();
+  if (!v) return '';
+  return TRACK_RE.test(v) ? v : null;
+}
+
 function cleanSections(list) {
   if (!Array.isArray(list) || list.length > 200) return null;
   var out = [];
@@ -63,7 +102,7 @@ function cleanSections(list) {
     if (!s || typeof s.title !== 'string' || !Array.isArray(s.paras)) return null;
     var id = String(s.id || '');
     var title = s.title.trim().slice(0, 200);
-    var paras = s.paras.map(function (p) { return String(p).trim().slice(0, 4000); }).filter(Boolean).slice(0, 30);
+    var paras = s.paras.map(function (p) { return String(p).trim().slice(0, MAX_PARA); }).filter(Boolean).slice(0, MAX_PARAS);
     if (!ID_RE.test(id) || !title || !paras.length) return null;
     out.push({ id: id, title: title, paras: paras });
   }
@@ -72,14 +111,14 @@ function cleanSections(list) {
 
 function txt(v, max) { return String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, max); }
 function cleanStories(list) {
-  if (!Array.isArray(list) || list.length < 1 || list.length > 300) return null;
+  if (!Array.isArray(list) || list.length < 1 || list.length > MAX_STORIES) return null;
   var out = [], seen = {};
   for (var i = 0; i < list.length; i++) {
     var s = list[i];
     if (!s || typeof s !== 'object' || !Array.isArray(s.paras)) return null;
     var id = String(s.id || '');
     var title = txt(s.title, 200);
-    var paras = s.paras.map(function (p) { return txt(p, 4000); }).filter(Boolean).slice(0, 30);
+    var paras = s.paras.map(function (p) { return txt(p, MAX_PARA); }).filter(Boolean).slice(0, MAX_PARAS);
     var pv = s.proverb && typeof s.proverb === 'object' ? s.proverb : {};
     var ptext = txt(pv.text, 400);
     if (!ID_RE.test(id) || seen[id] || !title || !paras.length || !ptext) return null;
@@ -104,7 +143,9 @@ function cleanSettings(o) {
   if (!o || typeof o !== 'object') return null;
   var v = Math.round(Number(o.volume));
   if (!(v >= 0 && v <= 100)) return null;
-  return { music: o.music !== false, userControl: o.userControl !== false, volume: v };
+  var out = { music: o.music !== false, userControl: o.userControl !== false, volume: v };
+  if (o.track !== undefined) { var t = cleanTrack(o.track); if (t === null) return null; out.track = t; }
+  return out;
 }
 
 export async function onRequest(context) {
@@ -148,6 +189,28 @@ export async function onRequest(context) {
 
   if (path === 'audio-list' && method === 'GET') {
     return json({ items: await readIndex(cacheOpt) }, 200, { 'cache-control': 'no-cache' });
+  }
+
+  /* bài nhạc và mức nhạc đã dùng cho từng bản thu, để trộn lại đúng như cũ. Chỉ admin đọc và ghi. */
+  if (path === 'audio-meta' && method === 'GET') {
+    if (!(await isAdmin(req, env))) return json({ error: 'unauthorized' }, 401);
+    var mraw = await env.STORE.get('data:audio-meta', { type: 'json' });
+    return json({ meta: mraw && typeof mraw === 'object' ? mraw : {} });
+  }
+  var mm = path.match(/^audio-meta\/([^/]+)$/);
+  if (mm) {
+    if (!ID_RE.test(mm[1])) return json({ error: 'bad-id' }, 400);
+    if (method !== 'PUT') return json({ error: 'method' }, 405);
+    if (!(await isAdmin(req, env))) return json({ error: 'unauthorized' }, 401);
+    var mb;
+    try { mb = await req.json(); } catch (e) { return json({ error: 'bad-request' }, 400); }
+    var mtrack = cleanTrack(mb && mb.track), mlevel = Math.round(Number(mb && mb.level));
+    if (mtrack === null || !(mlevel >= 0 && mlevel <= 100)) return json({ error: 'bad-data' }, 400);
+    var mall = await env.STORE.get('data:audio-meta', { type: 'json' });
+    if (!mall || typeof mall !== 'object') mall = {};
+    mall[mm[1]] = { track: mtrack, level: mlevel };
+    await env.STORE.put('data:audio-meta', JSON.stringify(mall));
+    return json({ ok: true });
   }
 
   var am = path.match(/^audio\/([^/]+)$/);
@@ -218,6 +281,8 @@ export async function onRequest(context) {
       var idx2 = await readIndex();
       delete idx2[id];
       await env.STORE.put('audio-index', JSON.stringify(idx2));
+      var mdel = await env.STORE.get('data:audio-meta', { type: 'json' });
+      if (mdel && typeof mdel === 'object' && mdel[id]) { delete mdel[id]; await env.STORE.put('data:audio-meta', JSON.stringify(mdel)); }
       return json({ ok: true });
     }
     return json({ error: 'method' }, 405);
@@ -233,9 +298,11 @@ export async function onRequest(context) {
       if (!(await isAdmin(req, env))) return json({ error: 'unauthorized' }, 401);
       var payload;
       try { payload = await req.json(); } catch (e) { return json({ error: 'bad-request' }, 400); }
+      var cprob = lenProblem(payload && payload.sections, false);
+      if (cprob) return json({ error: 'too-long', detail: cprob }, 400);
       var clean = cleanSections(payload && payload.sections);
       if (!clean) return json({ error: 'bad-data' }, 400);
-      await env.STORE.put(dkey, JSON.stringify({ sections: clean }));
+      await env.STORE.put(dkey, JSON.stringify({ sections: clean, order: cleanOrder(payload.order) }));
       return json({ ok: true, count: clean.length });
     }
     return json({ error: 'method' }, 405);
@@ -269,6 +336,8 @@ export async function onRequest(context) {
       if (!(await isAdmin(req, env))) return json({ error: 'unauthorized' }, 401);
       var sp;
       try { sp = await req.json(); } catch (e) { return json({ error: 'bad-request' }, 400); }
+      var sprob = lenProblem(sp && sp.stories, true);
+      if (sprob) return json({ error: 'too-long', detail: sprob }, 400);
       var sc = cleanStories(sp && sp.stories);
       if (!sc) return json({ error: 'bad-data' }, 400);
       await env.STORE.put(skey, JSON.stringify({ stories: sc }));

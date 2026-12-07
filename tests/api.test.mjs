@@ -88,3 +88,37 @@ test('bản gốc chưa trộn: chỉ admin đọc/ghi và bị xóa cùng bản
   assert.equal((await call('audio/s05', { method: 'DELETE', headers: { cookie } })).status, 200);
   assert.equal((await call('audio/s05?raw=1', { headers: { cookie } })).status, 404);
 });
+
+test('nội dung quá dài bị báo rõ, không cắt im lặng', async () => {
+  const put = (path, body) => call(path, { method: 'PUT', headers: { cookie }, body: JSON.stringify(body) });
+  const st = { id: 's31', title: 'Dài', paras: ['a'.repeat(7000), 'b'], proverb: { text: 'Câu' }, task: '' };
+  assert.equal((await put('stories', { stories: [st] })).status, 200);
+  assert.equal((await (await call('stories?fresh=1')).json()).stories[0].paras[0].length, 7000);
+  const r = await put('stories', { stories: [{ ...st, paras: ['a'.repeat(8001)] }] });
+  assert.equal(r.status, 400);
+  const d = await r.json(); assert.equal(d.error, 'too-long'); assert.match(d.detail, /đoạn 1 dài 8001/);
+  assert.equal((await put('stories', { stories: [{ ...st, paras: Array.from({ length: 61 }, () => 'x') }] })).status, 400);
+  assert.equal((await put('chiem-nghiem', { sections: [{ id: 'a', title: 'T', paras: ['z'.repeat(8001)] }] })).status, 400);
+});
+test('bài nhạc nền trong cài đặt và nhạc dùng cho từng bản thu', async () => {
+  const put = (x) => call('settings', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ settings: x }) });
+  assert.equal((await put({ volume: 30, track: 'Nhạc nền 2.mp3' })).status, 200);
+  assert.equal((await (await call('settings?fresh=1')).json()).settings.track, 'Nhạc nền 2.mp3');
+  assert.equal((await put({ volume: 30, track: '' })).status, 200);
+  assert.equal((await put({ volume: 30, track: '../x.mp3' })).status, 400);
+  assert.equal((await put({ volume: 30, track: 'x.exe' })).status, 400);
+  const meta = (id, b, h = { cookie }) => call('audio-meta/' + id, { method: 'PUT', headers: h, body: JSON.stringify(b) });
+  assert.equal((await meta('s31', { track: 'a.mp3', level: 20 }, {})).status, 401);
+  assert.equal((await meta('s31', { track: 'a.mp3', level: 200 })).status, 400);
+  assert.equal((await meta('s31', { track: 'a.mp3', level: 20 })).status, 200);
+  assert.equal((await call('audio-meta')).status, 401);
+  assert.deepEqual((await (await call('audio-meta', { headers: { cookie } })).json()).meta.s31, { track: 'a.mp3', level: 20 });
+  await call('audio/s31', { method: 'PUT', headers: { cookie, 'content-type': 'audio/wav' }, body: new Uint8Array([1]) });
+  await call('audio/s31', { method: 'DELETE', headers: { cookie } });
+  assert.equal((await (await call('audio-meta', { headers: { cookie } })).json()).meta.s31, undefined);
+});
+test('thứ tự chiêm nghiệm được lưu và làm sạch', async () => {
+  const put = (b) => call('chiem-nghiem', { method: 'PUT', headers: { cookie }, body: JSON.stringify(b) });
+  assert.equal((await put({ sections: [{ id: 'b', title: 'B', paras: ['x'] }], order: ['b', 'a', 'a', '<x>', 5] })).status, 200);
+  assert.deepEqual((await (await call('chiem-nghiem?fresh=1')).json()).order, ['b', 'a', '5']);
+});

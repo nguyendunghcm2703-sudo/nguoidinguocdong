@@ -20,6 +20,16 @@ if (!plain && /"id"\s*:\s*"DAN-ID-KV-VAO-DAY"/.test(fs.readFileSync('wrangler.js
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, { recursive: true });
 
+// Danh sách nhạc nền: quét public/audio rồi ghi audio/music-list.json để trang admin chọn bài nhạc.
+const AUDIO_EXT = /\.(mp3|m4a|wav|ogg)$/i;
+const audioDir = path.join(OUT, 'audio');
+const tracks = fs.existsSync(audioDir)
+  ? fs.readdirSync(audioDir).filter((f) => AUDIO_EXT.test(f) && fs.statSync(path.join(audioDir, f)).isFile()).sort((x, y) => x.localeCompare(y, 'vi'))
+  : [];
+fs.mkdirSync(audioDir, { recursive: true });
+fs.writeFileSync(path.join(audioDir, 'music-list.json'), JSON.stringify({ tracks }));
+console.log('Nhạc nền tìm thấy: ' + (tracks.length ? tracks.join(', ') : '(chưa có file nào trong public/audio)'));
+
 // Đổi tên cache của service worker để máy người đọc nhận bản mới sau mỗi lần deploy.
 const swPath = path.join(OUT, 'sw.js');
 const stamp = Date.now().toString(36);

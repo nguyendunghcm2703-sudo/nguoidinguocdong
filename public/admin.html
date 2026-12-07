@@ -51,6 +51,7 @@
         <input id="stTitle" class="adm-in" maxlength="200" required>
         <label class="h2" for="stText">Nội dung (cách nhau một dòng trống là sang đoạn mới)</label>
         <textarea id="stText" rows="10" required></textarea>
+        <p class="src" id="stCount" role="status"></p>
         <label class="h2" for="stProv">Phương ngôn</label>
         <input id="stProv" class="adm-in" maxlength="400" required>
         <label class="h2" for="stBy">Tác giả hoặc xuất xứ của phương ngôn</label>
@@ -76,12 +77,14 @@
     <div id="tabSet" class="page" hidden>
       <p class="kick">Cài đặt</p>
       <h1 class="h-story">Nhạc nền</h1>
-      <p class="lead">Nhạc nền được trộn vào bản thu lúc lưu. File nhạc đặt ở public/audio/nhac-nen.mp3.</p>
+      <p class="lead">Nhạc nền được trộn vào bản thu lúc lưu. Bỏ các file nhạc (mp3, m4a, wav, ogg) vào thư mục public/audio rồi deploy, danh sách bài sẽ hiện ở đây.</p>
       <form id="setForm" class="tam-form">
+        <label class="h2" for="setTrack">Bài nhạc nền mặc định</label>
+        <select id="setTrack" class="adm-in"></select>
         <label class="h2" for="setVol">Mức nhạc nền mặc định khi trộn: <span id="setVolV">35</span>%</label>
         <input id="setVol" type="range" min="0" max="100" step="5" value="35">
-        <p class="src">Mức này áp dụng cho các bài thu mới. Đổi mức rồi bấm "Trộn lại tất cả" để áp dụng cho các bài đã thu, không cần thu lại (cần có bản gốc).</p>
-        <div class="btns"><button class="btn" type="submit" id="setSave">Lưu mức mặc định</button><button class="btn ghost" type="button" id="setRemix">Trộn lại tất cả</button></div>
+        <p class="src">Bài nhạc và mức này áp dụng cho các bài thu mới. "Trộn lại tất cả" sẽ trộn lại mọi bài đã thu theo bài nhạc và mức mặc định này, không cần thu lại (cần có bản gốc). Muốn đổi nhạc riêng cho một bài, bấm "Trộn lại" ở bài đó.</p>
+        <div class="btns"><button class="btn" type="submit" id="setSave">Lưu mặc định</button><button class="btn ghost" type="button" id="setRemix">Trộn lại tất cả theo mặc định</button></div>
         <p class="voice-hint" id="setMsg" role="status" hidden></p>
       </form>
     </div>
@@ -94,14 +97,14 @@
         <input id="cnTitle" class="adm-in" maxlength="200" required>
         <label class="h2" for="cnText">Nội dung (cách nhau một dòng trống là sang đoạn mới)</label>
         <textarea id="cnText" rows="7" required></textarea>
+        <p class="src" id="cnCount" role="status"></p>
         <div class="btns"><button class="btn" type="submit" id="cnSave">Thêm điều này</button><button class="btn ghost" type="button" id="cnCancel" hidden>Hủy sửa</button></div>
       </form>
-      <h2 class="h2">Đã lưu trên máy chủ (thêm mới hoặc bản sửa)</h2>
-      <div id="cnList"></div>
-      <h2 class="h2">Có sẵn trong sách</h2>
-      <div id="cnBase"></div>
+      <h2 class="h2">Thứ tự các điều chiêm nghiệm</h2>
+      <p class="src">Thứ tự này là thứ tự người đọc thấy, và cũng là thứ tự khi bấm "Nghe tất cả". Điều có nhãn "có sẵn" nằm trong file sách, các điều còn lại bạn đã thêm từ trang này.</p>
+      <div id="cnAll"></div>
       <p class="src" id="cnRev"></p>
-      <p class="src">Bấm Sửa ở một điều có sẵn để thay nội dung: bản sửa lưu trên Cloudflare KV và thay đúng điều đó cho người đọc (xóa bản sửa ở mục trên để trở về nội dung trong file public/js/chiem-nghiem.js). Các điều thêm ở đây hiện cho người đọc ở lần mở sách kế tiếp (tối đa khoảng một phút).</p>
+      <p class="src">Bấm Sửa ở một điều có sẵn để thay nội dung: bản sửa lưu trên Cloudflare KV và thay đúng điều đó cho người đọc ("Bỏ bản sửa" để trở về nội dung trong file public/js/chiem-nghiem.js). Thay đổi hiện cho người đọc ở lần mở sách kế tiếp (tối đa khoảng một phút).</p>
     </div>
   </section>
 
@@ -120,6 +123,8 @@
     <div class="adm-meter" aria-hidden="true"><i id="recLevel"></i></div>
     <p class="adm-time" id="recTime" role="status">0:00</p>
     <div id="recMixBox" hidden>
+      <label class="h2" for="recTrack">Nhạc nền</label>
+      <select id="recTrack" class="adm-in"></select>
       <label class="h2" for="recMix">Mức nhạc nền: <span id="recMixV">35</span>%</label>
       <input id="recMix" type="range" min="0" max="100" step="5" value="35">
     </div>
