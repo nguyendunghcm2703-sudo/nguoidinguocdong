@@ -116,7 +116,7 @@ window.BOOK = {
       "Từ hôm ấy, Lợi vẫn làm nhanh hơn ông Bảy, nhưng không còn vội đến mức bỏ qua những chỗ tưởng như chưa hỏng. Cậu cũng bắt đầu để một chiếc đèn nhỏ bên cạnh chỗ làm. Mỗi khi có người học nghề đến, cậu không cầm tay làm hộ ngay. Cậu chỉ bật đèn, rồi bảo họ nhìn kỹ thêm một chút."
 ],
     "proverb": {
-      "text": "Muốn sửa một điều cho bền, đôi khi phải bắt đầu từ phần còn vững chứ không chỉ nhìn vào chỗ hỏng.",
+      "text": "Muốn làm một điều cho bền, đôi khi phải chậm lại để nhìn kỹ và chăm chút từng phần.",
       "by": "Từng Khoảnh Khắc"
     },
     "task": "Chia một việc lớn thành những phần nhỏ và hoàn thành từng phần một."
