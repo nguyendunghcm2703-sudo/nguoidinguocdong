@@ -16,31 +16,25 @@ window.CHIEM_NGHIEM = {
       ]
     },
 
-    {
+        {
       id: 'cach-song',
-      title: 'Về cách sống và lòng người',
+      title: "Về quyền được sống theo cách của mình",
       paras: [
-        'Mỗi người đều có một cách hình dung riêng về cuộc sống mình mong muốn. Có người thích sự bình dị, có người muốn trải nghiệm nhiều điều mới mẻ, cũng có người dành cả tuổi trẻ để theo đuổi những ước mơ lớn lao. Không nhất thiết phải sống theo một khuôn mẫu chung mới được xem là thành công hay hạnh phúc. Đôi khi, một cuộc đời không có gì quá nổi bật nhưng luôn khiến người ta cảm thấy an lòng lại là điều đáng quý. Bởi sau tất cả, người trực tiếp trải qua những lựa chọn ấy vẫn là chính mình, chứ không phải những người đứng ngoài nhận xét.',
-
-        'Chúng ta đôi khi dành quá nhiều tâm trí để quan tâm đến cách người khác nhìn nhận mình. Một lời nói không vừa ý cũng khiến lòng bận tâm, một sự thờ ơ cũng đủ làm ta suy nghĩ rất lâu. Nhưng tình cảm và sự trân trọng vốn không phải những thứ có thể đạt được bằng cách cố gắng nhiều hơn từ một phía. Càng cố tìm kiếm sự công nhận ở nơi không có sự đáp lại, con người càng dễ bỏ quên những tình cảm chân thành vẫn đang hiện hữu bên cạnh.',
-
-        'Có những tình cảm không cần thể hiện bằng lời nói thường xuyên. Cha mẹ có thể không giỏi bày tỏ, người thân có thể ít khi hỏi han, nhưng vẫn âm thầm quan tâm và mong ta được bình an. Dẫu có những khoảng thời gian xa cách, những lần vô tâm hay những điều chưa kịp nói, tình thương chân thành đôi khi vẫn được gìn giữ bằng những cách rất giản dị. Có lẽ, điều đáng quý không phải là có thật nhiều người quan tâm đến mình, mà là nhận ra và trân trọng những người chưa từng quên mình.',
-
-        'Cuộc sống không nhất thiết phải khiến tất cả mọi người hài lòng. Có những lựa chọn người khác không hiểu, có những con đường chẳng giống với số đông, nhưng điều đó không làm chúng trở nên kém giá trị. Miễn là vẫn giữ được sự tử tế, không làm tổn thương người khác và không phải đánh đổi lương tâm, mỗi người đều có quyền tìm cho mình một cách sống phù hợp. Bình yên đôi khi bắt đầu từ việc không còn phải sống để chứng minh điều gì với tất cả mọi người.'
+              "Mỗi người có một hình dung khác nhau về một cuộc sống đáng sống. Có người thích căn nhà đông vui, có người cần nhiều khoảng riêng; có người muốn đi xa, có người chỉ mong được ở gần gia đình. Những lựa chọn ấy không nhất thiết phải giống nhau mới có giá trị. Một cuộc sống phù hợp là cuộc sống người trong cuộc có thể bình thản đón nhận mỗi ngày.",
+              "Ta dễ bị cuốn vào những khuôn mẫu quen thuộc: đến tuổi này phải có công việc ổn định, đến tuổi kia nên lập gia đình, có nhà cửa hay đạt một vị trí nhất định. Những cột mốc ấy có thể là mong muốn chính đáng, nhưng không nên trở thành chiếc thước duy nhất để đo mọi cuộc đời. Hoàn cảnh, sức khỏe, tính cách và điều mỗi người coi trọng vốn không giống nhau.",
+              "Sống theo cách của mình không có nghĩa là chỉ làm điều mình thích bất kể hậu quả. Tự do luôn đi cùng trách nhiệm: cân nhắc ảnh hưởng đến người khác, giữ lời hứa và chấp nhận hệ quả từ lựa chọn của mình. Ta có thể lắng nghe lời khuyên mà không giao toàn bộ quyền quyết định cho người khuyên; cũng có thể thay đổi hướng đi khi nhận ra lựa chọn cũ không còn phù hợp.",
+              "Không cần giải thích mọi lựa chọn với tất cả mọi người. Chỉ cần biết vì sao mình chọn, sống có trách nhiệm với lựa chọn ấy và không cố áp đặt nó lên người khác. Mỗi người có thể đi một con đường riêng mà vẫn dành cho nhau sự tôn trọng."
       ]
     },
 
-    {
+        {
       id: 'moi-quan-he',
-      title: 'Về các mối quan hệ',
+      title: "Khi một mối quan hệ đổi thay",
       paras: [
-        'Các mối quan hệ có thể làm cuộc sống trở nên phong phú và ý nghĩa hơn, nhưng không phải ai cũng cần một cuộc sống luôn đông vui hay gắn bó với thật nhiều người. Có người tìm thấy niềm vui trong sự kết nối, có người lại cảm thấy thoải mái khi được sống với những khoảng riêng. Điều quan trọng không nằm ở số lượng những người xuất hiện trong cuộc đời, mà ở chất lượng của những tình cảm ta đang có. Một mối quan hệ tốt đẹp nên là nơi con người có thể chia sẻ, đồng hành và trưởng thành, chứ không phải nơi khiến một người phải đánh mất chính mình để níu giữ.',
-
-        'Không phải ai bước vào cuộc đời cũng có thể ở lại đến cuối cùng. Có người đồng hành qua những năm tháng đẹp đẽ, có người chỉ xuất hiện trong một chặng đường ngắn, cũng có những người từng rất thân thiết nhưng rồi dần trở nên xa cách. Những đổi thay ấy đôi khi khiến lòng người tiếc nuối, nhưng không vì thế mà những điều tốt đẹp từng có trở nên vô nghĩa. Một người không còn hiện diện bên cạnh vẫn có thể để lại trong ta những ký ức, những bài học và cả những cách nhìn khác đi về cuộc sống.',
-
-        'Có những điều càng trân trọng, ta càng muốn giữ lại thật lâu. Nhưng gìn giữ một kỷ niệm không đồng nghĩa với việc phải sống mãi trong hoài niệm. Ta có thể nhớ một người mà vẫn mở lòng với những mối quan hệ mới, có thể trân trọng một quãng đời đã qua mà vẫn dành tâm sức cho những điều đang chờ phía trước. Quá khứ không nhất thiết phải bị xóa bỏ để hiện tại được bắt đầu. Những điều đẹp đẽ từng tồn tại vẫn có thể được giữ trong lòng, trong khi cuộc sống vẫn tiếp tục mở ra những cơ hội mới.',
-
-        'Một mối quan hệ đáng quý không nhất thiết phải được đo bằng thời gian ở bên nhau, mà còn nằm ở những điều tốt đẹp mà hai người đã dành cho nhau. Có những người đi cùng ta rất lâu, có những người chỉ để lại một đoạn ký ức, nhưng mỗi cuộc gặp gỡ đều có thể mang một ý nghĩa riêng. Biết trân trọng khi còn có thể, chấp nhận những đổi thay khi cần thiết và không quên chăm sóc cuộc sống của chính mình, có lẽ đó là cách để tình cảm trở thành một phần đẹp đẽ của cuộc đời thay vì một gánh nặng trong lòng.'
+              "Không phải mối quan hệ nào cũng giữ nguyên hình dáng qua năm tháng. Có người từng ngày nào cũng trò chuyện, rồi dần chỉ còn hỏi thăm vào dịp đặc biệt. Có người từng rất thân, sau một lần chuyển việc hay chuyển nhà lại ít có dịp gặp nhau. Sự xa cách đôi khi không bắt đầu từ một cuộc cãi vã; chỉ là mỗi người bước vào một nhịp sống khác.",
+              "Khi điều đó xảy ra, ta thường muốn tìm một lý do rõ ràng. Ta tự hỏi mình đã làm gì sai, người kia có còn coi trọng tình cảm cũ không, liệu có nên chủ động thêm một lần nữa. Nhưng không phải khoảng cách nào cũng là dấu hiệu của sự lạnh nhạt. Có những giai đoạn người ta bận chăm sóc gia đình, giải quyết khó khăn hoặc đơn giản là không còn nhiều điều kiện để gặp gỡ.",
+              "Trân trọng một mối quan hệ không có nghĩa là phải giữ nó nguyên vẹn bằng mọi giá. Ta có thể chủ động hỏi thăm, nói lời cảm ơn hoặc hẹn gặp khi còn cơ hội. Nếu người kia không còn muốn tiếp tục gần gũi, cũng có thể chấp nhận điều ấy mà không phủ nhận những năm tháng tốt đẹp đã có. Kỷ niệm không mất đi chỉ vì hai người không còn đồng hành.",
+              "Mỗi mối quan hệ có một cách ở lại khác nhau. Có người hiện diện thường xuyên, có người chỉ còn trong ký ức, có người thỉnh thoảng quay lại bằng một lời hỏi thăm giản dị. Điều đáng quý không phải là buộc mọi người ở lại mãi, mà là biết trân trọng quãng đường đã cùng đi qua."
       ]
     },
 
@@ -111,17 +105,14 @@ window.CHIEM_NGHIEM = {
       ]
     },
 
-    {
+        {
       id: 'khong-can-chung-minh',
-      title: 'Không phải lúc nào cũng cần chứng minh bản thân',
+      title: "Không cần sống để được công nhận",
       paras: [
-        'Có những giai đoạn trong cuộc đời, con người dành rất nhiều sức lực để chứng minh mình có năng lực, mình không thua kém ai và những lựa chọn của mình là đúng đắn. Một lời nghi ngờ có thể khiến ta muốn giải thích, một sự xem thường có thể trở thành động lực để cố gắng nhiều hơn. Nhưng nếu mọi nỗ lực đều bắt đầu từ mong muốn khiến người khác phải công nhận, cuộc sống rất dễ trở thành một cuộc đua không có điểm dừng.',
-
-        'Không phải ai cũng hiểu được những gì ta đang làm, cũng không phải mọi thành quả đều cần được kể ra để chứng minh giá trị. Có những người âm thầm làm việc, có những người chọn cuộc sống giản dị và có những người không thích phô bày những gì mình sở hữu. Sự im lặng ấy không đồng nghĩa với thiếu năng lực, cũng như sự nổi bật không phải lúc nào cũng phản ánh đầy đủ giá trị của một con người.',
-
-        'Đôi khi, điều khiến ta mệt mỏi không phải là công việc cần hoàn thành, mà là cảm giác phải liên tục thể hiện rằng mình đang sống tốt hơn, thành công hơn hay đáng được tôn trọng hơn. Khi quá chú tâm đến ánh mắt bên ngoài, ta dễ đánh mất niềm vui vốn có trong những việc mình làm.',
-
-        'Giá trị của một người không nhất thiết phải được xác nhận trong mọi cuộc trò chuyện hay mọi sự so sánh. Có những điều chỉ cần bản thân hiểu rõ, có những thành quả chỉ cần mang lại ý nghĩa cho cuộc sống của mình. Khi không còn quá bận tâm đến việc phải chứng minh, ta có thể dành nhiều tâm sức hơn cho việc thực sự xây dựng cuộc đời mình mong muốn.'
+              "Có những người sau mỗi thành quả đều muốn kể ngay cho mọi người biết. Một dự án hoàn thành, món đồ mới mua hay chuyến đi vừa trải nghiệm đều trở thành câu chuyện trên bàn ăn. Việc chia sẻ niềm vui vốn không có gì sai. Nhưng đôi khi, ta nhận ra mình không còn kể vì vui, mà vì muốn nhìn thấy sự ngưỡng mộ trong mắt người nghe.",
+              "Khi quá cần được công nhận, lời khen có thể khiến ta vui trong chốc lát, còn sự im lặng lại làm ta băn khoăn. Ta bắt đầu lựa chọn việc làm theo điều dễ được chú ý, thay vì điều thực sự có ý nghĩa. Một thành quả không được ai biết đến bỗng có vẻ nhỏ bé, dù nó vẫn đòi hỏi rất nhiều công sức.",
+              "Không phải mọi điều tốt đẹp đều cần được công bố. Có việc ta làm vì thấy đúng, có mục tiêu ta theo đuổi vì nó phù hợp với cuộc sống mình muốn xây dựng. Ta vẫn có thể chia sẻ thành tựu, đón nhận lời khen và vui khi được ghi nhận; chỉ cần đừng để phản ứng của người khác quyết định toàn bộ giá trị của điều mình làm.",
+              "Khi không phải liên tục chứng minh mình đang sống tốt, ta có thêm thời gian để thực sự sống. Có những thành quả đáng quý nhất không nằm ở số người biết đến, mà ở việc chúng làm cho cuộc sống của ta tốt hơn."
       ]
     },
 
@@ -169,19 +160,16 @@ window.CHIEM_NGHIEM = {
       ]
     },
 
-    {
+        {
       id: 'long-tot-va-su-tu-te',
-      title: 'Về lòng tốt và sự tử tế',
+      title: "Lòng tốt trong những điều bình thường",
       paras: [
-        'Lòng tốt đôi khi không nằm ở những việc lớn lao mà hiện diện trong những hành động rất bình thường. Một lời hỏi thăm đúng lúc, một sự giúp đỡ không cần nhắc đến, một thái độ chân thành hay cách cư xử có chừng mực cũng có thể khiến người khác cảm thấy được trân trọng. Không phải lúc nào chúng ta cũng có thể thay đổi hoàn cảnh của một người, nhưng đôi khi có thể giúp họ cảm thấy nhẹ lòng hơn bằng cách đối xử tử tế.',
-
-        'Tuy nhiên, lòng tốt không nhất thiết phải đi cùng sự hy sinh vô điều kiện. Giúp đỡ người khác là điều đáng quý, nhưng không có nghĩa ta phải chấp nhận mọi yêu cầu hoặc bỏ qua những hành vi làm tổn thương mình. Sống tử tế với người khác cũng cần đi cùng sự tôn trọng bản thân. Một người không cần phải chịu thiệt thòi trong mọi hoàn cảnh mới được xem là có lòng tốt.',
-
-        'Có những việc ta làm sẽ không nhận lại lời cảm ơn, có những sự chân thành không được đáp lại như mong đợi. Nhưng điều đó không khiến những hành động tốt đẹp trở nên vô nghĩa. Dẫu vậy, cũng không cần phải cố gắng chứng minh lòng tốt của mình với tất cả mọi người. Hãy để sự tử tế xuất phát từ nhận thức và sự tự nguyện, thay vì từ mong muốn được công nhận.',
-
-        'Cuộc sống sẽ dễ chịu hơn nếu mỗi người biết cân nhắc lời nói, hành động và cảm xúc của người đối diện. Không cần lúc nào cũng phải nói những điều lớn lao, chỉ cần hạn chế làm tổn thương nhau bằng những điều không cần thiết. Bởi đôi khi, điều người khác nhớ lâu nhất không phải là ta đã nói điều gì hay, mà là cảm giác họ từng có khi ở bên cạnh ta.'
+              "Lòng tốt thường không xuất hiện như một việc lớn lao. Đó có thể là người giữ cửa chờ thêm vài giây khi thấy ai đang vội, người bán hàng nhắc khách kiểm tra lại tiền thừa, hay đồng nghiệp chủ động giải thích một việc mà người mới chưa hiểu. Những hành động nhỏ ấy đôi khi khiến một ngày bình thường trở nên dễ chịu hơn.",
+              "Không phải lúc nào ta cũng biết người khác đang trải qua chuyện gì. Một câu nói nhẹ nhàng có thể giúp họ bớt ngại ngùng; một thái độ kiên nhẫn có thể khiến họ dám hỏi điều mình chưa rõ. Tử tế không đòi hỏi ta phải giải quyết mọi khó khăn của người khác. Nhiều khi, chỉ cần đừng làm cho khó khăn ấy nặng thêm.",
+              "Lòng tốt cũng không nhất thiết phải được kể lại hay chờ đợi lời cảm ơn. Nếu giúp ai đó chỉ để nhận được sự ghi nhận, ta có thể thất vọng khi họ không phản hồi như mong muốn. Nhưng khi hành động xuất phát từ sự tự nguyện và phù hợp với khả năng, nó vẫn có ý nghĩa ngay cả khi không ai chú ý.",
+              "Ta không thể khiến mọi người luôn vui vẻ, cũng không cần biến mình thành người lúc nào cũng phải giúp đỡ. Chỉ cần trong những việc nằm trong khả năng, ta chọn cách cư xử có suy nghĩ và biết đặt mình vào vị trí người đối diện. Một môi trường tử tế thường được tạo nên từ rất nhiều hành động nhỏ như thế."
       ]
-    }
+    },
 
   ],
 
