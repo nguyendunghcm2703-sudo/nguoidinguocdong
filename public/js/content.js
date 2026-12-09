@@ -23,12 +23,13 @@ window.BOOK = {
     "id": "s10",
     "title": "Chuyến xe buýt đầu tiên",
     "paras": [
-      "Chuyến xe buýt đầu tiên trong ngày có vài hành khách quen. Bác tài nhớ người công nhân hay ngủ gật, cô sinh viên luôn cầm bánh mì nóng và ông cụ bán hoa thường ôm một bó cúc. Họ ít nói chuyện, nhưng cứ đến trạm là tự động nhường chỗ như đã tập từ lâu.",
-      "Cô sinh viên tên Thảo đi tuyến xe này mỗi ngày để đến trường. Ban đầu cô chỉ nhớ số trạm, sau đó mới nhớ mặt những người đi cùng. Ông cụ bán hoa thường xuống trước cô hai trạm, nhưng hôm nào cũng hỏi bác tài xem trời có mưa không. Cô từng nghĩ ông hỏi cho vui, cho đến một hôm thấy ông lấy áo mưa cũ phủ lên bó cúc để hoa khỏi dập.",
-      "Một sáng, ông cụ bán hoa không lên xe. Cô sinh viên nhìn chiếc ghế trống rồi hỏi bác tài có biết ông nghỉ bán không. Bác lắc đầu. Đến trạm cuối, cô xuống xe, ghé quầy hoa gần đó. Người bán hàng nói ông cụ đau chân, mấy hôm nay không ra đường. Cô mua một bó cúc, nhờ bác tài ghé qua con hẻm ông sống.",
-      "Thảo hỏi bác tài sao mọi người không hỏi thăm ông cụ sớm hơn. Bác cười: “Ai cũng tưởng người khác biết rõ hơn mình.” Bác đã định ghé hỏi từ hôm trước nhưng chuyến xe đông, rồi lại quên. Câu nói ấy khiến Thảo thấy ngượng. Cô vốn gặp ông mỗi ngày, vậy mà chưa từng biết ông sống ở đâu hay có ai giúp đỡ.",
-      "Hôm sau, ông cụ lại lên xe, chân vẫn bước chậm. Ông đặt bó hoa nhỏ cạnh ghế bác tài. Bác cười: “Hôm qua có người hỏi thăm bác đấy.” Ông cụ nhìn quanh, không biết cô sinh viên đã xuống từ trạm trước. Chuyến xe tiếp tục chạy. Từ hôm ấy, những người ngồi cùng xe bắt đầu chào nhau."
-    ],
+      "Chuyến xe buýt đầu tiên trong ngày thường có một nhóm hành khách quen. Bác tài biết người công nhân hay ngủ gật ở ghế cuối, cô sinh viên luôn cầm ổ bánh mì nóng và ông cụ bán hoa ôm một bó cúc vàng. Họ không thân nhau, nhưng đã quen đến mức đôi khi chỉ cần nhìn chiếc túi trên tay là biết ai sắp xuống trạm nào.",
+      "Thảo đi tuyến xe ấy mỗi sáng để đến trường. Cô thường ngồi gần cửa sổ, đeo tai nghe và nhìn phố xá trôi qua. Ông cụ bán hoa hay hỏi bác tài hôm nay trời có mưa không. Thảo từng nghĩ ông hỏi cho có chuyện nói, cho đến một hôm thấy ông lấy chiếc áo mưa cũ phủ lên bó cúc, cẩn thận kéo từng góc để cánh hoa khỏi dập.",
+      "Một sáng thứ Hai, chiếc ghế quen của ông cụ để trống. Thảo để ý vì bó cúc vàng thường làm góc xe sáng lên, vậy mà hôm nay chỉ còn chiếc túi vải đặt dưới sàn. Cô hỏi bác tài, bác lắc đầu. Đến trạm cuối, Thảo ghé quầy hoa gần trường. Người bán hàng nói ông cụ đau chân, mấy hôm nay không ra bán.",
+      "Thảo hỏi địa chỉ rồi nhờ bác tài chỉ đường. Cô mua một bó cúc nhỏ, ghé qua căn nhà trong hẻm. Ông cụ mở cửa khá bất ngờ. Ông bảo chân chỉ đau nhẹ, vài hôm nữa sẽ đi làm lại. Thảo đặt bó hoa lên bàn, không biết nói gì thêm. Ông nhìn bó hoa rồi cười: “Lần đầu tôi được người mua hoa tặng hoa.”",
+      "Hôm sau, ông cụ trở lại chuyến xe quen thuộc. Bác tài hỏi chân đã đỡ chưa, người công nhân nhường ghế, còn Thảo mỉm cười chào ông. Ông cụ đặt một bông cúc nhỏ cạnh bảng điều khiển, bảo gửi bác tài vì hôm qua đã chỉ đường cho cô sinh viên. Bác tài cười, nói mình chỉ đường chứ có làm gì đâu.",
+      "Thảo nhận ra suốt mấy tháng qua, cô đã đi cùng những người ấy mỗi ngày mà chưa từng biết tên ai. Cô bắt đầu chào từng người, đôi khi hỏi một câu rất nhỏ. Chuyến xe vẫn chạy đúng tuyến, vẫn dừng ở những trạm cũ. Chỉ có buổi sáng bớt giống một quãng đường phải đi qua, và giống một nơi có những người đang chờ gặp nhau hơn."
+],
     "proverb": {
       "text": "Một hành trình quen thuộc có thể trở nên ấm áp nhờ những người ta từng nghĩ chỉ là người xa lạ.",
       "by": "Từng Khoảnh Khắc"
@@ -107,13 +108,13 @@ window.BOOK = {
     "id": "s06",
     "title": "Người thợ vá lưới",
     "paras": [
-      "Ở bến sông, ông Bảy nổi tiếng vá lưới chậm. Người ta mang lưới đến thường hỏi bao giờ xong. Ông không hứa ngày cụ thể, chỉ bảo khi nào mắt lưới chắc lại thì đem về. Có người sốt ruột đem sang chỗ khác, vài hôm sau lại quay về vì mối vá bị bung.",
-      "Anh Lợi đã từng vá lưới theo cách người khác chỉ: thấy lỗ thủng thì kéo hai mép lại, thắt nút thật chặt. Mỗi lần kéo mạnh, lưới lại rách thêm ở một chỗ khác. Anh nghĩ mình thiếu sức, nên tìm loại dây dày hơn. Ông Bảy xem qua rồi bảo dây tốt đến đâu cũng không cứu được cách làm vội.",
-      "Anh Lợi mới vào nghề, mang tấm lưới rách gần nửa đến nhờ ông Bảy chỉ cách vá nhanh. Ông không nhận làm thay, chỉ đưa cuộn dây và bảo tìm đoạn lưới còn nguyên trước. Anh ngạc nhiên: “Chỗ rách to nhất mới là chỗ cần sửa trước chứ?”",
-      "Ông chỉ anh phân biệt mắt lưới còn nguyên với mắt đã mục, rồi hướng dẫn buộc từng nút đều tay. Anh Lợi làm sai mấy lần, dây rối thành một búi. Ông không giật lấy, chỉ gỡ một nút rồi để anh tự làm tiếp. Đến khi trời sẫm tối, tấm lưới vẫn chưa đẹp, nhưng những chỗ vá đã chắc. Anh bắt đầu hiểu vì sao người ta quay lại tìm ông.",
-      "Anh Lợi hỏi ông Bảy có bao giờ thấy chán khi ngày nào cũng làm một việc giống nhau không. Ông bảo có chứ, nhất là những hôm mưa, ngồi lâu đau lưng. Nhưng mỗi lần người ta mang lưới về dùng được, ông lại thấy công việc của mình có ích. Ông không nói nghề này cao quý gì, chỉ bảo làm cho chắc tay thì người khác đỡ phải sửa lại.",
-      "Ông Bảy cười: “Nếu không biết phần nào còn chắc, con vá chỗ nào cũng có thể kéo bung chỗ khác.” Hai người ngồi bên nhau đến chiều. Anh Lợi không kịp chuyến đánh cá cuối tuần, nhưng lần đầu tự vá được một tấm lưới. Trước khi về, anh hỏi ông có tiếc thời gian không. Ông chỉ vào tấm lưới: “Giờ nó biết tự đứng vững hơn rồi.”"
-    ],
+      "Ở bến sông có một người thợ vá lưới tên Bảy. Ông làm việc chậm đến nỗi khách quen thường mang lưới đến từ hôm trước, rồi sáng hôm sau mới ghé hỏi. Ông không bao giờ trả lời chắc ngày nào xong. Ông chỉ nói: “Lưới phải chịu được nước, chứ không phải chịu được lời hối.”",
+      "Lợi mới theo nghề được vài tháng. Cậu làm nhanh, buộc nút chắc, nhưng lưới vá xong thường rách ở chỗ bên cạnh. Cậu cho rằng dây mình mua chưa tốt, đổi sang loại dày hơn, rồi loại đắt hơn. Đến lần thứ ba, ông Bảy cầm tấm lưới lên, không nói gì, chỉ đặt nó xuống và lấy một chiếc kính lão.",
+      "Ông chỉ cho Lợi những mắt lưới đã mục, nhỏ đến mức nhìn qua tưởng vẫn còn nguyên. “Con cứ thấy lỗ thủng mà vá, nhưng chỗ sắp đứt cũng cần được để ý.” Lợi nghe vậy, nhìn tấm lưới như nhìn một bài toán có quá nhiều chỗ sai. Cậu hỏi sao ông không thay luôn cả đoạn cho nhanh. Ông đáp: “Thay được thì tốt. Nhưng người ta còn phải dùng phần nào còn tốt.”",
+      "Buổi chiều ấy, Lợi ngồi cạnh ông, lần đầu không được giao làm nhanh. Cậu phải tìm từng mắt lưới yếu, đánh dấu bằng sợi chỉ màu rồi mới bắt đầu vá. Có chỗ cậu làm lại đến ba lần. Ông Bảy không giành lấy, chỉ thỉnh thoảng đẩy chiếc đèn lại gần. Đến khi trời tối, Lợi mới nhận ra mình đã ngồi yên gần hết buổi mà không một lần nhìn đồng hồ.",
+      "Vài ngày sau, người chủ lưới quay lại. Ông ta kéo thử mấy mối vá, gật đầu rồi hỏi ai làm. Lợi định nhận, nhưng ông Bảy nói: “Nó làm đấy. Tôi chỉ ngồi giữ đèn.” Lợi ngạc nhiên. Ông chủ lưới cười, bảo lần này lưới chắc hơn trước nhiều. Khi ông đi rồi, Lợi hỏi sao ông không nhận công. Ông Bảy đáp: “Người ta thuê mình vá lưới, đâu thuê mình kể công.”",
+      "Từ hôm ấy, Lợi vẫn làm nhanh hơn ông Bảy, nhưng không còn vội đến mức bỏ qua những chỗ tưởng như chưa hỏng. Cậu cũng bắt đầu để một chiếc đèn nhỏ bên cạnh chỗ làm. Mỗi khi có người học nghề đến, cậu không cầm tay làm hộ ngay. Cậu chỉ bật đèn, rồi bảo họ nhìn kỹ thêm một chút."
+],
     "proverb": {
       "text": "Muốn sửa một điều cho bền, đôi khi phải bắt đầu từ phần còn vững chứ không chỉ nhìn vào chỗ hỏng.",
       "by": "Từng Khoảnh Khắc"
@@ -124,12 +125,13 @@ window.BOOK = {
     "id": "s07",
     "title": "Bản nhạc từ những ô cửa",
     "paras": [
-      "Khu tập thể của Linh có đủ loại âm thanh: tiếng máy xay, tiếng kéo ghế, tiếng trẻ con học bài và tiếng tivi tầng dưới. Linh thường đóng cửa vì nghĩ hàng xóm quá ồn. Cô còn dán một tờ giấy ở thang máy, nhắc mọi người giữ yên tĩnh sau chín giờ.",
-      "Linh từng nghĩ hàng xóm không biết ý thức. Có hôm tiếng kéo ghế làm cô mất tập trung, hôm khác tiếng trẻ con chạy ngoài hành lang khiến cô phải đóng cửa. Cô làm việc ở nhà nên rất nhạy với những âm thanh bất chợt. Tờ giấy nhắc giữ yên lặng được cô in bằng chữ lớn, dán ngay cạnh bảng thông báo của khu tập thể.",
-      "Một tối, điện mất cả khu. Không còn tivi hay quạt máy, Linh nghe rõ tiếng bà cụ tầng trên gọi cháu xuống ăn, tiếng ai đó gõ nhịp vào thành nồi, rồi tiếng sáo vụng về từ căn hộ đối diện. Cô mở cửa định nhắc người thổi sáo, nhưng thấy cậu bé đang tập cho buổi biểu diễn ở trường. Mỗi lần thổi sai, mẹ cậu lại vỗ tay động viên.",
-      "Khi điện mất, Linh định gọi điện than phiền với ban quản lý nhưng điện thoại chỉ còn ít pin. Cô đứng ở cửa, nhìn những ô cửa đối diện lần lượt mở ra. Một người mang đèn pin xuống cầu thang, một nhà chia bánh cho trẻ nhỏ, có người hỏi thăm bà cụ sống một mình ở tầng năm. Không ai tổ chức, nhưng mọi người tự nhiên tìm cách giúp nhau.",
-      "Điện có lại, khu nhà ồn ào như cũ. Sáng hôm sau, Linh gặp cậu bé ở cầu thang. Cậu ngượng ngùng xin lỗi vì tối qua thổi chưa hay. Linh bảo: “Tối qua cô nghe được đoạn hay nhất rồi.” Tờ giấy ở thang máy được thay bằng lời nhắn: nếu có âm thanh nào làm phiền, cứ nói với nhau trước khi khó chịu."
-    ],
+      "Khu tập thể nơi Linh sống có một thứ không bao giờ thiếu: âm thanh. Sáng là tiếng máy xay sinh tố, trưa có tiếng kéo ghế, tối đến tiếng trẻ con đọc bài và tiếng tivi vọng qua những cánh cửa khép hờ. Linh làm việc ở nhà nên rất cần yên tĩnh. Cô đã dán một tờ giấy ở thang máy: “Xin giữ trật tự sau 9 giờ tối”.",
+      "Ngày đầu tiên, mọi người đọc rồi gật gù. Ngày thứ hai, tiếng kéo ghế vẫn vang lên. Ngày thứ ba, có người dạy con đánh trống lân. Linh bắt đầu nghĩ hàng xóm chẳng ai để ý đến người khác. Cô mua nút tai, đóng cửa sổ, thậm chí chuyển bàn làm việc vào phòng trong. Nhưng âm thanh vẫn tìm được đường đi vào.",
+      "Một tối, cả khu mất điện. Linh đang định gọi ban quản lý thì nghe tiếng trẻ con khóc ở tầng dưới. Cô mở cửa, thấy bà cụ nhà đối diện đang cầm đèn pin, còn cậu bé nhà tầng ba đứng ôm chiếc trống nhỏ. Mọi người tụ lại ngoài hành lang. Có người mang quạt giấy, có người chia bánh, một anh thanh niên đi kiểm tra cầu dao.",
+      "Trong lúc chờ điện, cậu bé kể ngày mai lớp em biểu diễn văn nghệ. Em tập một đoạn sáo nhưng cứ thổi sai. Linh nhận ra đó là âm thanh cô từng nghe qua tường và đã nhiều lần khó chịu. Cậu bé thổi thử một đoạn ngắn. Lần này, cả hành lang vỗ tay. Bà cụ còn xin thổi lại vì lúc nãy mải tìm kính nên chưa nghe rõ.",
+      "Điện sáng trở lại. Mọi người lần lượt về nhà, hành lang lại yên. Sáng hôm sau, Linh gỡ tờ giấy ở thang máy xuống. Cô thay bằng một dòng ngắn hơn: “Nếu âm thanh nào làm phiền, mong mọi người nhắc nhau nhẹ nhàng.” Cô không bỗng nhiên thích mọi tiếng ồn. Chỉ là cô đã biết phía sau một âm thanh đôi khi có một câu chuyện mà mình chưa từng hỏi.",
+      "Vài hôm sau, cậu bé gặp Linh ở cầu thang, hỏi cô tối nay có cần yên tĩnh không vì em định tập sáo. Linh nhìn đồng hồ, nói sau tám giờ thì được. Cậu bé gật đầu rất nghiêm túc. Tối ấy, tiếng sáo vẫn có vài nốt chệch, nhưng Linh không đóng cửa. Cô còn nhận ra đoạn cuối đã khá hơn hôm trước."
+],
     "proverb": {
       "text": "Lắng nghe không chỉ là nghe thấy âm thanh, mà còn là dành chỗ cho câu chuyện phía sau nó.",
       "by": "Từng Khoảnh Khắc"
@@ -140,12 +142,13 @@ window.BOOK = {
     "id": "s08",
     "title": "Chiếc ghế được sơn màu xanh",
     "paras": [
-      "Chiếc ghế gỗ ở công viên đã bong sơn từ lâu. Một buổi sáng, nó được sơn lại màu xanh lá. Người đi tập thể dục bàn tán rằng màu ấy quá chói, không hợp với hàng cây già. Ông bảo vệ nghe hết nhưng không giải thích, chỉ đặt lại chiếc ghế đúng chỗ cũ.",
-      "Ông bảo vệ tên Dũng là người đề nghị sơn lại ghế. Chiếc ghế cũ có một thanh gỗ lỏng, trẻ con ngồi lên thường bị nghiêng. Ông đã xin kinh phí sửa từ tháng trước nhưng chưa được duyệt. Cuối cùng, ông tự mua sơn và nhờ người thợ gần công viên thay thanh gỗ. Màu xanh là màu duy nhất cửa hàng còn đủ một hộp.",
-      "Vài ngày sau, một cô bé thường ngồi chờ mẹ tan ca bắt đầu mang theo hộp màu. Em vẽ những chiếc lá lên giấy rồi đặt cạnh ghế. Ông bảo vệ nhắc em không được vẽ lên ghế mới sơn. Cô bé đáp rằng em biết, chỉ muốn tặng ông bức tranh vì ông đã kê ghế vào chỗ có bóng mát.",
-      "Ngày đầu tiên, người ta chê màu ghế nổi bật quá. Ông Dũng nghe vậy cũng hơi buồn, nhưng không nói rằng ông đã chọn màu ấy vì dễ nhìn với người lớn tuổi. Cô bé chờ mẹ tan ca thường ngồi ở đó, còn một cụ ông bắt đầu dùng ghế làm chỗ nghỉ sau khi đi bộ. Chiếc ghế không đẹp theo ý tất cả mọi người, nhưng đã có người cần đến nó.",
-      "Cuối tuần, mẹ cô bé đến hỏi ai đã sơn chiếc ghế. Bà nói con gái từng sợ công viên vì không có chỗ ngồi gần cổng, còn chiếc ghế xanh khiến em nhận ra nơi này có thể là chỗ chờ mẹ an toàn. Ông bảo vệ nhìn màu sơn từng bị chê là chói, rồi lấy bức tranh đặt trong phòng trực. Từ hôm ấy, ông không còn thấy nó chói nữa."
-    ],
+      "Chiếc ghế gỗ gần cổng công viên bỗng được sơn màu xanh lá. Màu xanh tươi đến mức đứng từ bên kia đường cũng nhìn thấy. Người đi bộ bàn tán rằng chiếc ghế trông chẳng ăn nhập gì với hàng cây già. Có người bảo màu ấy giống ghế ở trường mẫu giáo. Ông Dũng, người bảo vệ công viên, nghe hết nhưng chỉ lặng lẽ quét lá quanh chân ghế.",
+      "Trước đó, chiếc ghế đã lung lay nhiều tháng. Một thanh gỗ bị nứt, mỗi lần có người ngồi xuống lại phát ra tiếng kêu. Ông Dũng báo ban quản lý mấy lần nhưng chưa được sửa. Cuối cùng, ông nhờ người thợ mộc gần nhà thay thanh gỗ, còn mình mua một hộp sơn nhỏ. Cửa hàng chỉ còn màu xanh, ông nghĩ sơn màu nào cũng tốt hơn để ghế mục thêm.",
+      "Mấy ngày đầu, chiếc ghế gần như không có ai ngồi. Người lớn tuổi vẫn chọn chiếc ghế dưới gốc me, còn mấy bạn trẻ đi ngang thì chụp ảnh trêu nhau. Ông Dũng bắt đầu nghĩ có lẽ mình nên sơn lại màu nâu. Đúng lúc ấy, một cô bé thường được mẹ đón sau giờ làm bắt đầu ngồi chờ ở đó. Em nói màu xanh dễ nhìn, nên mẹ đi từ xa đã nhận ra em.",
+      "Một buổi chiều, trời đổ mưa bất chợt. Cô bé không có áo mưa, ông Dũng đưa em vào phòng trực ngồi đợi. Mẹ em đến muộn, vừa chạy vào đã xin lỗi rối rít. Bà kể trước đây hai mẹ con thường đứng ở cổng, nhưng xe cộ đông quá, rất khó nhìn thấy nhau. Chiếc ghế xanh giúp họ chọn được một chỗ chờ cố định.",
+      "Tuần sau, mẹ cô bé mang đến một chậu cây nhỏ, nói muốn gửi tặng công viên. Ông Dũng đặt chậu cây cạnh chiếc ghế. Một cụ ông thường đi bộ buổi sáng bắt đầu ngồi nghỉ ở đó, còn mấy đứa trẻ dùng chiếc ghế làm điểm hẹn trước khi vào sân chơi. Màu xanh vẫn nổi bật, nhưng không còn ai nhắc nó lạc lõng.",
+      "Cuối tháng, ban quản lý đến kiểm tra và hỏi ai đã tự ý sơn ghế. Ông Dũng nhận lỗi, chuẩn bị sẵn tiền để hoàn lại. Người phụ trách nhìn chiếc ghế đã được sửa chắc chắn, nhìn chậu cây bên cạnh rồi bảo lần sau cứ báo trước. Ông Dũng gật đầu. Hôm ấy, ông không phải giải thích vì sao chọn màu xanh. Người ta đã tự tìm được lý do để ngồi xuống."
+],
     "proverb": {
       "text": "Một thay đổi nhỏ có thể mang ý nghĩa rất khác với người đang cần nó.",
       "by": "Từng Khoảnh Khắc"
@@ -156,12 +159,13 @@ window.BOOK = {
     "id": "s09",
     "title": "Ánh đèn trong căn bếp nhỏ",
     "paras": [
-      "Ông Thành sống một mình và có thói quen nấu dư thức ăn. Người trong khu trọ tưởng ông ăn khỏe, cho đến khi thấy ông chia canh vào những hộp nhỏ rồi ghi tên lên nắp. Có hộp gửi cô sinh viên tầng dưới, có hộp để chú bảo vệ trực đêm, có hộp ông giữ cho ngày mưa.",
-      "Ông Thành có một cuốn sổ ghi những món mình đã nấu. Mỗi trang đều có ghi chú nhỏ: nhà cô sinh viên không ăn cay, chú bảo vệ thích nhiều hành, bà cụ tầng ba không dùng được đồ cứng. Ông bảo mình hay quên nên phải ghi lại. Thực ra, ông đã thuộc gần hết, nhưng vẫn giữ cuốn sổ như một cách nhớ rằng mỗi người có một khẩu vị riêng.",
-      "Một tối, cô sinh viên gõ cửa trả lại chiếc hộp. Cô nói tuần sau sẽ chuyển đi, không muốn ông phải nấu thêm phần cho mình nữa. Ông Thành hơi ngạc nhiên, rồi hỏi cô có biết nấu món canh bí không. Cô lắc đầu. Ông lấy tờ giấy, viết công thức bằng nét chữ to, dặn nếu nấu hỏng thì cứ nhắn.",
-      "Cô sinh viên tên My từng ngại nhận đồ ăn vì sợ mang ơn. Cô định trả hộp rồi nói từ nay không cần phần nữa. Nhưng khi ông Thành đưa tờ giấy công thức, cô mới hiểu ông không muốn cô mắc nợ. Ông chỉ muốn cô biết tự nấu một món đơn giản khi bận học. Cô đem công thức về dán lên tủ lạnh, cạnh lịch thi cuối kỳ.",
-      "Ngày cô chuyển đi, ông không thấy chiếc hộp nào trước cửa. Ông nghĩ cô đã quên. Nhưng tối ấy, điện thoại reo. Cô gửi ảnh nồi canh bí đầu tiên, hơi nhạt và bí còn cứng. Ông phóng to tấm ảnh rồi nhắn: “Lần sau cho thêm chút muối.” Căn bếp vẫn chỉ có một người, nhưng bữa tối hôm ấy không còn giống mọi tối."
-    ],
+      "Ở cuối dãy trọ có căn phòng lúc nào cũng sáng đèn vào giờ cơm tối. Ông Thành sống một mình, nhưng nồi canh của ông thường đủ cho ba, bốn người. Người trong dãy trọ quen với cảnh ông chia thức ăn vào những chiếc hộp nhựa, ghi tên lên nắp rồi đặt ngay ngắn trên chiếc ghế trước cửa.",
+      "Ông không nhận mình nấu ăn ngon. Ông chỉ bảo nấu một lần nhiều phần thì đỡ tốn gas. Hộp của cô sinh viên tầng dưới ít tiêu, hộp của chú bảo vệ thêm hành, còn phần của bà cụ cuối dãy thì ông nấu mềm hơn. Ông ghi tất cả vào một cuốn sổ nhỏ vì sợ nhớ nhầm. Có hôm ông mở sổ ra xem, dù chính ông là người viết từng dòng.",
+      "My, cô sinh viên tầng dưới, ban đầu không dám nhận đồ ăn. Cô sợ làm phiền, lại nghĩ nhận nhiều lần thì phải tìm cách trả ơn. Ông Thành chỉ nói hộp canh nấu dư, bỏ đi thì phí. Cô tin lời ấy cho đến hôm thấy ông ăn cơm với trứng luộc, còn nồi cá kho vẫn được chia vào hai hộp gửi nhà bên.",
+      "Một tối, My mang hộp trả lại và nói tuần sau cô chuyển đi thực tập xa. Ông Thành hỏi cô có biết nấu canh bí không. My lắc đầu. Ông lấy giấy, ghi cách nấu bằng những câu ngắn đến mức cô bật cười: “Bí mềm thì tắt bếp. Đừng đợi nó tan ra mới nhớ.” Ông còn dặn cô giữ lại một ít hành để rắc lên sau cùng.",
+      "Ngày My chuyển đi, ông Thành không thấy chiếc hộp nào trước cửa. Ông nghĩ cô bận nên quên. Ba hôm sau, điện thoại ông rung. My gửi ảnh một nồi canh bí, nước hơi đục và miếng bí to nhỏ không đều. Tin nhắn bên dưới viết: “Con làm theo hướng dẫn, chỉ có điều bí hơi nhừ.” Ông Thành nhìn ảnh một lúc rồi trả lời: “Lần sau cho bí vào sau.”",
+      "Từ hôm đó, cuốn sổ của ông có thêm một dòng ghi tên My ở cuối trang. Không phải để nhớ cô thích ăn gì, mà để ghi món canh đầu tiên cô tự nấu. Mỗi lần mở sổ, ông lại thấy căn bếp nhỏ của mình như rộng thêm một chút."
+],
     "proverb": {
       "text": "Sự ấm áp không chỉ nằm ở điều ta trao đi, mà còn ở cách nó tiếp tục được truyền sang người khác.",
       "by": "Từng Khoảnh Khắc"
