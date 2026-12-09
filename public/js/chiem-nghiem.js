@@ -72,29 +72,14 @@ window.CHIEM_NGHIEM = {
       ]
     },
 
-    {
+        {
       id: 'ton-trong-khac-biet',
-      title: 'Biết tôn trọng sự khác biệt cũng là một dạng trưởng thành',
+      title: "Tôn trọng những niềm tin khác mình",
       paras: [
-        'Không phải mọi khác biệt trong cuộc sống đều cần được giải quyết bằng một cuộc tranh luận. Có những điều ta tin là đúng, người khác lại có cách nhìn riêng; có những lựa chọn phù hợp với người này nhưng chưa chắc đã thích hợp với người kia. Đôi khi, điều khiến một mối quan hệ trở nên dễ chịu không phải là hai người có cùng suy nghĩ, mà là dù không đồng tình, họ vẫn có thể dành cho nhau sự tôn trọng.',
-
-        'Mỗi người đều có một cách tìm kiếm sự bình yên. Có người thích đi chùa, có người tin vào những điều thuộc về tâm linh, có người quan tâm đến phong thủy, cũng có người chỉ cảm thấy an lòng khi được sống trong một mái nhà yên ấm. Những thói quen và niềm tin ấy có thể bắt nguồn từ gia đình, trải nghiệm hoặc hoàn cảnh riêng. Điều mà một người xem là bình thường đôi khi lại mang ý nghĩa rất lớn đối với người khác.',
-
-        'Mẹ thích thắp hương vào mỗi buổi sáng vì cảm thấy như đang gửi gắm mong ước bình an cho gia đình. Bố thường dành thời gian sắp xếp lại nhà cửa vì tin rằng một không gian hài hòa sẽ giúp tinh thần thoải mái hơn. Có thể ta có cách suy nghĩ khác, nhưng nếu những việc ấy không gây ảnh hưởng xấu đến ai và đem lại niềm vui cho cha mẹ, đôi khi chỉ cần mỉm cười và tôn trọng là đủ. Không phải sự khác biệt nào cũng cần được chứng minh bằng lý lẽ, cũng không phải mọi niềm tin đều cần người khác đồng tình mới có ý nghĩa.',
-
-        'Trong những cuộc trò chuyện thường ngày cũng vậy. Có người thích kể về một giấc mơ, có người tìm thấy niềm vui trong những câu chuyện tưởng tượng, có người lại thích chia sẻ những điều mà ta chưa từng quan tâm. Đôi khi, họ không cần một lời phân tích hay phản bác, mà chỉ mong có người chịu lắng nghe. Một chút kiên nhẫn có thể khiến cuộc trò chuyện trở nên ấm áp hơn rất nhiều so với việc cố gắng chứng minh ai có lý hơn.',
-
-        'Chúng ta thường dễ đánh giá người khác từ chính thước đo của mình. Thấy ai tin điều mình không tin thì cho rằng họ thiếu hiểu biết, thấy ai lựa chọn khác mình thì nghĩ rằng họ đang đi sai hướng. Nhưng cuộc sống không chỉ có một cách nhìn, cũng không chỉ có một con đường dẫn đến hạnh phúc. Những gì ta trải nghiệm chưa chắc đã là tất cả những gì người khác từng trải qua. Giữ cho mình một quan điểm riêng là điều cần thiết, nhưng cũng nên dành một khoảng trống để đón nhận những góc nhìn khác.',
-
-        'Tôn trọng sự khác biệt không có nghĩa là phải đồng ý với mọi điều, càng không có nghĩa là bỏ qua những hành vi gây tổn thương. Một niềm tin có thể được trân trọng khi nó giúp con người sống tích cực và không xâm phạm đến người khác. Nhưng nếu nhân danh niềm tin để áp đặt, lợi dụng hay gây hại, sự cảm thông không nên trở thành lý do để tiếp tục dung túng. Biết bao dung và biết giữ giới hạn cần được đặt cạnh nhau.',
-
-        'Có những lúc, im lặng là cách giữ gìn một cuộc trò chuyện; có những lúc, lên tiếng lại là điều cần thiết để bảo vệ một người hoặc một giá trị đúng đắn. Sự trưởng thành nằm ở khả năng nhận ra sự khác nhau giữa hai hoàn cảnh ấy, thay vì luôn cố gắng thắng trong mọi cuộc tranh luận hoặc né tránh tất cả những bất đồng.',
-
-        'Mỗi người đều đang sống với những trải nghiệm, niềm tin và mong muốn riêng. Ta không nhất thiết phải hiểu hết mọi suy nghĩ của nhau, nhưng có thể cố gắng nhìn nhận nhau bằng sự công bằng và tử tế. Một cuộc sống hài hòa không đòi hỏi tất cả mọi người phải giống nhau, mà cần đủ sự tôn trọng để những khác biệt vẫn có thể cùng tồn tại.',
-
-        'Đôi khi, thắng được một cuộc tranh luận không làm cho mối quan hệ trở nên tốt đẹp hơn. Việc cố gắng thay đổi suy nghĩ của một người cũng chưa chắc mang lại điều gì ngoài sự mệt mỏi cho cả hai. Khi một chuyện không gây tổn hại và không cần thiết phải phân định đến cùng, biết dừng lại đúng lúc có thể là một lựa chọn đáng quý.',
-
-        'Người trưởng thành không phải là người từ bỏ quan điểm của mình để làm hài lòng tất cả, mà là người có thể giữ vững điều mình tin nhưng vẫn biết lắng nghe, biết phân biệt giữa khác biệt và tổn hại, giữa bao dung và dung túng. Bởi đôi khi, sự bình yên không đến từ việc mọi người đều nghĩ giống nhau, mà từ việc chúng ta học được cách sống bên cạnh những điều không giống mình mà vẫn giữ được sự tử tế.'
+              "Trong một gia đình, có người thích thắp hương mỗi sáng, người khác lại không tin vào ý nghĩa tâm linh của việc ấy. Có người muốn giữ một chiếc bàn cũ vì đó là kỷ vật, người khác chỉ thấy nó chiếm chỗ. Cùng nhìn một sự việc nhưng mỗi người có thể gắn vào đó một ý nghĩa khác nhau, bởi họ lớn lên trong những trải nghiệm không giống nhau.",
+              "Ta không nhất thiết phải tin điều người khác tin mới có thể hiểu vì sao nó quan trọng với họ. Một nghi thức có thể đem lại cảm giác gắn bó với gia đình; một món đồ cũ có thể giữ lại ký ức về người thân; một thói quen có thể giúp ai đó cảm thấy an lòng. Đôi khi, điều người đối diện cần không phải là một bài phân tích đúng sai, mà chỉ là được lắng nghe mà không bị chế giễu.",
+              "Tôn trọng khác biệt không có nghĩa là mọi quan điểm đều đúng hoặc mọi hành vi đều có thể chấp nhận. Khi một niềm tin được dùng để ép buộc, lừa gạt hay gây tổn hại, ta cần lên tiếng. Nhưng nếu sự khác biệt không làm hại ai, việc cố thay đổi suy nghĩ của nhau thường chỉ khiến cả hai mệt mỏi.",
+              "Ta có thể giữ vững điều mình tin, đồng thời để người khác có quyền lựa chọn điều phù hợp với họ. Một gia đình không cần mọi người nghĩ giống nhau mới có thể sống hòa thuận. Đôi khi, sự tôn trọng bắt đầu từ một câu đơn giản: “Tôi không nghĩ như bạn, nhưng tôi hiểu điều đó có ý nghĩa với bạn.”"
       ]
     },
 
@@ -140,65 +125,47 @@ window.CHIEM_NGHIEM = {
       ]
     },
 
-    {
+        {
       id: 'buong-bo-ap-luc',
-      title: 'Về những điều không nhất thiết phải mang theo',
+      title: "Không phải việc gì cũng phải tự mình gánh",
       paras: [
-        'Có những gánh nặng không nằm ở những việc ta đang làm, mà nằm trong cảm giác rằng mình phải làm tất cả. Phải luôn mạnh mẽ, phải luôn có trách nhiệm, phải không được mắc sai lầm và phải khiến những người xung quanh hài lòng. Những suy nghĩ ấy có thể xuất phát từ mong muốn sống tốt, nhưng khi trở thành những yêu cầu không có giới hạn, chúng dễ khiến con người quên rằng bản thân cũng có lúc mệt mỏi và cần được nghỉ ngơi.',
-
-        'Không phải trách nhiệm nào cũng có thể bỏ qua, nhưng cũng không phải mọi điều xảy ra đều thuộc về phần mình phải gánh chịu. Ta có thể quan tâm đến cảm xúc của người khác mà không cần chịu trách nhiệm thay cho mọi lựa chọn của họ. Có thể yêu thương gia đình mà vẫn cần một cuộc sống riêng. Có thể làm việc tận tâm mà không phải đánh đổi toàn bộ sức khỏe và những điều quan trọng khác.',
-
-        'Đôi khi, buông bớt một gánh nặng không phải là trốn tránh, mà là nhìn nhận lại điều gì thực sự thuộc về trách nhiệm của mình. Có những việc cần tiếp tục, có những việc cần thay đổi cách làm, cũng có những điều đã đến lúc nên được đặt xuống. Sự trưởng thành không chỉ nằm ở khả năng chịu đựng, mà còn ở việc biết giới hạn của bản thân và nhận ra đâu là điều không cần thiết phải tiếp tục mang theo.',
-
-        'Cuộc sống vốn đã có những trách nhiệm không thể tránh khỏi. Vì thế, giữ lại cho mình một khoảng thở cũng là điều cần thiết. Khi biết phân biệt giữa trách nhiệm và sự tự ép buộc, con người có thể sống có trách nhiệm hơn mà không phải luôn cảm thấy mình đang bị cuộc đời đè nặng.'
+              "Có người trong gia đình luôn là người nhớ mọi lịch hẹn, lo những khoản cần thanh toán và xử lý những việc phát sinh. Dần dần, mọi người quen với việc chỉ cần hỏi người ấy là biết mọi thứ đang ở đâu. Người gánh vác cũng quen với vai trò đó, đến mức khi có ai đề nghị giúp, họ thường đáp rằng mình làm được.",
+              "Trách nhiệm là điều cần thiết, nhưng trách nhiệm không có nghĩa một người phải tự làm tất cả. Có việc thuộc phần mình, có việc nên được chia sẻ, cũng có việc người khác cần tự chịu trách nhiệm. Nếu cứ âm thầm nhận hết, ta vô tình khiến những người xung quanh không có cơ hội học cách cùng chăm lo.",
+              "Chia sẻ không nhất thiết phải bắt đầu bằng một cuộc nói chuyện lớn. Có thể là giao hẳn một việc định kỳ cho người khác, thống nhất ai phụ trách phần nào, hoặc chấp nhận rằng người kia sẽ làm theo cách hơi khác mình. Ban đầu có thể không quen, nhưng một gia đình hay một tập thể chỉ thực sự cùng gánh vác khi trách nhiệm không nằm mãi trên vai một người.",
+              "Biết nhờ giúp đỡ không làm giảm đi sự chu đáo hay đáng tin cậy. Ngược lại, nó giúp ta nhận ra mình không phải người duy nhất có khả năng đóng góp. Một việc được chia sẻ đúng lúc thường bền vững hơn việc một người cố gắng để mọi thứ luôn hoàn hảo."
       ]
     },
 
-    {
+        {
       id: 'hanh-trinh-va-dich-den',
-      title: 'Về hành trình và những đích đến',
+      title: "Đừng đợi đến đích mới thấy hành trình có ý nghĩa",
       paras: [
-        'Ai cũng có những điều mong muốn đạt được trong cuộc đời. Có người mong muốn thành công trong công việc, có người muốn xây dựng một gia đình hạnh phúc, có người chỉ mong có một cuộc sống ổn định và đủ đầy. Những mục tiêu ấy giúp ta có phương hướng để cố gắng, nhưng đôi khi chính việc quá chú tâm vào đích đến lại khiến ta quên mất ý nghĩa của hành trình mình đang đi.',
-
-        'Chúng ta thường nghĩ rằng chỉ khi đạt được một điều gì đó thì mình mới thực sự hạnh phúc. Khi còn trẻ, ta mong có một công việc tốt; khi có công việc, ta lại mong một vị trí cao hơn; khi đạt được điều này, ta tiếp tục hướng đến điều khác. Những mong muốn nối tiếp nhau đôi khi khiến con người không có đủ thời gian để cảm nhận những gì mình đã đạt được. Cuộc sống cứ thế trôi qua trong trạng thái chờ đợi một ngày nào đó mọi thứ sẽ tốt đẹp hơn.',
-
-        'Có mục tiêu để phấn đấu là điều cần thiết, nhưng đừng biến mục tiêu thành điều kiện duy nhất để cho phép bản thân được vui vẻ. Một người vẫn có thể tận hưởng cuộc sống trong khi đang nỗ lực hoàn thiện bản thân. Ta có thể chưa đạt được vị trí mong muốn nhưng vẫn trân trọng những tiến bộ nhỏ, có thể chưa sở hữu những điều lớn lao nhưng vẫn tìm thấy niềm vui trong những gì đang có.',
-
-        'Đôi khi, điều đáng quý không chỉ là ta đã đi được bao xa, mà còn là cách ta đã sống trong suốt chặng đường ấy. Nếu vì theo đuổi một đích đến mà phải đánh mất sức khỏe, tình cảm gia đình, những mối quan hệ tốt đẹp và sự bình yên trong tâm hồn, có lẽ cũng nên dừng lại để tự hỏi liệu cái giá ấy có thực sự cần thiết hay không.',
-
-        'Hãy cứ có ước mơ, cứ nỗ lực và không ngừng tiến về phía trước. Nhưng cũng đừng quên rằng cuộc sống không chỉ bắt đầu khi ta chạm đến thành công. Hành trình đang diễn ra hôm nay cũng chính là cuộc đời của mình. Biết cố gắng mà không tự gây áp lực quá mức, biết hướng đến tương lai mà không bỏ quên hiện tại, có lẽ đó mới là cách để mỗi bước đi đều mang lại ý nghĩa.'
+              "Mục tiêu giúp ta biết mình đang đi đâu. Người học một ngoại ngữ mong ngày có thể trò chuyện tự nhiên; người tập chạy muốn hoàn thành một quãng đường dài hơn; người làm nghề thủ công muốn tạo ra sản phẩm ngày càng tốt. Có đích đến khiến nỗ lực mỗi ngày trở nên có phương hướng.",
+              "Nhưng nếu chỉ xem những ngày trước khi đạt mục tiêu là khoảng thời gian phải chịu đựng, ta dễ bỏ qua phần lớn trải nghiệm của chính mình. Người học chỉ thấy vui khi thi đỗ có thể quên mất niềm vui khi lần đầu hiểu được một đoạn hội thoại. Người tập luyện chỉ nhìn vào thành tích có thể không nhận ra mình đã kiên trì hơn từng tuần.",
+              "Trân trọng hành trình không có nghĩa là tự bằng lòng và ngừng cố gắng. Ta vẫn có thể đặt mục tiêu cao, nhận ra điều chưa tốt và điều chỉnh cách làm. Khác biệt nằm ở chỗ không xem hiện tại là một khoảng chờ vô nghĩa. Mỗi bước tiến nhỏ, mỗi lần sửa sai và cả những ngày tiến bộ chậm đều góp phần tạo nên kết quả.",
+              "Đích đến có thể thay đổi khi ta trưởng thành hoặc hiểu rõ bản thân hơn. Nhưng những gì học được trên đường đi vẫn ở lại. Hãy tiếp tục hướng về điều mình mong muốn, đồng thời ghi nhận những bước chân đang diễn ra hôm nay."
       ]
     },
 
-    {
+        {
       id: 'so-sanh',
-      title: 'Đừng dùng hành trình của người khác để đánh giá cuộc đời mình',
+      title: "Mỗi người có một nhịp đi riêng",
       paras: [
-        'Mỗi người đều có một xuất phát điểm, hoàn cảnh và những điều kiện khác nhau. Có người sớm tìm thấy con đường mình muốn đi, có người phải mất nhiều năm mới nhận ra điều phù hợp. Có người đạt được thành tựu khi còn rất trẻ, cũng có người chỉ thực sự ổn định khi đã đi qua nhiều thăng trầm. Vì thế, lấy một cột mốc của người khác để làm thước đo cho cuộc đời mình đôi khi là một cách so sánh không công bằng.',
-
-        'Chúng ta thường nhìn thấy thành quả của người khác nhưng ít khi biết hết những gì họ đã trải qua để có được điều đó. Một vị trí đáng mơ ước có thể được đánh đổi bằng nhiều năm nỗ lực, một cuộc sống tưởng như đủ đầy có thể cũng chứa đựng những khó khăn riêng. Những gì xuất hiện trước mắt chưa chắc đã phản ánh toàn bộ câu chuyện. Nếu chỉ nhìn vào kết quả của người khác rồi quay lại trách móc bản thân, ta rất dễ bỏ quên những bước tiến mà mình đã cố gắng đạt được.',
-
-        'So sánh đôi khi có thể giúp ta nhìn thấy điều cần học hỏi, nhưng nếu biến nó thành áp lực thì lại khiến ta đánh mất sự tự tin. Không phải ai cũng cần thành công theo cùng một cách, cũng không phải mọi người đều phải đạt được những điều giống nhau ở cùng một độ tuổi. Một cuộc sống phù hợp với hoàn cảnh, khả năng và mong muốn của bản thân vẫn có giá trị riêng, dù nó không giống với hình dung của số đông.',
-
-        'Thay vì luôn nhìn sang con đường của người khác để lo lắng về vị trí của mình, hãy dành thời gian nhìn lại những gì bản thân đã thay đổi. Nếu hôm nay hiểu biết hơn hôm qua, sống có trách nhiệm hơn, biết quan tâm đến người thân hơn và tiến gần hơn đến điều mình mong muốn, đó cũng là những thành quả đáng ghi nhận.',
-
-        'Cuộc đời không phải một cuộc thi mà tất cả mọi người đều phải về đích cùng lúc. Mỗi người có một nhịp độ riêng và những điều đáng trân trọng riêng. Hãy học hỏi từ thành công của người khác mà không xem nó là lý do để phủ nhận giá trị của mình. Bởi điều quan trọng không phải là sống nhanh hơn ai, mà là từng bước xây dựng một cuộc đời mà khi nhìn lại, ta có thể cảm thấy hài lòng với những gì mình đã lựa chọn.'
+              "Trong một buổi họp lớp, có người đã mua nhà, có người vừa lên chức, có người vẫn đang học thêm hoặc đổi việc. Chỉ cần nghe vài câu chuyện, ta dễ bắt đầu tính xem mình đang ở đâu so với những người từng ngồi chung một lớp. Những cột mốc của người khác bỗng trở thành chiếc đồng hồ vô hình thúc ta phải nhanh hơn.",
+              "Nhưng ta thường chỉ nhìn thấy kết quả được kể lại, chứ không biết toàn bộ hoàn cảnh phía sau. Người có nhà có thể được gia đình hỗ trợ; người đổi nghề có thể đã chấp nhận một thời gian thu nhập thấp; người trông có vẻ chậm hơn có thể đang chăm sóc người thân hoặc theo đuổi một ưu tiên khác. So sánh những kết quả tách rời khỏi hoàn cảnh rất dễ dẫn đến kết luận thiếu công bằng.",
+              "Nhìn vào người khác vẫn có ích nếu ta dùng điều đó để học hỏi. Ta có thể hỏi họ đã rèn kỹ năng gì, quản lý thời gian ra sao hoặc vượt qua trở ngại thế nào. Nhưng nếu câu chuyện của họ chỉ khiến ta thấy bản thân kém cỏi, có lẽ nên quay lại xem mình thực sự muốn điều gì và bước tiếp theo của mình là gì.",
+              "Không phải ai cũng cần đạt cùng một cột mốc ở cùng một độ tuổi. Có người đi nhanh ở giai đoạn đầu, có người cần nhiều thời gian để tìm đúng hướng. Điều đáng quan tâm không phải là mình đang đứng trước hay sau ai, mà là mình có đang tiến về một cuộc sống phù hợp với hoàn cảnh và giá trị của chính mình hay không."
       ]
     },
 
-    {
+        {
       id: 'binh-yen-noi-tam',
-      title: 'Về sự bình yên trong tâm hồn',
+      title: "Bình yên trước những điều ngoài tầm tay",
       paras: [
-        'Bình yên không nhất thiết là một cuộc sống không có khó khăn, cũng không phải là khi mọi chuyện đều diễn ra đúng như mong muốn. Có những vấn đề không thể giải quyết ngay lập tức, có những người ta không thể thay đổi và có những hoàn cảnh dù cố gắng đến đâu cũng không thể kiểm soát hoàn toàn. Đôi khi, sự bình yên bắt đầu từ việc hiểu rõ điều gì nằm trong khả năng của mình và điều gì cần học cách chấp nhận.',
-
-        'Con người thường dành nhiều thời gian để suy nghĩ về những chuyện đã xảy ra hoặc lo lắng cho những điều chưa đến. Một lời nói trong quá khứ có thể được nhớ lại nhiều lần, một tình huống chưa xuất hiện cũng đủ khiến ta tưởng tượng ra hàng loạt khả năng không mong muốn. Trong khi đó, những điều đang diễn ra trước mắt lại dễ dàng bị bỏ quên. Ta có thể ngồi bên gia đình nhưng tâm trí vẫn ở một nơi khác, có thể đang tận hưởng một ngày bình thường nhưng lòng lại bận tâm về những chuyện chưa chắc sẽ xảy ra.',
-
-        'Không phải suy nghĩ nhiều hơn lúc nào cũng giúp mọi chuyện tốt đẹp hơn. Có những việc cần được suy xét cẩn thận, nhưng cũng có những điều càng nghĩ đi nghĩ lại càng khiến bản thân mệt mỏi mà không tạo ra một giải pháp nào. Biết dừng lại đúng lúc, nhìn nhận vấn đề trong khả năng thực tế và dành thời gian nghỉ ngơi cũng là một cách chăm sóc bản thân.',
-
-        'Bình yên không đến từ việc né tránh mọi trách nhiệm hay mặc kệ những vấn đề cần giải quyết. Nó đến từ khả năng đối diện với cuộc sống bằng một tâm thế vững vàng hơn: điều gì có thể làm thì cố gắng làm tốt, điều gì cần sửa thì chủ động thay đổi, còn điều gì nằm ngoài khả năng kiểm soát thì không nhất thiết phải để nó chiếm hết tâm trí.',
-
-        'Có lẽ, một cuộc sống đáng quý không phải là cuộc sống không có sóng gió, mà là khi giữa những đổi thay, ta vẫn giữ được sự tỉnh táo, lòng tử tế và khả năng tìm thấy niềm vui trong những điều bình dị. Bình yên không phải đích đến xa xôi mà đôi khi là cách ta lựa chọn đối diện với từng ngày đang sống.'
+              "Có những chuyện dù đã cố gắng, ta vẫn không thể quyết định kết quả. Ta có thể chuẩn bị kỹ cho một cuộc phỏng vấn nhưng không biết người tuyển dụng sẽ chọn ai; có thể giải thích chân thành nhưng không thể buộc người khác hiểu đúng; có thể dự báo thời tiết nhưng không thể khiến trời ngừng mưa. Nhận ra giới hạn ấy không dễ, nhất là khi ta vốn quen muốn mọi việc nằm trong dự tính.",
+              "Lo lắng đôi khi giúp ta chuẩn bị tốt hơn. Nhưng sau khi đã làm những gì có thể, việc tiếp tục tưởng tượng mọi khả năng thường không làm kết quả thay đổi. Ta chỉ đang dùng hiện tại để sống đi sống lại một tình huống chưa xảy ra. Khi nhận ra mình đang mắc vào vòng suy nghĩ ấy, có thể tự hỏi: việc cụ thể nào còn nằm trong khả năng của mình lúc này?",
+              "Với điều có thể tác động, hãy chọn một bước nhỏ và thực hiện. Với điều chưa thể giải quyết, hãy ghi nhận nó rồi quay về công việc trước mắt. Chấp nhận không có nghĩa là buông xuôi; đó là ngừng đòi hỏi bản thân phải kiểm soát những phần vốn không thuộc quyền quyết định của mình.",
+              "Bình yên không phải trạng thái lúc nào cũng nhẹ nhõm. Đôi khi ta vẫn buồn, vẫn chưa có câu trả lời, nhưng không để sự bất định chiếm hết mọi giờ phút. Ta làm phần việc của mình, chờ đợi phần còn lại và cho bản thân quyền được nghỉ ngơi trong lúc chưa biết kết quả."
       ]
     },
 
