@@ -514,6 +514,18 @@
     return api('stories', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stories: S }) })
       .then(chk).then(function () { stRemote = true; });
   }
+  $('stSync').addEventListener('click', function () {
+    if (!window.confirm('Đồng bộ 21 truyện mới từ mã nguồn lên máy chủ? Danh sách truyện đang lưu trên máy chủ sẽ được thay bằng bản này.')) return;
+    var before = S, was = stRemote;
+    S = JSON.parse(JSON.stringify(BASE_S));
+    $('stSync').disabled = true;
+    saveStories().then(function () {
+      renderSt(); renderRec(); note('Đã đồng bộ 21 truyện mới lên máy chủ.');
+    }).catch(function (e) {
+      S = before; stRemote = was; renderSt();
+      note(e && e.detail ? e.detail : 'Không đồng bộ được. Kiểm tra đăng nhập và mạng.');
+    }).then(function () { $('stSync').disabled = false; });
+  });
   function nextStoryId() {
     var n = 0; S.forEach(function (s) { var m = /^s(\d+)$/.exec(s.id); if (m) n = Math.max(n, +m[1]); });
     return 's' + (n + 1 < 10 ? '0' : '') + (n + 1);
