@@ -6,12 +6,13 @@ window.BOOK = {
     "id": "s01",
     "title": "Tiệm sửa đồng hồ cuối phố",
     "paras": [
-      "Ở cuối phố có tiệm sửa đồng hồ của bác Tư. Bảng hiệu cũ đến mức chữ “sửa” gần như mất nét, nhưng chiếc đồng hồ treo trước cửa lúc nào cũng chạy đúng giờ. Người trong xóm mang đồng hồ đến rồi sốt ruột hỏi bao giờ lấy được. Bác chỉ đáp: “Hỏng chỗ nào thì sửa chỗ đó, vội quá lại thành thêm việc.”",
-      "Tiệm của bác Tư nhỏ đến nỗi hai người đứng cạnh nhau đã phải né khuỷu tay. Trên tường treo đủ loại đồng hồ, chiếc chạy nhanh, chiếc chạy chậm, chiếc đã ngừng từ nhiều năm. Nam từng hỏi sao bác không vứt chúng đi. Bác bảo có người chưa đến lấy, có người gửi lại vì chưa nỡ bỏ. Với bác, mỗi chiếc đồng hồ đều có một câu chuyện mà chủ nhân chưa kể hết.",
-      "Một chiều, Nam mang chiếc đồng hồ của ông ngoại đến. Cậu muốn nó chạy lại trước sinh nhật mẹ, để kể một chuyện cũ trong bữa cơm. Bác Tư kiểm tra rồi bảo phải để qua hôm sau. Nam thở dài: “Cháu tưởng bác sửa nhanh lắm.” Bác không giận, chỉ đặt chiếc đồng hồ cạnh một chiếc đã tháo rời.",
-      "Trong lúc chờ, Nam nhìn thấy một người phụ nữ lớn tuổi đến lấy chiếc đồng hồ báo thức. Bà xin bác chỉnh chuông nhỏ hơn vì chồng bà mất rồi, tiếng chuông cũ khiến bà giật mình mỗi sáng. Bác Tư không hỏi thêm, chỉ cẩn thận vặn lại núm chuông. Nam nhận ra sửa đồng hồ đôi khi không chỉ là làm kim quay đúng giờ.",
-      "Sáng hôm sau, đồng hồ chạy lại. Bác đưa Nam xem bánh răng cũ đã mòn. Nam nhớ ông từng ngồi chỉnh giờ cho cả nhà mỗi dịp Tết. Cậu chợt nhận ra mình định dùng chiếc đồng hồ để kể về ông, nhưng suýt quên hỏi mẹ xem bà còn nhớ điều gì. Trên đường về, Nam gọi điện cho mẹ."
-    ],
+      "Ở cuối con phố có tiệm sửa đồng hồ của bác Tư. Cửa tiệm nhỏ đến mức mỗi lần có khách bước vào, chiếc chuông treo trên cửa lại va nhẹ vào tấm kính. Bác Tư có thói quen nhận đồng hồ xong không bao giờ hứa giờ lấy. Ai hỏi, bác chỉ nói: “Đồng hồ đã chạy sai thì mình đừng bắt nó vội thêm.”",
+      "Nam thường đi ngang tiệm ấy trên đường đến trường. Cậu không hiểu vì sao bác Tư giữ nhiều chiếc đồng hồ cũ đến vậy. Có chiếc đã ngừng chạy từ lâu, mặt kính nứt, dây đeo sờn gần đứt. Bác bảo chủ nhân chưa đến lấy. Nam hỏi: “Lỡ người ta quên luôn thì sao?” Bác cười: “Thì mình nhớ giùm họ một thời gian.”",
+      "Một hôm, Nam mang chiếc đồng hồ của ông ngoại đến. Đó là chiếc đồng hồ dây da đã bạc màu, nằm trong ngăn kéo từ ngày ông mất. Mẹ cậu muốn giữ nó làm kỷ niệm, còn Nam nghĩ nếu sửa được, mẹ sẽ vui. Bác Tư mở nắp sau, nhìn một lúc rồi bảo phải chờ đặt linh kiện. Nam sốt ruột: sinh nhật mẹ chỉ còn ba ngày.",
+      "Trong lúc chờ, một bà cụ ghé lấy chiếc đồng hồ báo thức. Bà nhờ bác chỉnh tiếng chuông nhỏ đi. “Hồi trước ông nhà tôi dậy sớm, cứ nghe chuông là tôi biết phải nấu nước. Giờ nghe tiếng ấy lại tưởng ông còn ở trong phòng.” Bác Tư không hỏi gì, chỉ vặn núm chuông thật nhẹ. Nam nhìn chiếc đồng hồ trong tay bà, chợt thấy có những món đồ người ta giữ lại không phải vì nó còn dùng được.",
+      "Ngày hôm sau, Nam quay lại. Đồng hồ của ông ngoại vẫn chưa sửa xong. Cậu định than phiền thì thấy bác Tư đang cẩn thận thay một bánh răng bé xíu. Bác bảo: “Chỗ này mà làm ẩu thì kim có chạy, nhưng chẳng được bao lâu.” Nam ngồi xuống chờ. Lần đầu tiên cậu không nhìn điện thoại xem đã mất bao nhiêu phút.",
+      "Đến chiều, chiếc đồng hồ chạy lại. Nam áp nó vào tai, nghe tiếng tích tắc đều đều. Cậu mang về, đặt lên bàn ăn đúng hôm sinh nhật mẹ. Mẹ cầm chiếc đồng hồ rất lâu rồi hỏi: “Con có nhớ ông thường chỉnh giờ cho cả nhà vào ngày đầu năm không?” Nam lắc đầu. Mẹ kể, còn cậu ngồi nghe. Hóa ra cậu mang đồng hồ đi sửa để mẹ vui, nhưng món quà thật sự lại là câu chuyện mẹ đã lâu không có dịp kể."
+],
     "proverb": {
       "text": "Có những điều đáng quý không nằm ở tốc độ, mà ở sự kiên nhẫn dành cho nhau.",
       "by": "Từng Khoảnh Khắc"
@@ -38,12 +39,13 @@ window.BOOK = {
     "id": "s02",
     "title": "Những chiếc lon trên ban công",
     "paras": [
-      "Ban công nhà bà Mai có hàng chục chiếc lon đủ kích cỡ. Lon cà phê trồng húng quế, lon sữa trồng hành, hộp bánh quy cũ thành chậu hoa. Con gái bà nhiều lần đề nghị mua chậu mới cho đẹp, nhưng bà bảo: “Cây có hỏi nó đang ở trong lon hay trong chậu đâu.”",
-      "Những chiếc lon được bà rửa sạch, phơi khô rồi mới đổ đất vào. Bà còn dùng một chiếc đinh cũ đục lỗ dưới đáy, lót thêm ít sỏi để nước không đọng. Con gái nhìn mẹ lúi húi suốt buổi, bảo mua chậu mới vừa nhanh vừa đẹp. Bà đáp rằng lon cũ đã ở trong nhà lâu rồi, bỏ đi cũng tiếc. Bà không nói rằng mỗi chiếc lon đều gợi bà nhớ đến một dịp sum họp.",
-      "Một hôm, ban quản lý chung cư thông báo sẽ kiểm tra ban công vì có người phản ánh nơi này trông lộn xộn. Bà Mai cuống quýt lau từng chiếc lon, xếp chúng thành hàng. Cô nhân viên đến kiểm tra nhìn quanh rồi hỏi bà có thể chỉ cách trồng rau trong không gian nhỏ không. Cô mới chuyển đến, muốn trồng chút rau cho mẹ.",
-      "Một chiều, gió lớn làm mấy chiếc lon nghiêng ngả. Bà Mai đang định nhờ con gái kê lại thì nghe tiếng trẻ con ngoài ban công. Cậu bé nhà bên đang dùng chiếc lon rỗng làm ống nhòm, nhìn sang hỏi cây húng quế có ăn được chưa. Bà cười, bảo phải đợi thêm. Từ hôm đó, cậu bé thường sang xem cây lớn, còn bà có thêm người nhắc tưới nước.",
-      "Bà Mai lấy một chiếc lon sạch, đục lỗ dưới đáy rồi chỉ cách gieo hạt. Hôm sau, ban công nhà cô nhân viên cũng có một chiếc lon đặt cạnh cửa. Con gái bà Mai nhìn sang, bật cười: “Mẹ biến cả người đi kiểm tra thành học trò rồi.” Bà chỉ cúi xuống tưới cây. Những chiếc lon cũ có thêm một công việc mới."
-    ],
+      "Ban công nhà bà Mai có một dãy chậu cây chẳng chiếc nào giống chiếc nào. Cây húng quế mọc trong lon cà phê, hành lá trồng trong hộp sữa, còn mấy bông mười giờ nằm trong chiếc ấm nhôm đã mất vòi. Con gái bà nhìn mãi rồi bảo: “Mẹ mua vài cái chậu cho đồng bộ đi, nhìn thế này cứ như quầy ve chai.” Bà Mai đáp: “Cây có biết mình đang ở trong chậu đẹp đâu.”",
+      "Bà có cách chăm cây rất riêng. Lon nào cũng được rửa sạch, đục lỗ dưới đáy, lót ít sỏi rồi mới cho đất vào. Bà nhớ chiếc lon cà phê là của người con trai gửi về dịp Tết, hộp bánh quy là quà cô hàng xóm mang sang. Bà không kể những chuyện ấy, chỉ lặng lẽ tưới cây mỗi sáng như thể đang điểm danh người quen.",
+      "Một hôm, ban quản lý chung cư dán thông báo kiểm tra ban công. Có người phàn nàn chỗ bà trông lộn xộn, lại sợ lon cũ đọng nước. Con gái bà lập tức đề nghị dọn hết, mua một bộ chậu mới. Bà Mai không cãi, chỉ lấy khăn lau từng chiếc lon. Đúng lúc ấy, cô nhân viên ban quản lý đến kiểm tra, nhìn những mầm hành xanh rồi hỏi bà cách trồng rau ở nơi ít nắng.",
+      "Bà Mai đang định chỉ thì một cậu bé nhà bên chạy sang, tay cầm chiếc lon rỗng. Cậu hỏi có thể trồng cà chua trong đó không, vì mẹ cậu thích ăn cà chua nhưng ban công nhà cậu nhỏ quá. Bà bảo được, nhưng phải chọn giống phù hợp. Cậu bé nghe chăm chú, thỉnh thoảng gật đầu như đang học một bí quyết rất quan trọng.",
+      "Cuối tuần, ban công nhà bà Mai có thêm hai vị khách. Cô nhân viên mang sang một chậu húng lủi, còn cậu bé đem chiếc lon đã đổ đất, bên trong là mấy hạt cà chua. Con gái bà nhìn cảnh ấy, bật cười: “Mẹ mở lớp làm vườn từ bao giờ vậy?” Bà Mai bảo mình chỉ chỉ cách đục lỗ dưới đáy lon. Còn chuyện cây có lớn hay không thì phải để thời gian trả lời.",
+      "Vài tháng sau, cậu bé mang sang một quả cà chua đầu tiên, bé bằng quả bóng bàn. Bà Mai nhận lấy, đặt lên chiếc đĩa nhỏ rồi gọi con gái ra xem. Cô con gái vốn chê những chiếc lon cũ, hôm ấy lại xin bà một chiếc để trồng bạc hà. Ban công vẫn chẳng đồng bộ hơn chút nào. Chỉ có điều, từ lúc nào, nó đã thành nơi mọi người ghé qua để hỏi nhau xem cây hôm nay ra sao."
+],
     "proverb": {
       "text": "Giá trị của một điều không chỉ nằm ở vẻ ngoài, mà còn ở điều tốt đẹp nó có thể nuôi dưỡng.",
       "by": "Từng Khoảnh Khắc"
@@ -54,13 +56,13 @@ window.BOOK = {
     "id": "s03",
     "title": "Người giữ lại những chiếc bút chì",
     "paras": [
-      "Trong cửa hàng văn phòng phẩm của chú Phúc có chiếc hộp ghi “Bút chì ngắn”. Khách thường tưởng đó là đồ bỏ đi. Thực ra, chú nhặt những chiếc bút bị bỏ quên ở lớp học, gọt lại rồi để riêng những chiếc quá ngắn cho trẻ nhỏ tập cầm.",
-      "Chú Phúc không nhớ mình bắt đầu giữ bút chì ngắn từ khi nào. Có lẽ từ lần thấy một học sinh nhặt chiếc bút cụt dưới sàn rồi giấu vào túi vì sợ bị mắng. Chú đặt một chiếc hộp cạnh quầy, ai có bút thừa thì để vào, ai cần thì lấy. Hộp ấy chẳng bao giờ đầy lâu, nhưng chú vẫn ghi thêm dòng chữ nhỏ: “Bút còn viết được.”",
-      "Một hôm, cô giáo dẫn cả lớp đến mua đồ. Một cậu bé cứ chọn chiếc bút vàng cụt ngủn, dù cô đã đưa cho em mấy chiếc mới. Cô ngại ngùng giải thích gia đình em đang khó khăn. Chú Phúc chỉ cười: “Chiếc này viết tốt mà. Cầm vừa tay nữa.” Cậu bé vui vẻ mang nó đến quầy.",
-      "Cô giáo đứng cạnh cậu bé quan sát em thử viết vài nét lên giấy nháp. Cậu viết tên mình thật chậm, nét chữ hơi nghiêng nhưng rất rõ. Cô giáo định lấy một chiếc bút mới để em dùng lâu hơn, nhưng chú Phúc nói cứ để em chọn. Cậu bé cầm chiếc bút vàng lên như vừa tìm được món đồ mình đã định mua từ trước.",
-      "Chú Phúc còn giữ một chiếc bút chì ngắn hơn ngón tay út. Nó nằm trong ngăn kéo, không bán cũng không cho. Một lần cậu bé hỏi vì sao, chú kể đó là chiếc bút đầu tiên con trai chú tự gọt được. Cậu bé nghe xong đặt chiếc bút vàng vào hộp, nói khi nào viết hết sẽ quay lại đổi. Chú Phúc gật đầu, không nói rằng có lẽ chú sẽ nhận ra cậu ngay cả khi cậu không mang chiếc bút ấy theo.",
-      "Cuối buổi, cô giáo quay lại hỏi mua cả hộp bút ngắn. Chú ngạc nhiên. Cô kể lớp có vài em thuận tay nhỏ, cầm bút ngắn lại dễ hơn. Chú nhìn chiếc hộp gần cạn rồi lấy thêm những chiếc đã gọt sẵn. Thứ chú giữ lại vì tiếc, hóa ra lại là thứ người khác đang cần."
-    ],
+      "Trong cửa hàng văn phòng phẩm của chú Phúc có một chiếc hộp gỗ đặt cạnh quầy tính tiền. Trên nắp hộp viết bằng bút lông: “Bút chì ngắn – ai cần cứ lấy”. Khách mới thường nhìn vào rồi hỏi có phải chú bán đồ thanh lý không. Chú Phúc lắc đầu: “Bút còn viết được thì chưa phải đồ bỏ.”",
+      "Chú bắt đầu giữ những chiếc bút chì cụt từ ngày dọn lại một lớp học cũ. Người ta gom chúng vào túi rác, chú nhặt ra, gọt lại rồi mang về cửa hàng. Ban đầu chú chỉ định dùng cho mấy đứa trẻ hàng xóm. Sau này, chiếc hộp cứ vơi đi rồi lại đầy lên. Có người bỏ vào vài chiếc, có người ghé lấy một chiếc mà chẳng cần hỏi.",
+      "Một buổi chiều, cô giáo dẫn học sinh đến mua đồ dùng. Một cậu bé cứ đứng trước hộp bút chì, lựa đi lựa lại chiếc màu vàng ngắn ngủn. Cô giáo đưa em cây bút mới, nhưng cậu lắc đầu. Chú Phúc hỏi thích chiếc này vì sao. Cậu bé đáp nhỏ: “Nó vừa tay con. Bút dài con hay làm rơi.”",
+      "Cô giáo hơi ngại, định giải thích rằng gia đình em đang khó khăn. Chú Phúc không để cô nói hết, chỉ lấy chiếc bút vàng gọt lại đầu chì rồi đưa cho cậu bé. Cậu cầm bút, viết tên mình lên tờ giấy nháp. Nét chữ còn nghiêng, nhưng lần này cậu không phải nắm cả bàn tay để giữ bút. Chú Phúc nhìn dòng chữ, gật gù như vừa kiểm tra xong một món hàng quý.",
+      "Ít lâu sau, cô giáo quay lại hỏi chú có thể chuẩn bị thêm bút chì ngắn cho lớp không. Có vài học sinh thích cầm loại bút ấy hơn. Chú Phúc mở ngăn kéo, lấy ra một túi nhỏ đã gọt sẵn. Cô hỏi chú có tính tiền không. Chú bảo cứ mang về dùng thử, khi nào hết thì ghé lấy thêm.",
+      "Trong ngăn kéo của chú còn một chiếc bút chì ngắn hơn ngón tay út. Chú không cho ai, cũng không bán. Đó là chiếc bút đầu tiên con trai chú tự gọt được khi còn nhỏ. Một hôm, cậu bé khách quen nhìn thấy, hỏi sao chú giữ một chiếc chẳng còn viết được bao nhiêu. Chú cười: “Vì có những thứ không cần viết được nhiều mới đáng giữ.” Cậu bé ngẫm nghĩ rồi đặt chiếc bút vàng của mình vào hộp, bảo khi nào cần sẽ quay lại lấy chiếc khác."
+],
     "proverb": {
       "text": "Đừng vội đánh giá giá trị của một điều chỉ qua vẻ ngoài hay cách nó xuất hiện.",
       "by": "Từng Khoảnh Khắc"
@@ -71,13 +73,13 @@ window.BOOK = {
     "id": "s04",
     "title": "Bữa trưa dưới mái hiên",
     "paras": [
-      "Quán cơm của dì Hạnh có mái hiên rộng. Mỗi khi trời mưa, người đi đường thường tấp vào trú nhờ. Dì không vui lắm vì khách trú mưa làm ướt nền, nhân viên phải lau dọn. Dì vẫn để họ đứng đó, nhưng thường lẩm bẩm rằng mình mở quán cơm chứ đâu phải trạm chờ.",
-      "Những ngày mưa, dì Hạnh thường phải kéo mấy chiếc bàn sát vào trong. Khách ăn cơm nhường chỗ, người trú mưa đứng nép bên tủ nước. Dì không thích cảnh chen chúc, nhưng cũng không nỡ đuổi ai. Có lần một bà cụ trú mưa gần nửa tiếng, đến lúc tạnh mới phát hiện mình để quên chiếc giỏ ở chợ. Dì còn nhờ nhân viên chạy ra đầu đường tìm giúp.",
-      "Một hôm, cậu giao hàng làm rơi túi cơm ngay trước cửa. Cậu cuống quýt nhặt từng hộp, vừa xin lỗi vừa nhìn đồng hồ vì còn nhiều đơn. Dì Hạnh định nhắc cậu cẩn thận, nhưng thấy cậu lấy tay che mấy hộp cơm khỏi nước mưa. Dì gọi vào, lấy khăn khô và đưa cậu một phần cơm mới.",
-      "Cậu giao hàng hôm ấy tên Phúc, mới làm được hai tuần. Cậu sợ bị trừ tiền vì đơn bị ướt nên cứ cúi đầu xin lỗi. Dì Hạnh nhìn chiếc áo mưa rách ở vai cậu, nhớ ra mình cũng từng đi giao hàng thuê khi mới lên thành phố. Dì không kể chuyện cũ, chỉ lấy thêm chiếc áo mưa còn mới trong kho, bảo cậu mang theo.",
-      "Phúc ngồi ăn vội ở góc quán, cứ vài phút lại nhìn điện thoại. Dì Hạnh hỏi cậu đã ăn sáng chưa, cậu lắc đầu. Dì gói thêm quả chuối và chai nước, bảo mang theo vì đường còn xa. Cậu cảm ơn rồi đi. Nhân viên hỏi dì có quen cậu từ trước không. Dì nói không, nhưng ai cũng có lúc mới bắt đầu một công việc và chưa biết xoay xở thế nào.",
-      "“Không tính tiền. Lần sau chạy chậm lại một chút,” dì nói. Cậu đi rồi, nhân viên hỏi sao hôm nay dì hào phóng. Dì đáp: “Tại nó mà ướt hết cái thảm.” Nhưng chiều đó, dì lại đặt một chiếc ghế nhựa khô dưới mái hiên. Trên ghế có tấm giấy nhỏ: “Ai cần nghỉ chân cứ ngồi.”"
-    ],
+      "Quán cơm của dì Hạnh có mái hiên rộng, đủ che cho vài chiếc xe máy và một hàng người đứng trú mưa. Dì không thích khách lạ đứng lâu trước cửa. Nền nhà vừa lau xong lại in dấu giày, nhân viên phải kéo bàn nép vào trong. Mỗi lần trời đổ mưa, dì thường nhìn ra rồi thở dài: “Quán cơm chứ có phải bến xe đâu.”",
+      "Vậy mà dì chưa từng đuổi ai. Có người chỉ đứng vài phút, có người trú đến khi mưa ngớt. Dì vẫn càm ràm chuyện nước chảy vào nền, nhưng cứ thấy ai run vì lạnh lại bảo nhân viên mang khăn giấy. Dì nghĩ mình làm vậy cho đỡ phiền, bởi người ta đứng ngoài cửa mãi cũng chẳng bán thêm được bữa cơm nào.",
+      "Một chiều mưa lớn, cậu giao hàng tên Phúc chạy xe vào mái hiên. Túi cơm phía sau bị nghiêng, mấy hộp thức ăn xô lệch. Cậu vội dựng xe, lấy tay che túi hàng, miệng xin lỗi liên tục. Dì Hạnh định nhắc cậu cẩn thận, nhưng thấy tay áo cậu ướt sũng và chiếc giày bên trái đã bong đế.",
+      "Dì gọi cậu vào trong, lấy khăn lau bàn rồi đặt trước mặt cậu một phần cơm. Phúc nhìn đồng hồ, nói còn ba đơn nữa phải giao. Dì bảo ăn nhanh cũng được, nhưng đừng vừa chạy vừa đói. Cậu ngồi xuống, ăn từng miếng rất vội. Đến lúc đứng lên, cậu hỏi bao nhiêu tiền. Dì chỉ tay ra mái hiên: “Tính tiền cái chỗ trú mưa kia kìa.”",
+      "Phúc ngơ ngác. Dì Hạnh lấy trong kho một chiếc áo mưa còn mới, đưa cậu mang theo. Cậu cảm ơn rồi chạy đi. Nhân viên hỏi dì quen cậu à. Dì nói không quen, chỉ thấy cậu giống thằng em mình hồi mới lên thành phố, cứ nghĩ làm nhanh thì sẽ kịp mọi thứ. Nói xong dì lại cúi xuống lau nền, như thể câu chuyện vừa rồi chẳng có gì đáng kể.",
+      "Sáng hôm sau, trời nắng. Dì Hạnh thấy chiếc ghế nhựa dưới mái hiên được ai đó lau sạch, trên ghế đặt một túi cam nhỏ và mảnh giấy: “Hôm qua cháu giao kịp hết đơn. Cảm ơn dì.” Dì cầm túi cam vào bếp, miệng lẩm bẩm rằng người ta bày vẽ quá. Nhưng từ hôm ấy, dưới mái hiên luôn có sẵn một chiếc ghế khô, kể cả những ngày trời không mưa."
+],
     "proverb": {
       "text": "Lòng tốt đôi khi bắt đầu từ một khoảng trống nhỏ ta sẵn lòng dành cho người khác.",
       "by": "Từng Khoảnh Khắc"
@@ -88,12 +90,13 @@ window.BOOK = {
     "id": "s05",
     "title": "Con đường có thêm một khúc quanh",
     "paras": [
-      "Minh luôn đi con đường ngắn nhất đến chỗ làm. Cậu tính được từng phút, thậm chí biết hôm nào đèn đỏ ở ngã tư kéo dài hơn bình thường. Khi con hẻm bên cạnh được sửa lại, đồng nghiệp rủ đi thử lối mới, Minh từ chối vì đường vòng mất thêm bảy phút.",
-      "Minh từng tự hào vì thuộc mọi lối tắt quanh khu phố. Cậu có thể vừa nghe nhạc vừa đi mà không cần nhìn biển đường. Đồng nghiệp hay đùa rằng nếu thành phố đổi tên đường, Minh vẫn tìm được đường về. Vì vậy, khi một cửa hàng mới mở ở hẻm bên, cậu chẳng buồn ghé qua; cậu nghĩ nơi ấy không nằm trong lịch trình của mình.",
-      "Một sáng, con đường quen bị chắn để sửa cống. Minh buộc phải đi vòng qua con hẻm ấy. Cậu định vừa đi vừa xem điện thoại thì nghe ai gọi. Một ông cụ đang loay hoay đẩy xe rau qua đoạn gạch lồi. Minh giúp ông, rồi nhận ra ông từng bán rau trước cổng khu trọ cũ của mình.",
-      "Con hẻm có mùi bánh mì mới nướng và tiếng radio phát từ một căn nhà mở cửa. Minh dừng lại mua chai nước, rồi thấy trên tường có bức ảnh lớp học cũ. Ông cụ đẩy xe rau nhận ra cậu nhờ chiếc áo đồng phục trường ngày trước. Hai người không thân, nhưng cùng nhớ một con hẻm từng có hàng me lớn. Minh nghe câu chuyện ấy lâu hơn dự định.",
-      "Ông cụ hỏi Minh còn nhớ quán cháo đầu hẻm không. Hóa ra ông cũng từng phụ vợ bán cháo ở đó. Hai người nói vài câu, đủ để Minh đến công ty muộn hơn dự tính. Hôm sau, cậu vẫn chọn con đường vòng. Không phải vì nó nhanh hơn, mà vì lần đầu cậu hiểu một con đường có thể đưa mình đến nhiều thứ hơn một địa chỉ."
-    ],
+      "Minh có một nguyên tắc: đi đâu cũng chọn đường ngắn nhất. Cậu thuộc từng ngã rẽ quanh khu phố, biết con hẻm nào thông ra đường lớn và đèn đỏ nào thường lâu hơn bình thường. Bạn bè gọi cậu là bản đồ sống. Minh thích biệt danh ấy, nhất là khi có thể đến nơi sớm hơn mọi người vài phút.",
+      "Con đường đến công ty của Minh vốn chỉ mất mười lăm phút. Một hôm, con hẻm quen bị rào lại để sửa cống. Bảng chỉ dẫn yêu cầu đi vòng qua khu chợ cũ. Minh nhìn đồng hồ, nhăn mặt. Cậu ghét nhất những thay đổi không báo trước, nhất là thay đổi làm lịch trình của mình xô lệch.",
+      "Đi được nửa đường, Minh nghe tiếng ai gọi phía sau. Một bà cụ đang cố đẩy chiếc xe rau qua đoạn gạch lồi. Cậu quay lại giúp, rồi nhận ra bà từng bán rau ở đầu con hẻm nơi cậu sống hồi nhỏ. Bà nhìn cậu một lúc mới nhớ ra: “Có phải thằng Minh hay mua bó rau muống rồi quên lấy tiền thối không?” Minh bật cười. Chuyện ấy đã hơn mười năm.",
+      "Bà cụ kể khu chợ cũ sắp dời đi. Mấy sạp quen đã nghỉ, tiệm sửa xe của chú Năm cũng đóng cửa. Minh nhìn quanh. Cậu đi qua khu này nhiều lần nhưng chưa bao giờ để ý những cánh cửa kéo đã bạc màu, tấm bảng hiệu nghiêng và cây me già trước sân đình. Cậu cứ nghĩ mình biết đường, hóa ra chỉ biết cách đi qua nó.",
+      "Minh đến công ty muộn bảy phút. Trưởng nhóm hỏi có chuyện gì, cậu kể con đường bị chặn. Một đồng nghiệp đùa: “Bản đồ sống mà cũng lạc à?” Minh định giải thích, rồi thôi. Cậu mở điện thoại, tìm lại con đường qua khu chợ cũ và đánh dấu một quán bánh mì bà cụ vừa chỉ. Không phải để tiết kiệm thời gian, chỉ để lần sau có thể ghé.",
+      "Những ngày sau, Minh vẫn đi con đường ngắn nhất khi cần đến đúng giờ. Nhưng thỉnh thoảng, nếu không vội, cậu lại rẽ qua khu chợ. Có hôm mua bó rau, có hôm chỉ chào bà cụ. Cậu vẫn là người nhớ đường rất giỏi. Chỉ khác là bây giờ, cậu bắt đầu nhớ thêm những người đang sống bên cạnh những con đường ấy."
+],
     "proverb": {
       "text": "Khi không quá vội đến đích, ta có thể nhận ra những điều vẫn luôn ở dọc đường.",
       "by": "Từng Khoảnh Khắc"
