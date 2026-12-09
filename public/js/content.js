@@ -4,54 +4,54 @@ window.BOOK = {
   stories: [
   {
     "id": "s01",
-    "title": "Tiệm sửa đồng hồ cuối phố",
+    "title": "Cái quần phải chờ đến chiều",
     "paras": [
-      "Ở cuối con phố có tiệm sửa đồng hồ của bác Tư. Cửa tiệm nhỏ đến mức mỗi lần có khách bước vào, chiếc chuông treo trên cửa lại va nhẹ vào tấm kính. Bác Tư có thói quen nhận đồng hồ xong không bao giờ hứa giờ lấy. Ai hỏi, bác chỉ nói: “Đồng hồ đã chạy sai thì mình đừng bắt nó vội thêm.”",
-      "Nam thường đi ngang tiệm ấy trên đường đến trường. Cậu không hiểu vì sao bác Tư giữ nhiều chiếc đồng hồ cũ đến vậy. Có chiếc đã ngừng chạy từ lâu, mặt kính nứt, dây đeo sờn gần đứt. Bác bảo chủ nhân chưa đến lấy. Nam hỏi: “Lỡ người ta quên luôn thì sao?” Bác cười: “Thì mình nhớ giùm họ một thời gian.”",
-      "Một hôm, Nam mang chiếc đồng hồ của ông ngoại đến. Đó là chiếc đồng hồ dây da đã bạc màu, nằm trong ngăn kéo từ ngày ông mất. Mẹ cậu muốn giữ nó làm kỷ niệm, còn Nam nghĩ nếu sửa được, mẹ sẽ vui. Bác Tư mở nắp sau, nhìn một lúc rồi bảo phải chờ đặt linh kiện. Nam sốt ruột: sinh nhật mẹ chỉ còn ba ngày.",
-      "Trong lúc chờ, một bà cụ ghé lấy chiếc đồng hồ báo thức. Bà nhờ bác chỉnh tiếng chuông nhỏ đi. “Hồi trước ông nhà tôi dậy sớm, cứ nghe chuông là tôi biết phải nấu nước. Giờ nghe tiếng ấy lại tưởng ông còn ở trong phòng.” Bác Tư không hỏi gì, chỉ vặn núm chuông thật nhẹ. Nam nhìn chiếc đồng hồ trong tay bà, chợt thấy có những món đồ người ta giữ lại không phải vì nó còn dùng được.",
-      "Ngày hôm sau, Nam quay lại. Đồng hồ của ông ngoại vẫn chưa sửa xong. Cậu định than phiền thì thấy bác Tư đang cẩn thận thay một bánh răng bé xíu. Bác bảo: “Chỗ này mà làm ẩu thì kim có chạy, nhưng chẳng được bao lâu.” Nam ngồi xuống chờ. Lần đầu tiên cậu không nhìn điện thoại xem đã mất bao nhiêu phút.",
-      "Đến chiều, chiếc đồng hồ chạy lại. Nam áp nó vào tai, nghe tiếng tích tắc đều đều. Cậu mang về, đặt lên bàn ăn đúng hôm sinh nhật mẹ. Mẹ cầm chiếc đồng hồ rất lâu rồi hỏi: “Con có nhớ ông thường chỉnh giờ cho cả nhà vào ngày đầu năm không?” Nam lắc đầu. Mẹ kể, còn cậu ngồi nghe. Hóa ra cậu mang đồng hồ đi sửa để mẹ vui, nhưng món quà thật sự lại là câu chuyện mẹ đã lâu không có dịp kể."
-],
+      "Tôi mang chiếc quần tây đến tiệm sửa đồ vào sáng thứ Hai, với vẻ mặt của một người đang có việc hệ trọng. Chiều hôm ấy tôi phải dự buổi gặp mặt cựu học sinh, mà cái quần mới mua dài đến mức mỗi lần bước đi, gấu quần lại quét qua mũi giày. Tôi hỏi cô thợ có thể lên lai trong mười phút không. Cô nhìn chiếc quần, nhìn tôi, rồi nói: “Nếu anh đứng yên được mười phút thì tôi thử.”",
+      "Tiệm nằm trong một căn nhà hẹp, phía trước treo mấy chiếc áo đã sửa xong. Cô thợ tên Hảo, tóc cắt ngắn, đeo kính gọng đỏ. Cô làm việc không nhanh cũng không chậm, chỉ có điều cứ mỗi lần tôi nhìn đồng hồ, cô lại dừng tay để xỏ chỉ. Tôi bắt đầu thấy mình đã chọn nhầm tiệm. Ngoài kia có những cửa hàng nhận sửa lấy liền, máy móc sáng choang, bảng giá in rất đẹp.",
+      "Đúng lúc ấy, một ông cụ mang đến chiếc áo sơ mi màu kem. Cổ áo đã sờn, một bên túi bung chỉ. Ông nói muốn sửa trước chiều mai. Cô Hảo hỏi có cần thay cả cổ không. Ông lắc đầu: “Thay thì nó không còn giống cái áo cũ.” Cô không cười, cũng không khuyên ông mua áo mới. Cô chỉ đặt chiếc áo lên bàn, lấy thước đo phần vải còn lành.",
+      "Tôi nghe mà sốt ruột thay. Một chiếc áo cũ đến vậy, sửa làm gì cho mất công? Tôi nhìn đồng hồ lần nữa. Cô Hảo vẫn đang tháo từng đường chỉ nhỏ. Ông cụ ngồi trên chiếc ghế nhựa, kể chuyện ngày trước mặc chiếc áo này đi nhận việc ở nhà máy. Cô Hảo thỉnh thoảng hỏi một câu, như thể cô đã nghe câu chuyện ấy nhiều lần nhưng vẫn chưa thuộc hết.",
+      "Đến lượt chiếc quần của tôi, cô Hảo ghim gấu, bảo tôi mặc thử. Tôi đứng lên, kéo khóa, bước vài bước. Cô cúi xuống chỉnh lại một bên. Tôi hỏi lần này đã được chưa. Cô đáp: “Anh đi thử cầu thang xem. Ở đây sàn phẳng, ra ngoài mới biết.” Tôi suýt bật cười. Một cái quần mà cũng phải thử cầu thang. Nhưng tôi làm theo, đi lên đi xuống hai tầng, rồi quay lại. Gấu bên trái vẫn hơi dài.",
+      "Chiều, tôi quay lại lấy quần. Ông cụ đã nhận áo, mặc thử ngay trong tiệm. Cổ áo mới được vá kín, nhưng cô Hảo giữ lại một đường chỉ cũ ở mép túi. Ông soi mình trong chiếc gương nhỏ, kéo tay áo xuống rồi gật đầu. Tôi mặc quần, bước ra cửa. Lần này gấu quần vừa đúng. Ngoài phố, tôi đi chậm hơn thường lệ một chút, có lẽ vì lần đầu tiên trong ngày tôi không còn phải canh xem mình đang trễ bao nhiêu phút."
+    ],
     "proverb": {
-      "text": "Có những điều đáng quý không nằm ở tốc độ, mà ở sự kiên nhẫn dành cho nhau.",
+      "text": "Có những việc cần được làm đến nơi đến chốn, thay vì chỉ làm cho kịp lúc.",
       "by": "Từng Khoảnh Khắc"
     },
-    "task": "Hoàn thành một việc nhỏ bạn đã trì hoãn, hoặc dành thời gian hỏi thăm một người thân."
+    "task": "Chọn một việc bạn thường làm qua loa vì vội và dành thêm thời gian để hoàn thành cẩn thận."
   },
   {
     "id": "s10",
-    "title": "Chuyến xe buýt đầu tiên",
+    "title": "Người ngồi cạnh cửa sổ",
     "paras": [
-      "Chuyến xe buýt đầu tiên trong ngày thường có một nhóm hành khách quen. Bác tài biết người công nhân hay ngủ gật ở ghế cuối, cô sinh viên luôn cầm ổ bánh mì nóng và ông cụ bán hoa ôm một bó cúc vàng. Họ không thân nhau, nhưng đã quen đến mức đôi khi chỉ cần nhìn chiếc túi trên tay là biết ai sắp xuống trạm nào.",
-      "Thảo đi tuyến xe ấy mỗi sáng để đến trường. Cô thường ngồi gần cửa sổ, đeo tai nghe và nhìn phố xá trôi qua. Ông cụ bán hoa hay hỏi bác tài hôm nay trời có mưa không. Thảo từng nghĩ ông hỏi cho có chuyện nói, cho đến một hôm thấy ông lấy chiếc áo mưa cũ phủ lên bó cúc, cẩn thận kéo từng góc để cánh hoa khỏi dập.",
-      "Một sáng thứ Hai, chiếc ghế quen của ông cụ để trống. Thảo để ý vì bó cúc vàng thường làm góc xe sáng lên, vậy mà hôm nay chỉ còn chiếc túi vải đặt dưới sàn. Cô hỏi bác tài, bác lắc đầu. Đến trạm cuối, Thảo ghé quầy hoa gần trường. Người bán hàng nói ông cụ đau chân, mấy hôm nay không ra bán.",
-      "Thảo hỏi địa chỉ rồi nhờ bác tài chỉ đường. Cô mua một bó cúc nhỏ, ghé qua căn nhà trong hẻm. Ông cụ mở cửa khá bất ngờ. Ông bảo chân chỉ đau nhẹ, vài hôm nữa sẽ đi làm lại. Thảo đặt bó hoa lên bàn, không biết nói gì thêm. Ông nhìn bó hoa rồi cười: “Lần đầu tôi được người mua hoa tặng hoa.”",
-      "Hôm sau, ông cụ trở lại chuyến xe quen thuộc. Bác tài hỏi chân đã đỡ chưa, người công nhân nhường ghế, còn Thảo mỉm cười chào ông. Ông cụ đặt một bông cúc nhỏ cạnh bảng điều khiển, bảo gửi bác tài vì hôm qua đã chỉ đường cho cô sinh viên. Bác tài cười, nói mình chỉ đường chứ có làm gì đâu.",
-      "Thảo nhận ra suốt mấy tháng qua, cô đã đi cùng những người ấy mỗi ngày mà chưa từng biết tên ai. Cô bắt đầu chào từng người, đôi khi hỏi một câu rất nhỏ. Chuyến xe vẫn chạy đúng tuyến, vẫn dừng ở những trạm cũ. Chỉ có buổi sáng bớt giống một quãng đường phải đi qua, và giống một nơi có những người đang chờ gặp nhau hơn."
-],
+      "Trong phòng chờ khám bệnh của phòng khám quận có một chiếc ghế sát cửa sổ mà ai đến sớm cũng muốn ngồi. Từ đó nhìn ra được cây dầu già và một đoạn đường có xe bánh mì. Tôi thường chọn ghế ấy vì có thể nhìn ra ngoài thay vì nhìn bảng điện tử nhảy số. Sáng hôm đó, ghế đã có một người đàn ông ngồi, bên cạnh là chiếc túi vải đựng mấy quả ổi.",
+      "Ông mặc áo sơ mi đóng thùng, đi dép nhựa màu nâu. Tôi ngồi xuống ghế kế bên. Chúng tôi không chào nhau. Một lúc sau, ông lấy trong túi ra quả ổi, dùng khăn giấy lau rất kỹ rồi đặt lại. Tôi nghĩ ông mang trái cây cho người nhà. Nhưng khi cô lao công đi ngang, ông gọi lại, hỏi cô có thích ăn ổi không. Cô ngập ngừng, rồi nhận một quả.",
+      "Chừng mười phút sau, một cậu thanh niên chạy vào, vừa thở vừa hỏi quầy tiếp nhận còn làm việc không. Cậu quên mang giấy hẹn. Ông ngồi cạnh cửa sổ nghe thấy, liền chỉ cậu sang bàn hướng dẫn, bảo cứ hỏi chị áo xanh. Cậu cảm ơn, chạy đi. Tôi nhìn ông, định hỏi ông có làm ở đây không, nhưng lại thôi. Ông có vẻ chẳng cần ai biết mình là ai.",
+      "Đến lượt ông, ông đứng lên rồi quay lại nhờ tôi giữ hộ túi ổi. Ông vào trong khá lâu. Tôi nhìn túi vải, thấy một mảnh giấy nhỏ thò ra. Trên đó ghi tên ba người và mấy dòng chữ nguệch ngoạc: “Cô lao công – 1 quả. Chú bảo vệ – 1 quả. Bé ngồi ghế xanh – 1 quả.” Tôi bật cười. Hóa ra ông đã có kế hoạch phân phát từ trước.",
+      "Khi ông trở ra, tôi đưa túi. Ông hỏi tôi có ăn ổi không. Tôi lắc đầu, nói mình không thích loại còn xanh. Ông bảo quả này vừa chín, rồi lựa một quả đưa tôi. Tôi định từ chối lần nữa, nhưng ông đã quay sang chào một người vừa bước vào. Người ấy gọi ông là bác Sáu, hỏi sao hôm nay đi khám một mình. Bác Sáu nói con gái bận, mà ông chỉ kiểm tra định kỳ, có gì đâu.",
+      "Tôi cầm quả ổi trên tay, ngồi thêm một lúc. Ngoài cửa sổ, xe bánh mì đã bán gần hết. Người đến sau hỏi tôi có biết còn bao lâu nữa tới lượt không. Tôi chỉ lên bảng số, rồi kéo chiếc ghế bên cạnh ra cho chị ngồi. Bác Sáu đã đi từ lúc nào. Trên bậu cửa sổ còn một quả ổi nhỏ, chắc ông để quên. Tôi cất nó vào túi, định bụng lát nữa sẽ mang xuống gửi cô lao công."
+    ],
     "proverb": {
-      "text": "Một hành trình quen thuộc có thể trở nên ấm áp nhờ những người ta từng nghĩ chỉ là người xa lạ.",
+      "text": "Những người ta gặp mỗi ngày không nhất thiết phải mãi là những người xa lạ.",
       "by": "Từng Khoảnh Khắc"
     },
-    "task": "Chủ động chào hỏi hoặc hỏi thăm một người bạn thường gặp."
+    "task": "Chủ động bắt chuyện hoặc giúp một người bạn thường gặp nhưng chưa từng thật sự trò chuyện."
   },
   {
     "id": "s02",
-    "title": "Những chiếc lon trên ban công",
+    "title": "Chiếc áo mưa vá ba màu",
     "paras": [
-      "Ban công nhà bà Mai có một dãy chậu cây chẳng chiếc nào giống chiếc nào. Cây húng quế mọc trong lon cà phê, hành lá trồng trong hộp sữa, còn mấy bông mười giờ nằm trong chiếc ấm nhôm đã mất vòi. Con gái bà nhìn mãi rồi bảo: “Mẹ mua vài cái chậu cho đồng bộ đi, nhìn thế này cứ như quầy ve chai.” Bà Mai đáp: “Cây có biết mình đang ở trong chậu đẹp đâu.”",
-      "Bà có cách chăm cây rất riêng. Lon nào cũng được rửa sạch, đục lỗ dưới đáy, lót ít sỏi rồi mới cho đất vào. Bà nhớ chiếc lon cà phê là của người con trai gửi về dịp Tết, hộp bánh quy là quà cô hàng xóm mang sang. Bà không kể những chuyện ấy, chỉ lặng lẽ tưới cây mỗi sáng như thể đang điểm danh người quen.",
-      "Một hôm, ban quản lý chung cư dán thông báo kiểm tra ban công. Có người phàn nàn chỗ bà trông lộn xộn, lại sợ lon cũ đọng nước. Con gái bà lập tức đề nghị dọn hết, mua một bộ chậu mới. Bà Mai không cãi, chỉ lấy khăn lau từng chiếc lon. Đúng lúc ấy, cô nhân viên ban quản lý đến kiểm tra, nhìn những mầm hành xanh rồi hỏi bà cách trồng rau ở nơi ít nắng.",
-      "Bà Mai đang định chỉ thì một cậu bé nhà bên chạy sang, tay cầm chiếc lon rỗng. Cậu hỏi có thể trồng cà chua trong đó không, vì mẹ cậu thích ăn cà chua nhưng ban công nhà cậu nhỏ quá. Bà bảo được, nhưng phải chọn giống phù hợp. Cậu bé nghe chăm chú, thỉnh thoảng gật đầu như đang học một bí quyết rất quan trọng.",
-      "Cuối tuần, ban công nhà bà Mai có thêm hai vị khách. Cô nhân viên mang sang một chậu húng lủi, còn cậu bé đem chiếc lon đã đổ đất, bên trong là mấy hạt cà chua. Con gái bà nhìn cảnh ấy, bật cười: “Mẹ mở lớp làm vườn từ bao giờ vậy?” Bà Mai bảo mình chỉ chỉ cách đục lỗ dưới đáy lon. Còn chuyện cây có lớn hay không thì phải để thời gian trả lời.",
-      "Vài tháng sau, cậu bé mang sang một quả cà chua đầu tiên, bé bằng quả bóng bàn. Bà Mai nhận lấy, đặt lên chiếc đĩa nhỏ rồi gọi con gái ra xem. Cô con gái vốn chê những chiếc lon cũ, hôm ấy lại xin bà một chiếc để trồng bạc hà. Ban công vẫn chẳng đồng bộ hơn chút nào. Chỉ có điều, từ lúc nào, nó đã thành nơi mọi người ghé qua để hỏi nhau xem cây hôm nay ra sao."
-],
+      "Ở bãi giữ xe công ty, chiếc áo mưa của chú bảo vệ nổi bật hơn cả tấm biển nội quy. Nó có ba màu: xanh ở thân, vàng ở tay trái và một miếng nhựa trong suốt được khâu vào lưng. Mỗi lần chú mặc, trông chú giống người vừa thắng một cuộc thi ghép vải. Tôi từng khuyên chú mua chiếc mới. Chú nhìn áo, bảo: “Còn che được thì mua làm gì?”",
+      "Tôi không tin lắm. Chiếc áo ấy đã cũ đến mức phần mũ không còn giữ được hình dạng. Hễ mưa lớn, chú phải dùng một tay kéo mũ xuống, tay kia giữ thanh chắn xe. Có hôm tôi thấy nước chảy dọc cổ áo, bèn hỏi sao chú không đổi. Chú đáp chiếc mới mua về cũng sẽ rách, còn chiếc này chú biết chỗ nào cần tránh.",
+      "Một buổi chiều, trời mưa bất ngờ. Tôi chạy xuống hầm lấy xe thì gặp một cô bé đứng cạnh cổng, đồng phục ướt sũng, tay ôm chiếc cặp có hình con mèo. Chú bảo vệ đang loay hoay tìm chiếc áo mưa nhỏ trong ngăn tủ. Không thấy, chú cởi chiếc áo ba màu đưa cho cô bé. Cô bé nhìn chiếc áo rộng gần đến đầu gối, hỏi: “Còn chú?” Chú chỉ vào mái che, bảo chú ở đây quen rồi.",
+      "Cô bé mặc áo mưa, nhưng tay áo dài quá, phải xắn lên hai vòng. Trước khi đi, em quay lại hỏi chú có phải áo của chú không. Chú gật đầu. Em nói mai sẽ trả. Chú bảo khỏi, nhưng cô bé đã chạy theo mẹ ra đầu đường. Tôi đứng bên cạnh, nhìn chú kéo chiếc mũ bảo hiểm xuống thấp. Lần đầu tiên tôi thấy chiếc áo vá víu ấy trông có vẻ rất hợp với chú.",
+      "Hôm sau, cô bé quay lại cùng mẹ. Chiếc áo được gấp gọn, đặt trong túi nylon. Người mẹ cảm ơn chú, nói hôm qua con bé sốt nhẹ vì dầm mưa. Chú xua tay, hỏi hôm nay đã khỏe chưa. Cô bé gật đầu rồi chỉ vào miếng vá màu vàng: “Mẹ con nói chỗ này khâu đẹp.” Chú cười, bảo đó là phần tay áo của chiếc áo mưa cũ khác, khâu vào vừa khít.",
+      "Tôi nhìn chiếc áo được treo lại trên móc, ba màu nằm cạnh nhau chẳng theo quy tắc nào. Hôm ấy tôi không nhắc chú mua áo mới nữa. Vài tuần sau, tôi mang xuống một chiếc áo mưa còn tốt nhưng không dùng đến. Chú nhận, treo cạnh chiếc áo của mình. Tôi hỏi chú định làm gì với nó. Chú bảo: “Để dành. Có người cần thì có cái mà đưa.” Rồi chú quay sang hướng dẫn một chiếc xe lùi vào chỗ trống, như thể chuyện chiếc áo chẳng đáng để nói thêm."
+    ],
     "proverb": {
-      "text": "Giá trị của một điều không chỉ nằm ở vẻ ngoài, mà còn ở điều tốt đẹp nó có thể nuôi dưỡng.",
+      "text": "Giá trị của một điều không chỉ nằm ở vẻ ngoài, mà còn ở những gì nó có thể mang lại cho người khác.",
       "by": "Từng Khoảnh Khắc"
     },
-    "task": "Tận dụng một món đồ còn tốt để tạo ra công dụng mới, hoặc chăm sóc một chậu cây."
+    "task": "Nhìn lại một món đồ bạn định bỏ đi và cân nhắc liệu nó còn có thể hữu ích với ai đó."
   },
   {
     "id": "s03",
