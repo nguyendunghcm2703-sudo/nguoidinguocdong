@@ -176,13 +176,13 @@ window.BOOK = {
     "id": "s11",
     "title": "Khu vườn sau hiên nhà",
     "paras": [
-      "Ông Lâm trồng một cây hoa giấy sau hiên. Năm đầu, cây chỉ có lá. Năm thứ hai, nó cao thêm một đoạn nhưng vẫn không ra hoa. Hàng xóm khuyên ông thay giống khác, vì trồng mãi một cây không có hoa thì phí đất. Ông Lâm không cãi, chỉ lặng lẽ tỉa cành và thay chậu.",
-      "Ông Lâm chăm cây theo một lịch riêng. Sáng tưới ít nước, chiều kiểm tra lá, cuối tuần mới bón phân. Người hàng xóm thường đùa ông chăm cây còn kỹ hơn chăm mình. Ông chỉ cười. Mỗi lần có người hỏi sao không trồng loại hoa dễ nở hơn, ông lại nói cây nào cũng có cách lớn lên của nó.",
-      "Một sáng, người giao hàng hỏi ông sao cứ chăm cái cây ấy. Ông kể ngày trước vợ ông thích hoa giấy, nhưng lúc bà còn sống, hai người ở căn hộ không có ban công. Khi chuyển về căn nhà nhỏ này, ông mới trồng được. Người giao hàng im lặng rồi bảo: “Chắc cây cũng cần thời gian làm quen với nhà mới.”",
-      "Có lần cơn mưa lớn làm gãy một cành non. Ông Lâm cắt bỏ phần dập, buộc cành còn lại vào chiếc que tre. Con gái gọi video thấy vậy liền bảo bố đừng cố quá, mua cây mới cũng được. Ông đáp cây mới thì dễ, nhưng ông muốn xem cây này có thể hồi phục không. Cô không nói gì, chỉ hẹn cuối tuần về phụ bố thay đất.",
-      "Mùa sau, cây lại không nở hoa nhiều như ông mong. Ông Lâm không còn đếm từng nụ nữa. Ông dành một góc đất trồng thêm mấy cây rau thơm, để mỗi lần con gái về có thể cắt mang vào bếp. Cô nói bố đã biến khu vườn thành một cửa hàng nhỏ. Ông cười: “Khách quen thì không lấy tiền.”",
-      "Cuối mùa mưa, hoa giấy nở thành một chùm nhỏ ngay trên cành thấp. Ông Lâm chụp ảnh gửi cho con gái. Cô gọi lại, hỏi sao bố không nói cây đã ra hoa. Ông đáp: “Bố cũng mới phát hiện sáng nay.” Thật ra ông đã nhìn thấy từ hôm trước, nhưng muốn chờ thêm một ngày để chắc rằng mình không nhìn nhầm."
-    ],
+      "Sau hiên nhà ông Lâm có một cây hoa giấy. Ông trồng nó đã ba năm, nhưng cây chỉ tốt lá, chẳng chịu ra hoa. Người hàng xóm bảo ông nên thay cây khác, vì đất sau hiên không rộng để phí chỗ cho một cây khó tính. Ông Lâm nghe rồi cười, vẫn sáng nào cũng xách bình tưới ra.",
+      "Ngày trước, vợ ông thích hoa giấy. Bà từng nói nếu có một căn nhà nhỏ, bà muốn trồng giàn hoa trước cửa để mỗi lần đi chợ về đều nhìn thấy màu hoa. Hai người khi ấy sống trong căn hộ thuê, cửa sổ chỉ đủ đặt một chậu húng quế. Căn nhà có hiên này là nơi ông chuyển đến sau khi bà không còn nữa. Ông trồng cây vào mùa mưa đầu tiên.",
+      "Con gái ông thường gọi điện hỏi bố có cần mua cây khác không. Nó sợ ông chăm mãi mà không được gì. Ông bảo cây vẫn xanh, thế là được. Cô con gái nghe vậy thì thôi, nhưng lần nào về cũng mang theo một món đồ làm vườn: khi thì chiếc kéo tỉa cành, khi là túi đất mới. Ông cất chúng cẩn thận, dù ít khi dùng đến.",
+      "Một trận mưa lớn làm gãy nhánh cây. Ông Lâm buộc phần còn lại vào thanh tre, tỉa đi những lá dập. Hàng xóm đi ngang nói cây thế này chắc khó mà đẹp. Ông đáp: “Nó có nghe đâu mà buồn.” Nói xong, ông cúi xuống nhặt mấy chiếc lá rơi, như thể không muốn chúng nằm ướt dưới nền.",
+      "Đến mùa thứ tư, cây vẫn chưa nở nhiều. Nhưng con gái ông bắt đầu ghé nhà thường hơn. Hai cha con cùng thay đất, kê lại chậu rau thơm và sửa chiếc ghế gỗ dưới hiên. Cô nhận ra bố không còn ngồi một mình nhìn cây suốt buổi. Ông có việc để làm, có người để chờ, và mỗi lần cô về, ông đều hỏi hôm nay có mang theo món gì cần sửa không.",
+      "Một sáng đầu mùa khô, ông Lâm thấy một chùm hoa giấy nhỏ nở sát hàng rào. Ông chụp ảnh gửi cho con gái. Cô gọi ngay, hỏi sao bố không báo sớm. Ông nói: “Mới có mấy bông, để xem ngày mai còn không đã.” Hôm sau hoa vẫn còn. Ông không hái, cũng không cắt tỉa. Ông kê chiếc ghế ra gần hơn, để lúc uống trà có thể nhìn thấy."
+],
     "proverb": {
       "text": "Có những niềm vui lớn lên âm thầm trong lúc ta kiên nhẫn chăm sóc điều mình trân trọng.",
       "by": "Từng Khoảnh Khắc"
@@ -193,13 +193,13 @@ window.BOOK = {
     "id": "s12",
     "title": "Chuyến tàu qua cánh đồng xanh",
     "paras": [
-      "Minh đi chuyến tàu sáng mỗi tháng để thăm người bạn cũ. Cậu thường chọn ghế cạnh cửa sổ, mở máy tính làm việc và chỉ ngẩng lên khi tàu đến ga. Một lần, mạng mất suốt chuyến đi. Minh đành gập máy, nhìn ra ngoài và nhận ra cánh đồng sau khúc quanh đã đổi màu.",
-      "Minh từng đi chuyến tàu này nhiều đến mức biết toa nào thường ít người và cửa sổ nào không bị nắng chiếu. Cậu chọn chỗ ngồi theo thói quen, đặt túi lên kệ rồi mở máy tính. Người ngồi đối diện có lần hỏi cậu có thấy cánh đồng đẹp không. Minh đáp mình đi tuyến này nhiều rồi, cảnh chẳng thay đổi mấy.",
-      "Tháng trước, nơi ấy còn là ruộng vừa gặt, trơ gốc rạ. Hôm nay, nước phủ lấp lánh giữa những luống mạ non. Cậu chụp ảnh gửi cho bạn, viết: “Chỗ này đẹp thật.” Người bạn trả lời đó là cánh đồng của gia đình mình. Hồi nhỏ, hai đứa từng chạy qua bờ ruộng ấy để tránh bị người lớn gọi về.",
-      "Không có mạng, Minh nhìn những ngôi nhà nhỏ ven đường. Có mái tôn mới, có bờ ruộng vừa cấy, có đoạn mương được nạo vét. Cậu nhận ra cảnh vật thay đổi chậm đến mức nếu chỉ nhìn một lần sẽ khó thấy. Cậu nhớ lời người bạn từng nói, quê nhà không đứng yên chỉ vì mình lâu lâu mới ghé.",
-      "Khi tàu gần đến ga, người ngồi đối diện hỏi Minh có thường đi tuyến này không. Minh nói tháng nào cũng đi, nhưng lần này mới thật sự nhìn ra ngoài. Người kia cười, chỉ cho cậu một ngôi trường mới xây bên kia cánh đồng. Minh chụp lại khung cảnh, không phải để đăng lên mạng mà để lần sau còn nhận ra nơi ấy đã đổi khác thế nào.",
-      "Minh nhìn kỹ hơn, thấy căn chòi mới dựng và một người đang cúi xuống buộc lại bờ mương. Cậu định hỏi bạn có còn về quê không, nhưng rồi thôi. Lần đầu tiên sau nhiều tháng, cậu dành cả chuyến tàu chỉ để nhìn cảnh vật thay đổi. Đến ga, cậu nhận ra mình không hề thấy chuyến đi dài hơn."
-    ],
+      "Minh đi chuyến tàu sáng mỗi tháng để thăm người bạn cũ ở quê. Cậu luôn chọn ghế cạnh cửa sổ, đặt máy tính lên bàn gập rồi tranh thủ xử lý công việc. Chuyến đi kéo dài hơn hai tiếng, đủ để trả lời email, đọc báo cáo và uống hết một chai nước. Minh từng nghĩ đó là cách sử dụng thời gian hợp lý nhất.",
+      "Bạn cũ nhiều lần bảo Minh nên ngắm cảnh ngoài cửa sổ. Minh chỉ cười: “Tháng nào chẳng đi qua đây, có gì mới đâu.” Cánh đồng, mái nhà, con sông nhỏ và mấy hàng cây đã trở thành phông nền quen thuộc. Cậu nhớ vị trí từng khúc cua, nhưng không nhớ lần cuối mình nhìn kỹ cảnh vật là khi nào.",
+      "Một hôm, tàu đi chậm vì phải chờ đoàn tàu ngược chiều. Mạng điện thoại chập chờn, máy tính hết pin. Minh gập máy, ngồi nhìn ra ngoài. Cánh đồng sau khúc cua đã phủ một màu xanh non. Ở bờ ruộng có một người đàn ông đang cúi buộc lại ống nước, bên cạnh là chiếc xe đạp dựng dưới gốc cây.",
+      "Minh chụp bức ảnh gửi cho người bạn. Bạn trả lời: “Ruộng nhà tao đấy. Năm nay mẹ tao trồng giống mới.” Minh nhìn lại tấm ảnh, phóng lớn lên. Cậu nhận ra có một mái chòi mới dựng, một con mương vừa được nạo vét và hàng cây đã cao hơn trước. Những thứ ấy không xuất hiện trong một ngày, chỉ là cậu chưa từng dành thời gian để thấy chúng lớn lên.",
+      "Khi đến ga, Minh kể chuyện chuyến tàu bị chậm. Người bạn hỏi cậu có khó chịu không. Minh lắc đầu. Cậu kể đã nhìn thấy cánh đồng nhà bạn, rồi hỏi mùa này có cần người phụ thu hoạch không. Người bạn bật cười, bảo cậu đến thăm chứ có phải đi xin việc đâu. Nhưng cả hai hẹn cuối tuần sẽ ra đồng một buổi.",
+      "Tháng sau, Minh lại đi chuyến tàu ấy. Cậu vẫn mang máy tính, vẫn có vài email cần trả lời. Chỉ khác là trước khi mở máy, cậu dành một lúc nhìn qua cửa sổ. Cánh đồng đã đổi màu thêm lần nữa. Minh không chụp ảnh ngay. Cậu muốn nhớ cảnh ấy bằng mắt trước, rồi mới nghĩ xem có cần lưu lại hay không."
+],
     "proverb": {
       "text": "Đích đến quan trọng, nhưng những điều đổi thay dọc đường cũng là một phần của cuộc sống.",
       "by": "Từng Khoảnh Khắc"
@@ -210,12 +210,13 @@ window.BOOK = {
     "id": "s13",
     "title": "Tiệm bánh mở cửa lúc sáu giờ",
     "paras": [
-      "Tiệm bánh của cô Vân mở cửa lúc sáu giờ sáng. Cô luôn đặt chiếc bánh đẹp nhất ở khay gần cửa kính, dù khách thường chọn loại rẻ hơn. Nhân viên mới hỏi sao không đem chiếc bánh ấy ra bán trước, cô bảo cứ để đó. Cậu nghĩ cô chủ thích trang trí hơn kiếm tiền.",
-      "Nhân viên mới tên Tín luôn muốn bán chiếc bánh đặt ở cửa kính trước. Cậu cho rằng bánh để lâu sẽ mất độ ngon, còn khách đâu biết tiệm có bao nhiêu loại nếu cứ nhìn một chiếc. Cô Vân chỉ bảo cậu lau kính mỗi sáng và thay chiếc bánh trưng bày khi cần. Cậu làm theo nhưng vẫn nghĩ đó là thói quen hơi tốn công.",
-      "Một sáng, bác lao công ghé tiệm, đứng nhìn chiếc bánh qua cửa kính rồi hỏi có thể mua nửa cái không. Cô Vân cắt đôi, gói cẩn thận và tính đúng nửa giá. Bác nói hôm nay là sinh nhật cháu gái, bác chỉ đủ tiền mua một phần nhỏ để đem về. Cô Vân còn đặt thêm một cây nến vào túi.",
-      "Bác lao công thường đi ngang tiệm khi trời còn mờ. Bác không mua gì, chỉ đứng nhìn qua cửa kính vài giây rồi tiếp tục quét đường. Một hôm, cô Vân hỏi bác có muốn uống trà nóng không. Bác ngại ngần nhận lời. Tín mang trà ra mới biết bác từng làm thợ làm bánh, nhưng nghỉ nghề sau khi vợ mất. Bác nhìn chiếc bánh trong tủ rồi góp ý lớp vỏ hơi nướng quá.",
-      "Nhân viên mới nhìn theo bác lao công rồi hỏi chiếc bánh đẹp nhất có phải để dành cho khách đặc biệt không. Cô Vân đáp: “Ai bước vào đây cũng có thể đang có một ngày đặc biệt mà mình chưa biết.” Cậu nhìn khay bánh. Hôm ấy, cậu không còn thấy việc đặt một chiếc bánh cạnh cửa kính chỉ là chuyện trang trí nữa."
-    ],
+      "Tiệm bánh của cô Vân mở cửa lúc sáu giờ sáng. Ngay sau lớp kính là một chiếc bánh kem nhỏ, trang trí bằng những quả dâu đỏ đều tăm tắp. Nhân viên mới tên Tín thấy chiếc bánh ấy được đặt ở vị trí đẹp nhất nhưng ngày nào cũng còn nguyên đến trưa. Cậu hỏi sao cô không đem ra bán. Cô Vân chỉ bảo cứ để đó, nhớ thay dâu mỗi sáng.",
+      "Tín nghĩ cô chủ hơi lãng phí. Tiệm mới mở, khách chưa đông, chiếc bánh đẹp nhất lại nằm sau kính như món đồ trưng bày. Cậu đề nghị giảm giá để bán nhanh. Cô Vân không đồng ý, nhưng cũng không giải thích. Cậu đành làm theo, mỗi sáng lau kính, thay dâu và kiểm tra lớp kem.",
+      "Một hôm, bác lao công dừng trước cửa tiệm lâu hơn mọi ngày. Bác nhìn chiếc bánh rồi hỏi có thể mua một phần nhỏ không. Cô Vân cắt bánh, gói vào hộp và đặt thêm một cây nến. Bác nói hôm ấy là sinh nhật cháu gái, bác chỉ đủ tiền mua một phần vì còn phải để dành tiền đóng học cho cháu.",
+      "Tín mang hộp bánh ra cửa. Bác lao công nhận lấy, nhìn chiếc bánh một lúc rồi hỏi có cần trả thêm tiền cây nến không. Cô Vân lắc đầu. Bác cười, nói cháu gái bác sẽ vui lắm. Khi bác đi khuất, Tín hỏi sao cô không tính tiền phần bánh như bình thường. Cô Vân đáp bác đã trả đủ rồi, chỉ là hôm nay tiệm có thêm một việc nhỏ.",
+      "Chiều hôm đó, một người phụ nữ đến mua bánh sinh nhật cho con. Chị đứng trước tủ kính khá lâu rồi chọn chiếc bánh dâu nhỏ nhất. Tín định giới thiệu loại lớn hơn thì cô Vân hỏi ngày sinh nhật có đông người không. Người phụ nữ nói chỉ có hai mẹ con, chồng chị đi làm xa. Cô Vân gói thêm hai chiếc nến nhỏ, dặn nhớ chụp ảnh.",
+      "Tín bắt đầu hiểu vì sao cô Vân luôn đặt chiếc bánh đẹp nhất ở cửa kính. Không phải để khách mua nó, mà để ai đi ngang cũng có thể nhớ đến một dịp đáng vui của mình. Từ hôm ấy, cậu vẫn cố bán hết bánh trong ngày, nhưng không còn sốt ruột khi có người đứng nhìn qua lớp kính mà chưa bước vào."
+],
     "proverb": {
       "text": "Một ngày bình thường có thể trở nên đáng nhớ nhờ cách ta đối xử với những người đi qua nó.",
       "by": "Từng Khoảnh Khắc"
@@ -226,13 +227,13 @@ window.BOOK = {
     "id": "s14",
     "title": "Chiếc máy ảnh cũ",
     "paras": [
-      "Quân mua một chiếc máy ảnh cũ ở chợ đồ xưa. Anh định dùng nó chụp những chuyến đi xa, nhưng mấy tháng liền chẳng đi đâu. Máy ảnh nằm trên kệ, bên cạnh một ống kính mà anh chưa biết cách dùng. Bạn bè trêu anh mua máy ảnh chỉ để ngắm.",
-      "Quân đã mua máy ảnh bằng tiền tiết kiệm nhiều tháng. Anh xem video hướng dẫn, đọc đánh giá ống kính và lưu hàng chục địa điểm muốn chụp. Nhưng mỗi cuối tuần, anh lại nghĩ phải đợi hôm trời đẹp hơn, có người đi cùng hoặc có đủ thời gian. Chiếc máy ảnh vì thế vẫn nằm trong hộp, còn danh sách địa điểm ngày một dài.",
-      "Một hôm, Quân mang máy xuống để chụp giấy tờ. Anh thử chụp thêm vài tấm ngoài cửa sổ: xe bánh mì đầu hẻm, chậu cây nhà đối diện, người bảo vệ đang cột lại dây giày. Ảnh không đẹp như trên mạng, nhưng khi phóng lớn, anh nhận ra mình chưa từng để ý những chi tiết ấy.",
-      "Ngày mang máy xuống chụp giấy tờ, anh thử xoay vòng lấy nét và phát hiện mình thích tiếng màn trập. Anh chụp đi chụp lại chiếc xe bánh mì, vì lần đầu để ý người bán luôn đặt một chiếc ghế thấp cho khách lớn tuổi. Anh không biết tấm ảnh có đủ đẹp để đăng hay không. Nhưng anh nhớ được gương mặt chú bán hàng, điều mà trước đây anh chưa từng làm.",
-      "Tối đó, Quân chọn một tấm ảnh để in. Anh không chọn tấm rõ nét nhất mà chọn bức có chiếc ghế thấp và một bàn tay đang trao ổ bánh. Khi đem ảnh xuống tiệm, chú bán bánh nhìn thấy liền nhận ra chiếc xe của mình. Chú hỏi sao Quân chụp lúc nào. Quân đáp: “Lúc chú đang làm điều chú vẫn làm mỗi ngày.”",
-      "Quân đem ảnh in ra, định treo lên tường. Người bạn hỏi sao không chụp cảnh nổi tiếng nào. Quân chỉ vào tấm ảnh chiếc xe bánh mì: “Ngày nào mình cũng đi ngang, mà chưa từng biết chú bán bánh tên gì.” Sáng hôm sau, anh mua một ổ bánh và hỏi tên chú. Chiếc máy ảnh cuối cùng cũng được dùng, dù chưa rời khỏi con phố."
-    ],
+      "Quân mua một chiếc máy ảnh cũ ở cửa hàng đồ xưa. Anh dành gần nửa năm tiết kiệm, đọc đủ bài đánh giá và xem hàng chục video hướng dẫn. Anh định dùng máy để chụp những chuyến đi xa, nhưng tháng này qua tháng khác, chiếc máy vẫn nằm trong hộp. Cuối tuần nào cũng có một lý do để hoãn: trời không đẹp, bạn bận, hoặc anh chưa có đủ thời gian.",
+      "Bạn bè trêu Quân mua máy ảnh để làm vật trang trí. Anh cười, nói đang chờ một dịp xứng đáng. Thật ra, anh sợ những bức ảnh đầu tiên không đẹp như mình tưởng. Anh đã xem quá nhiều tấm ảnh tuyệt vời trên mạng, đến mức thấy con phố trước nhà không có gì đáng chụp.",
+      "Một buổi sáng, Quân mang máy xuống tiệm photocopy để chụp lại giấy tờ. Chờ máy in, anh thử chụp chiếc xe bánh mì đầu hẻm. Chú bán hàng đang cúi xuống buộc lại chân chiếc ghế thấp cho một bà cụ. Quân bấm máy đúng lúc chú ngẩng lên cười. Bức ảnh hơi lệch, ánh sáng cũng không đẹp, nhưng anh nhìn mãi vẫn thấy vui.",
+      "Ngày hôm sau, Quân quay lại mua bánh và hỏi tên chú. Chú tên Tư, bán ở đó đã mười hai năm. Chiếc ghế thấp là chú đóng cho khách lớn tuổi, vì nhiều người không đứng lâu được. Quân chợt nhận ra mình đi ngang chiếc xe ấy gần như mỗi ngày, nhưng chưa từng biết điều đó. Anh xin phép chụp thêm vài tấm, lần này không vội bấm máy.",
+      "Tối ấy, Quân chọn một bức để in. Bạn anh hỏi sao không chụp cảnh đẹp nào, lại chọn chiếc xe bánh mì cũ. Quân nói trong ảnh có một điều anh chưa từng nhìn thấy trước đây. Người bạn xem kỹ rồi bảo: “Tấm này không hoàn hảo, nhưng nhìn giống buổi sáng thật.” Quân nghe xong, thấy đó là lời khen dễ chịu nhất mình nhận được.",
+      "Chiếc máy ảnh từ đó thường theo Quân ra khỏi nhà. Anh vẫn muốn có ngày đi xa để chụp núi, biển và những thành phố lạ. Nhưng anh không còn đợi đến chuyến đi ấy mới dùng máy. Bởi đôi khi, điều đáng để nhìn kỹ lại nằm ngay nơi ta vẫn đi qua mỗi ngày."
+],
     "proverb": {
       "text": "Điều mới mẻ đôi khi không nằm ở nơi ta đến mà ở cách ta nhìn điều vẫn luôn ở trước mắt.",
       "by": "Từng Khoảnh Khắc"
@@ -243,13 +244,13 @@ window.BOOK = {
     "id": "s15",
     "title": "Ngọn đèn bên cửa sổ",
     "paras": [
-      "Chiếc đèn bàn cạnh cửa sổ nhà Hòa bỗng hỏng. Cô định mua chiếc mới ngay, nhưng cửa hàng gần nhà đã đóng cửa. Buổi tối đầu tiên không có đèn, cô thấy căn phòng tối hơn hẳn và khó chịu vì phải đổi chỗ đọc sách.",
-      "Hòa làm việc ở nhà, thường ngồi cạnh cửa sổ đến tối. Chiếc đèn bàn là món quà của người bạn cũ, nên cô không muốn thay bằng chiếc khác. Cô thử đổi bóng, kiểm tra dây điện nhưng vẫn không sáng. Căn phòng vốn quen thuộc bỗng trở nên bất tiện, khiến cô nhận ra mình đã dựa vào một góc nhỏ ấy nhiều đến mức nào.",
-      "Hôm sau, cô mang đèn đến tiệm sửa nhỏ cuối phố. Trong lúc chờ, cô ghé hiệu sách bên cạnh, định xem vài phút. Chủ tiệm nhận ra cô thường đi ngang nhưng chưa từng bước vào. Ông đưa cô một cuốn truyện mỏng, bảo có thể ngồi đọc trong lúc đợi sửa đèn.",
-      "Ở hiệu sách, Hòa gặp một ông khách đang đọc dở cuốn truyện cũ. Ông kể ngày trước vợ ông thường chọn sách ở đây, giờ ông vẫn ghé mỗi tuần dù không mua gì. Hòa nghe rồi nhận ra nơi này không chỉ bán sách mà còn giữ lại thói quen của nhiều người. Cô ngồi đọc thêm vài trang, lần đầu không thấy cần phải tranh thủ làm việc.",
-      "Khi mang đèn về, Hòa không bật nó ngay. Cô đặt đèn lên bàn, mở cuốn sách vừa mượn rồi ngồi đọc dưới ánh sáng ngoài cửa sổ. Cô nhận ra mình vẫn có thể nghỉ ngơi dù công việc chưa xong hết. Chiếc đèn được sửa tốt, nhưng điều cô mang về từ hiệu sách không phải một món đồ nào cả.",
-      "Đèn sửa xong sau nửa giờ. Hòa cầm nó về, nhưng tối ấy cô lại ngồi ở hiệu sách thêm một lúc. Vài tuần sau, cô vẫn ghé tiệm vào những hôm tan làm sớm. Người bạn hỏi cô thích hiệu sách đến thế sao. Hòa nói: “Không hẳn. Chỉ là hôm đó cái đèn hỏng đúng lúc.”"
-    ],
+      "Chiếc đèn bàn cạnh cửa sổ nhà Hòa bỗng không sáng. Cô thử bật đi bật lại mấy lần, đổi ổ cắm rồi lay nhẹ công tắc. Đèn vẫn im lìm. Hòa hơi bực vì tối nay còn một cuốn sách đang đọc dở và cô không thích đổi chỗ ngồi. Cô định sáng mai mua chiếc mới, nhưng chợt nhớ đây là món quà của một người bạn cũ.",
+      "Hòa mang đèn đến tiệm sửa đồ điện ở cuối phố. Người thợ bảo phải chờ kiểm tra, có thể mất một tiếng. Cô nhìn đồng hồ, định về nhà rồi quay lại, nhưng trời bắt đầu mưa. Bên cạnh tiệm sửa là một hiệu sách nhỏ. Hòa thường đi ngang qua, chưa từng bước vào vì nghĩ mình không có thời gian.",
+      "Chủ hiệu sách nhận ra cô là người hay dừng trước cửa kính. Ông kéo chiếc ghế gỗ ra, bảo cô cứ ngồi đọc trong lúc chờ. Hòa chọn đại một cuốn truyện mỏng. Cô đọc được vài trang thì một ông khách lớn tuổi bước vào, đặt lên quầy cuốn sách đã sờn gáy. Ông nói tuần nào cũng mang đến để chủ tiệm dán lại một chút.",
+      "Ông khách kể trước đây vợ ông thích đọc cuốn sách ấy. Bà đã mất vài năm, nhưng ông vẫn ghé hiệu sách vào chiều thứ Năm, đúng ngày hai người thường cùng đi chọn sách. Ông không nói chuyện buồn bã, chỉ kể rằng có lần bà đọc đến đoạn hài hước rồi cười lớn giữa quán. Hòa nghe, nhìn cuốn sách trong tay mình và bỗng không còn muốn đọc thật nhanh.",
+      "Đèn được sửa xong sau gần một giờ. Hòa cầm nó về, cảm ơn người thợ rồi đặt lên bàn. Tối ấy cô không bật đèn ngay. Cô mở cửa sổ, ngồi đọc thêm vài trang dưới ánh sáng ngoài phố. Cuốn sách không có gì đặc biệt, nhưng cô thấy dễ chịu vì lần đầu sau nhiều ngày, mình không vừa đọc vừa nghĩ đến việc tiếp theo phải làm.",
+      "Từ hôm đó, Hòa thỉnh thoảng ghé hiệu sách vào chiều thứ Năm. Cô vẫn mang chiếc đèn bàn đã sửa về nhà và vẫn dùng nó mỗi tối. Một người bạn hỏi sao cô lại thích hiệu sách ấy. Hòa nghĩ một lúc rồi đáp: “Chắc tại hôm đó cái đèn hỏng, nên mình mới có thời gian bước vào.”"
+],
     "proverb": {
       "text": "Một khoảng bình yên đôi khi xuất hiện từ những việc nhỏ ta không hề dự tính.",
       "by": "Từng Khoảnh Khắc"
