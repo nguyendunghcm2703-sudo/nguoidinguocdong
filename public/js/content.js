@@ -261,12 +261,13 @@ window.BOOK = {
     "id": "s16",
     "title": "Chuyện nhà có ba người và một cái bàn thờ",
     "paras": [
-      "Nhà tôi có ba người và một cái bàn thờ. Mẹ tin rằng thắp hương buổi sáng giúp gia đình được bình an. Bố kỹ tính chuyện kê bàn ghế, thường xem hướng nắng và gió trước khi chuyển một món đồ. Còn tôi, sau vài lần tranh luận, tự nhận mình là người duy nhất trong nhà sống bằng lý trí.",
-      "Tôi từng cho rằng những chuyện ấy chỉ khiến nhà cửa thêm rối. Mỗi lần mẹ thắp hương, tôi lại nhắc mở cửa cho thoáng. Mỗi lần bố đổi vị trí chiếc tủ, tôi hỏi có thật sự cần thiết không. Tôi nghĩ mình đang giúp cả nhà tránh những điều thiếu căn cứ, nhưng đôi khi cách nói của tôi khiến mẹ im lặng cả buổi.",
-      "Ngày chuyển sang căn hộ mới, mẹ muốn đặt bàn thờ gần cửa sổ, bố lại bảo chỗ đó không hợp. Hai người tranh luận suốt bữa tối. Tôi đo khoảng cách, đưa sơ đồ căn hộ và giải thích góc nào cũng có thể dùng được nếu gọn gàng, an toàn. Mẹ im lặng, bố cũng thôi nói. Tôi tưởng mình đã giải quyết xong.",
-      "Ngày chuyển nhà, tôi đã chuẩn bị sẵn một bản vẽ bố trí nội thất. Mẹ nhìn bản vẽ rồi hỏi có chỗ nào đặt được khung ảnh của bà ngoại không. Bố lấy thước đo lại khoảng cách, còn tôi thì sốt ruột vì mọi người không làm theo phương án đã tính. Sau cùng, bố tự đóng một chiếc kệ nhỏ, mẹ lau khung ảnh, còn tôi tìm vị trí để không chắn lối đi. Mỗi người góp một phần, căn nhà dần thành nơi cả ba cùng thấy dễ chịu.",
-      "Vài hôm sau, tôi thấy mẹ lau chiếc khung ảnh cũ rồi đặt lại lên bàn thờ. Bố đang sửa chiếc kệ bên dưới, cẩn thận chèn thêm miếng gỗ để nó khỏi cập kênh. Tôi chợt hiểu mẹ cần một nơi để gửi gắm nỗi nhớ, còn bố chỉ muốn căn nhà được sắp xếp chu đáo. Tôi không cần tin giống họ mới có thể hiểu điều đó. Tối ấy, bà Tư hàng xóm kể một giấc mơ về người chồng đã mất. Mẹ ngồi nghe, không phân tích, cũng không phản bác. Bà kể xong thì nhẹ lòng hơn."
-    ],
+      "Nhà tôi có ba người và một chiếc bàn thờ. Mẹ thắp hương mỗi sáng, bố thì kỹ tính chuyện kê bàn ghế, còn tôi thường được giao nhiệm vụ nhắc mọi người đừng để đồ chắn lối đi. Tôi tự nhận mình là người thực tế nhất nhà. Mỗi khi mẹ nói hôm nay nên làm việc gì cho thuận, tôi lại hỏi: “Có căn cứ nào không mẹ?”",
+      "Thật ra, tôi không ghét những thói quen ấy. Tôi chỉ không hiểu vì sao mẹ phải lau chiếc khung ảnh mỗi ngày, hay vì sao bố cứ đo đi đo lại khoảng cách từ bàn thờ đến cửa sổ. Tôi nghĩ nhà cửa chỉ cần sạch sẽ, gọn gàng và an toàn. Mẹ thường nghe tôi nói rồi im lặng, còn bố thì cất thước vào ngăn kéo.",
+      "Ngày chuyển sang căn hộ mới, chuyện đặt bàn thờ trở thành đề tài kéo dài suốt ba bữa cơm. Mẹ muốn đặt gần cửa sổ để có ánh sáng. Bố cho rằng chỗ ấy vướng lối đi. Tôi mở bản vẽ, đo từng khoảng cách và đưa ra một phương án mà tôi cho là hợp lý nhất. Cả hai đều không phản đối, nhưng cũng chẳng ai tỏ ra vui vẻ.",
+      "Đến ngày chuyển nhà, mẹ mang theo chiếc khung ảnh cũ của bà ngoại. Bố tự tay đóng một chiếc kệ nhỏ, còn tôi loay hoay tìm vị trí không chắn cửa. Khi đặt khung ảnh lên, mẹ đứng lùi lại nhìn rất lâu. Bố chỉnh chiếc kệ thêm một chút. Tôi định nói nó đã thẳng rồi, nhưng thấy mẹ đưa tay lau bụi trên mặt kính, tôi bỗng thôi.",
+      "Tối ấy, bà Tư hàng xóm sang chơi. Bà kể đêm trước mơ thấy người chồng đã mất, rồi cười ngượng vì sợ mọi người cho rằng bà nghĩ ngợi nhiều. Mẹ rót trà, ngồi nghe bà kể hết câu chuyện. Tôi không biết giấc mơ có ý nghĩa gì, cũng không định tìm cách giải thích. Nhưng khi bà Tư ra về, vẻ mặt bà nhẹ nhõm hơn lúc mới bước vào.",
+      "Tôi vẫn không tin mọi điều mẹ tin, cũng không tự nhiên hiểu hết những thói quen của bố. Nhưng từ hôm ấy, tôi ít hỏi “có căn cứ nào không” hơn. Có những việc không cần mình làm theo mới hiểu được. Đôi khi, chỉ cần biết vì sao nó quan trọng với người bên cạnh là đủ."
+],
     "proverb": {
       "text": "Tôn trọng sự khác biệt không đòi hỏi ta phải tin giống nhau, chỉ cần biết điều gì có ý nghĩa với người khác.",
       "by": "Từng Khoảnh Khắc"
@@ -277,12 +278,13 @@ window.BOOK = {
     "id": "s17",
     "title": "Con đường mẹ chọn và con đường tôi đi",
     "paras": [
-      "Mẹ muốn tôi thi sư phạm. Bố thích tôi làm ngân hàng. Cả hai đều có lý do dễ hiểu: nghề giáo ổn định, ngân hàng có thu nhập tốt, lại gần nhà. Còn tôi thích vẽ, thích ngồi hàng giờ chỉnh một tấm áp phích. Nhưng mỗi lần nói đến chuyện chọn ngành, tôi lại gật đầu cho qua.",
-      "Trong nhà, câu chuyện chọn ngành thường kết thúc bằng câu “bố mẹ chỉ muốn tốt cho con”. Tôi biết điều đó đúng. Mẹ từng phải nghỉ học sớm để đi làm, bố đổi nhiều công việc trước khi có một chỗ làm ổn định. Hai người không muốn tôi phải loay hoay như họ. Nhưng càng nghe những lời khuyên ấy, tôi càng ít nói về điều mình thích.",
-      "Ngày nộp hồ sơ, mẹ đã chuẩn bị sẵn danh sách trường. Tôi nhìn dòng sư phạm rồi hỏi nếu tôi không chọn thì sao. Mẹ nói: “Mẹ chỉ muốn con có một chiếc áo mưa tốt, sau này đỡ vất vả.” Tôi biết mẹ không muốn quyết định thay tôi; mẹ chỉ sợ tôi phải chịu những khó khăn mà mẹ từng trải qua.",
-      "Tôi đã thử hỏi vài anh chị đang làm thiết kế để biết công việc thực tế ra sao. Có người kể những tháng đầu thu nhập thấp, có người nói phải sửa bản vẽ nhiều lần theo yêu cầu khách hàng. Tôi ghi lại tất cả, kể cả những điều không dễ nghe. Khi đưa cuốn sổ cho bố mẹ xem, tôi không còn chỉ nói “con thích vẽ”, mà có thể giải thích mình đã tìm hiểu gì và sẽ chuẩn bị thế nào.",
-      "Tối đó, tôi đưa bố mẹ xem cuốn sổ có những bản thiết kế mình làm suốt hai năm. Bố hỏi ngành này có thể làm công việc gì. Mẹ hỏi học phí và cơ hội việc làm. Không ai lập tức đồng ý, nhưng lần đầu tiên chúng tôi nói chuyện bằng những câu hỏi thật thay vì lời khuyên có sẵn. Tôi chọn học thiết kế và tự lập kế hoạch học tập, thực tập, chi tiêu. Mẹ vẫn giữ tờ danh sách trường cũ trong ngăn kéo. Nó không còn là con đường bị ép buộc, mà là điểm bắt đầu của một cuộc trò chuyện."
-    ],
+      "Mẹ muốn tôi thi sư phạm, bố thích tôi làm ngân hàng. Hai nghề ấy đều có lý do để được chọn: ổn định, dễ xin việc và không phải đi xa. Còn tôi thích thiết kế. Tôi thường ngồi hàng giờ chỉnh một tấm áp phích, đến khi mẹ gọi ăn cơm mới nhận ra trời đã tối. Mỗi lần nói đến chuyện chọn ngành, tôi lại bảo: “Để con suy nghĩ thêm.”",
+      "Thật ra, tôi đã suy nghĩ rất nhiều. Tôi biết mẹ từng nghỉ học sớm để đi làm, bố cũng phải đổi vài công việc mới tìm được chỗ ổn định. Hai người không muốn tôi vất vả. Nhưng mỗi lần nghe bố mẹ kể về những nghề “chắc chắn”, tôi lại thấy sở thích của mình giống một điều gì đó không nên nói quá lớn.",
+      "Một hôm, mẹ đặt trước mặt tôi tờ danh sách các trường sư phạm. Tôi nhìn tờ giấy rồi hỏi: “Nếu con không chọn những trường này thì sao?” Mẹ không trả lời ngay. Một lúc sau, mẹ nói chỉ mong con có công việc đủ sống, không phải lo lắng từng tháng như mẹ ngày trước. Tôi nhận ra mẹ không cố lấy mất lựa chọn của tôi. Mẹ chỉ đang đưa cho tôi chiếc áo mưa mà mẹ từng ước mình có.",
+      "Tôi bắt đầu tìm hiểu nghiêm túc về ngành thiết kế. Tôi hỏi anh chị đang làm nghề, xem chương trình học, tìm hiểu học phí và những khó khăn khi mới đi làm. Có người nói thu nhập ban đầu không cao, có người kể từng phải sửa một bản thiết kế đến mười lần. Tôi ghi cả những điều khiến mình nản lòng. Nếu vẫn muốn chọn, tôi nghĩ mình cần biết rõ mình đang chọn điều gì.",
+      "Tối cuối tuần, tôi đưa bố mẹ xem cuốn sổ có những bản thiết kế mình làm trong hai năm. Bố hỏi sau này có thể làm ở đâu. Mẹ hỏi nếu không tìm được việc ngay thì tính thế nào. Tôi trả lời từng câu, có câu biết rõ, có câu thú thật là chưa biết. Lần đầu tiên, bố mẹ không vội khuyên tôi đổi ý. Chúng tôi cùng tìm thêm thông tin.",
+      "Tôi chọn học thiết kế. Mẹ vẫn giữ tờ danh sách trường sư phạm trong ngăn kéo, còn bố thỉnh thoảng gửi cho tôi tin tuyển dụng ở ngân hàng, như thể vẫn chưa từ bỏ hẳn phương án cũ. Tôi không thấy khó chịu nữa. Tôi hiểu họ cần thời gian để yên tâm, cũng như tôi từng cần thời gian để dám nói ra điều mình muốn."
+],
     "proverb": {
       "text": "Lắng nghe kỳ vọng của gia đình là điều đáng quý, nhưng trưởng thành cũng là học cách chịu trách nhiệm với lựa chọn của mình.",
       "by": "Từng Khoảnh Khắc"
@@ -293,12 +295,13 @@ window.BOOK = {
     "id": "s18",
     "title": "Người lúc nào cũng nói “được”",
     "paras": [
-      "Trong nhóm bạn, Lan nổi tiếng dễ nhờ. Ai cần đổi ca, mượn vở, làm giúp phần trình bày hay mua hộ đồ ăn đều tìm đến Lan. Cô hiếm khi từ chối. Mọi người khen Lan nhiệt tình, còn cô thường cười: “Có gì đâu.” Chỉ có chiếc lịch cá nhân của cô ngày càng kín.",
-      "Lan từng nghĩ nếu từ chối, người khác sẽ thất vọng và không còn quý mình. Hồi học nhóm, cô thường nhận phần tổng hợp vì làm nhanh. Khi bạn quên mang tài liệu, Lan cho mượn; khi ai đó trễ hạn, cô làm giúp để cả nhóm không bị điểm thấp. Những lần ấy đều có vẻ nhỏ, nên cô không nhận ra chúng đang chiếm gần hết thời gian của mình.",
-      "Đến tuần hội chợ ở trường, Lan nhận làm bảng trang trí, chuẩn bị danh sách, mua vật liệu và còn nhận phần thuyết trình thay một bạn bận. Tối trước ngày diễn ra, cô mới nhận ra mình chưa hoàn thành bài tập. Cô nhắn vào nhóm rằng không thể làm thêm phần trang trí nữa. Tin nhắn hiện dấu đã xem nhưng không ai trả lời.",
-      "Đến hội chợ, Lan bắt đầu thấy khó chịu mỗi khi điện thoại rung. Cô vẫn trả lời “được” theo phản xạ, dù trong đầu đã tính đến bài tập chưa làm. Tối hôm ấy, cô gõ rồi xóa tin nhắn từ chối nhiều lần. Cuối cùng cô chỉ viết rõ phần mình có thể hoàn thành và phần cần người khác nhận. Gửi xong, cô ngồi nhìn màn hình rất lâu, chờ một phản ứng mà hóa ra không đến.",
-      "Sáng hôm sau, Lan đến sớm, lo mọi người giận. Nhưng bạn trưởng nhóm đưa cô ly sữa và nói: “Tụi mình chia lại việc rồi. Lẽ ra phải hỏi cậu có làm nổi không.” Hóa ra mọi người không nghĩ cô có thể làm tất cả; chỉ vì cô luôn nói được nên họ tưởng cô thật sự muốn nhận. Từ đó, Lan vẫn giúp bạn bè, nhưng nói rõ mình có thể làm phần nào. Lần đầu cô từ chối, người bạn chỉ đáp: “Ừ, để mình tự làm.”"
-    ],
+      "Trong nhóm bạn, Lan nổi tiếng là người dễ nhờ. Ai cần mượn vở, đổi ca trực, mua hộ đồ ăn hay sửa bài thuyết trình đều tìm đến cô. Lan hiếm khi từ chối. Mỗi lần được cảm ơn, cô thường nói: “Có gì đâu.” Câu ấy dễ nói đến mức cô dùng nó gần như theo thói quen.",
+      "Lan không nghĩ mình thiệt thòi. Cô thích cảm giác mọi việc được giải quyết nhanh, nhất là khi mình có thể giúp. Nhưng dần dần, lịch của cô kín cả những khoảng thời gian vốn dành để nghỉ ngơi. Có hôm cô đang làm bài thì điện thoại rung, cô vẫn mở ra trả lời ngay, dù việc được nhờ có thể chờ đến ngày mai.",
+      "Tuần hội chợ ở trường, Lan nhận làm bảng trang trí, mua vật liệu và tổng hợp danh sách gian hàng. Một người bạn nhờ cô thuyết trình thay vì bận việc gia đình. Lan lại nói được. Tối trước ngày hội, cô nhìn đống bài tập chưa làm và chiếc bảng còn dang dở. Cô bắt đầu thấy bực, nhưng không biết nên bực ai.",
+      "Cô mở nhóm chat, gõ: “Mình không làm thêm được nữa”, rồi xóa đi. Cô sợ mọi người nghĩ mình thay đổi. Cuối cùng, Lan gửi một tin nhắn khác: cô sẽ hoàn thành bảng trang trí, còn phần thuyết trình cần có người nhận thay. Gửi xong, cô đặt điện thoại xuống, nhưng cứ vài phút lại cầm lên xem có ai trả lời không.",
+      "Sáng hôm sau, trưởng nhóm đến sớm cùng hai người bạn. Họ chia nhau hoàn thành phần còn lại. Một bạn đưa Lan hộp sữa, nói: “Bọn mình tưởng cậu thích nhận việc nên cứ nhờ. Không ngờ cậu đang quá tải.” Lan hơi ngượng. Cô nhận ra người khác không thể biết giới hạn của mình nếu cô chưa từng nói ra.",
+      "Từ đó, Lan vẫn là người sẵn lòng giúp bạn bè. Chỉ có điều, cô không còn trả lời ngay lập tức. Có lần một người bạn nhờ làm hộ phần việc của mình, Lan nói: “Mình có thể chỉ cậu cách làm, còn làm thay thì không kịp.” Người bạn gật đầu, kéo ghế ngồi xuống. Hóa ra, một lời từ chối không nhất thiết phải đóng lại một mối quan hệ."
+],
     "proverb": {
       "text": "Biết từ chối đúng lúc không làm sự tử tế ít đi; nó giúp những lời đồng ý trở nên chân thành hơn.",
       "by": "Từng Khoảnh Khắc"
@@ -309,12 +312,13 @@ window.BOOK = {
     "id": "s19",
     "title": "Người thích kể chuyện thành công",
     "paras": [
-      "Trong buổi họp lớp, Quân kể về căn hộ mới, chiếc xe vừa đổi và chuyến công tác nước ngoài. Cậu nói rất vui, nhưng cứ sau mỗi câu lại nhìn quanh như chờ mọi người hỏi thêm. Hùng ngồi cạnh chỉ kể rằng mình vừa sửa xong mái nhà cho bố mẹ và tìm được quán ăn ngon gần công ty.",
-      "Quân đã chuẩn bị khá nhiều chuyện để kể trước buổi họp lớp. Cậu chọn ảnh căn hộ, ảnh chuyến đi và cả tấm chụp chiếc xe mới. Cậu không hẳn muốn khoe, chỉ sợ sau nhiều năm không gặp, mọi người nghĩ mình chẳng làm được gì. Mỗi khi ai đó kể chuyện riêng, Quân lại tìm cách nối về công việc hoặc thành tích của mình.",
-      "Quân hỏi Hùng sao không thử đổi việc để có mức lương cao hơn. Hùng nói công việc hiện tại đủ sống, gần nhà, cuối tuần còn đưa bố đi khám và chở mẹ đi chợ. Quân cười: “Thế thì bao giờ mới khá lên?” Hùng không đáp, chỉ hỏi Quân dạo này có còn chơi cầu lông không. Quân nói đã bỏ vì lịch làm việc kín.",
-      "Hùng thì đến muộn vì vừa đưa mẹ đi khám. Cậu không kể nhiều, chỉ lấy trong túi ra mấy viên kẹo quê chia cho cả bàn. Quân nhìn bạn, nhớ hồi đi học Hùng luôn là người mang đồ ăn vặt và ngồi nghe người khác tâm sự. Cậu nhận ra mình đã bỏ lỡ nhiều chuyện của bạn bè vì quá bận nghĩ xem nên kể gì tiếp theo.",
-      "Tan buổi, Quân xem lại ảnh tập thể và nhận ra mình không nhớ đã nói chuyện với ai ngoài những thành tích của mình. Hùng rủ hôm nào đánh cầu lông. Quân định từ chối, nhưng lần này hỏi: “Sáng Chủ nhật được không?” Hôm ấy, không ai hỏi cậu kiếm được bao nhiêu hay vừa mua gì. Họ chỉ nhắc cậu đừng đánh hụt quả giao bóng. Lâu rồi Quân mới có một buổi sáng không phải kể mình đang sống tốt đến mức nào."
-    ],
+      "Trong buổi họp lớp, Quân kể về căn hộ mới, chiếc xe vừa đổi và chuyến công tác nước ngoài. Cậu chọn những tấm ảnh đẹp nhất trong điện thoại, kể chuyện vui nhất trong chuyến đi. Mọi người lắng nghe, thỉnh thoảng hỏi thêm. Quân thấy buổi gặp mặt diễn ra khá thành công, cho đến khi nhận ra mình gần như chưa hỏi ai câu nào.",
+      "Quân đã chuẩn bị chuyện để kể từ mấy ngày trước. Cậu không nghĩ mình khoe khoang; chỉ muốn bạn bè biết những năm qua mình đã cố gắng ra sao. Ngày còn đi học, Quân thường bị trêu là người mơ mộng. Bây giờ có công việc tốt, có nhà riêng, cậu muốn mọi người thấy mình đã làm được điều gì đó.",
+      "Hùng ngồi cạnh chỉ kể về việc sửa lại mái nhà cho bố mẹ và một quán bún mới mở gần công ty. Quân hỏi sao Hùng không đổi việc để kiếm nhiều tiền hơn. Hùng nói công việc hiện tại đủ sống, cuối tuần còn có thể đưa bố mẹ đi đây đó. Quân cười: “Cứ thế thì bao giờ mới khá?” Hùng không tranh luận, chỉ hỏi Quân còn chơi cầu lông không.",
+      "Quân định trả lời rằng mình bận, nhưng nhìn đôi giày thể thao cũ Hùng mang theo, cậu nhớ những buổi chiều cả nhóm chơi đến tối. Hồi ấy, Hùng luôn là người ở lại nhặt cầu và chờ mọi người về cùng. Quân đã bỏ chơi từ lâu, trước hết vì công việc, sau đó vì thấy cuối tuần cũng nên dành cho những việc có ích hơn.",
+      "Buổi họp lớp kết thúc, mọi người chụp ảnh chung. Quân xem lại những tấm hình và nhận ra mình có thể kể vanh vách chuyện căn hộ, chuyến đi, chiếc xe, nhưng không biết mấy năm qua Hùng đã trải qua những gì. Cậu nhắn hỏi Chủ nhật có thể đánh cầu lông không. Hùng trả lời ngay: “Được. Nhớ mang vợt, đừng lại mượn của tôi.”",
+      "Sáng Chủ nhật, Quân đánh hỏng nhiều hơn đánh trúng. Hùng vẫn cười như ngày trước, còn mấy người bạn cũ chẳng ai hỏi cậu đang làm chức vụ gì hay mua được thêm món gì. Trên đường về, Quân thấy người nhẹ nhõm. Cậu vẫn vui vì những điều mình đạt được, chỉ không còn thấy cần phải mang tất cả chúng ra kể trong mỗi cuộc gặp."
+],
     "proverb": {
       "text": "Giá trị của cuộc sống không cần được chứng minh trong mọi cuộc trò chuyện.",
       "by": "Từng Khoảnh Khắc"
@@ -325,12 +329,13 @@ window.BOOK = {
     "id": "s20",
     "title": "Người lúc nào cũng sợ người khác phải lo",
     "paras": [
-      "Chị gái tôi luôn nhớ mọi việc trong nhà. Chị đặt lịch khám cho bố, đóng tiền điện, mua thuốc cho mẹ và nhắc tôi khóa cửa. Mỗi lần hỏi chị có mệt không, chị đều nói không sao. Tôi từng nghĩ chị thích kiểm soát mọi thứ, bởi ngay cả chiếc khăn trong bếp cũng phải được gấp đúng nếp.",
-      "Tôi từng nghĩ chị gái thích làm mọi thứ theo ý mình. Chị thường nhắc tôi để chìa khóa đúng chỗ, hỏi bố đã uống thuốc chưa, kiểm tra cửa sổ trước khi đi ngủ. Có lần tôi bảo chị cứ để mọi người tự lo, chị chỉ đáp: “Đến lúc cần thì lại chẳng ai nhớ.” Tôi nghe vậy và cho rằng chị không tin tưởng ai.",
-      "Một tối gần mười một giờ, tôi thấy đèn phòng chị vẫn sáng. Chị đang ghi việc cần làm vào cuốn sổ. Tôi hỏi sao chưa ngủ. Chị đáp ngày mai có nhiều việc, nếu không ghi ra sẽ sợ quên. Tôi nhìn cuốn sổ, thấy cả những việc vốn không phải trách nhiệm của chị: gọi cho người thân, nhắc tôi nộp giấy tờ, hỏi thăm hàng xóm.",
-      "Nhìn cuốn sổ tối hôm ấy, tôi thấy chị ghi cả những việc nhỏ như mua loại trà mẹ thích, gọi thợ kiểm tra vòi nước và nhắc tôi mang áo mưa. Có việc chị làm vì tiện tay, có việc vì sợ nếu không làm sẽ chẳng ai nhớ. Tôi hỏi chị có muốn tôi nhận một vài việc cố định không. Chị ngập ngừng, rồi đưa tôi danh sách mua thuốc. Đó là lần đầu chị giao việc mà không đứng cạnh kiểm tra.",
-      "Tôi đề nghị chia bớt việc. Chị lập tức nói không cần, sợ làm phiền mọi người. Tôi hỏi nếu chị cứ nhận hết thì những người còn lại học cách giúp chị bằng cách nào. Sáng hôm sau, chị giao tôi việc mua thuốc và nhờ bố đưa mẹ đi tái khám. Mọi thứ vẫn ổn, dù không ai làm đúng thứ tự như chị thường làm. Tôi nhận ra có những người không phải không có ai bên cạnh; họ chỉ quen đến mức quên rằng người khác cũng có thể cùng gánh một phần."
-    ],
+      "Chị gái tôi là người nhớ mọi việc trong nhà. Chị biết ngày nào bố tái khám, mẹ còn bao nhiêu thuốc, hóa đơn điện đến hạn lúc nào và chìa khóa dự phòng nằm ở ngăn kéo nào. Tôi từng nghĩ chị thích kiểm soát. Có lần tôi để chiếc kéo sai chỗ, chị đi tìm mất mười phút rồi nhắc tôi suốt cả buổi.",
+      "Chị không chỉ nhớ việc của mình. Chị còn nhắn tôi mang áo mưa, gọi bố hỏi đã ăn cơm chưa, nhắc mẹ khóa cửa ban công. Mỗi lần tôi bảo chị cứ để mọi người tự lo, chị thường đáp: “Đến lúc cần lại chẳng ai nhớ.” Tôi nghe câu ấy nhiều đến mức tưởng chị đang trách cả nhà.",
+      "Một tối, tôi thấy chị ngồi ở bàn ăn, trước mặt là cuốn sổ kín những dòng chữ nhỏ. Trong đó có cả lịch đóng tiền, danh sách thuốc, số điện thoại thợ sửa ống nước và những việc chị định làm cuối tuần. Tôi hỏi sao chị không ghi cho mọi người cùng xem. Chị nói ghi ra rồi cũng phải nhắc, thôi thì tự làm cho nhanh.",
+      "Tôi lật vài trang, thấy có những việc chị đã ghi từ mấy tuần trước nhưng vẫn chưa làm: thay bóng đèn hành lang, mua đôi dép mới cho bố, gọi hỏi thăm dì ở quê. Chị không quên chúng, chỉ là mỗi ngày lại có việc khác chen vào. Tôi hỏi chị có mệt không. Chị cười, bảo nếu ngồi xuống nghỉ thì lại thấy còn nhiều việc chưa xong.",
+      "Tôi đề nghị nhận một vài việc cố định. Chị từ chối ngay, nói sợ tôi làm quên. Tôi không tranh luận, chỉ xin chị giao thử việc mua thuốc cho mẹ. Lần đầu tôi mua nhầm nhãn hiệu, chị phải đổi lại. Lần thứ hai tôi nhớ chụp toa thuốc trước khi đi. Chị không khen, nhưng từ đó không còn hỏi đi hỏi lại tôi đã mua chưa.",
+      "Cuốn sổ của chị vẫn còn đầy việc. Chỉ khác là bên cạnh một số dòng đã có thêm chữ viết của tôi và bố. Có hôm bố ghi lịch tái khám, chữ hơi nghiêng; tôi ghi số điện thoại thợ sửa, thiếu mất một con số. Chị nhìn thấy, cầm bút sửa lại rồi để cuốn sổ giữa bàn. Lần đầu tiên, nó không còn giống danh sách việc riêng của chị nữa."
+],
     "proverb": {
       "text": "Không phải mọi trách nhiệm đều cần một người âm thầm gánh lấy; biết chia sẻ cũng là cách quan tâm nhau.",
       "by": "Từng Khoảnh Khắc"
@@ -341,12 +346,13 @@ window.BOOK = {
     "id": "s21",
     "title": "Đợi đến khi thành công",
     "paras": [
-      "Tuấn có một kế hoạch rất rõ: khi kiếm được nhiều tiền hơn, anh sẽ đưa mẹ đi du lịch; khi mua được nhà, anh sẽ sửa lại căn bếp; khi công việc ổn định, anh sẽ dành nhiều thời gian cho gia đình. Những dự định ấy được ghi trong cuốn sổ, mỗi năm lại thêm vài trang.",
-      "Bạn bè thường bảo Tuấn có chí tiến thủ. Anh làm thêm cuối tuần, nhận dự án ngoài giờ và hiếm khi tham gia những buổi gặp mặt. Mỗi lần mẹ hỏi khi nào về, anh đều nói đợi xong đợt này. Đợt này nối tiếp đợt khác. Anh không quên mẹ, chỉ luôn nghĩ rằng một ngày rảnh rỗi hơn sẽ đến sau khi mọi thứ ổn định.",
-      "Mẹ thường rủ anh về ăn cơm Chủ nhật. Tuấn hay trả lời đang bận, để tháng sau. Anh nghĩ mình cần tập trung thêm một thời gian nữa. Có lần mẹ gửi ảnh chiếc vòi nước bị rò, anh hứa cuối tuần về sửa, nhưng rồi cuộc họp kéo dài khiến anh quên mất. Mẹ gọi thợ gần nhà sửa trước, còn dặn anh đừng lo.",
-      "Trong chuyến công tác, Tuấn nhìn thấy một gia đình chụp ảnh ở sân ga. Đứa trẻ cứ kéo tay bố mẹ đòi chụp thêm, còn hai người lớn vừa cười vừa xem giờ. Anh chợt nhớ lần mẹ rủ đi xem cải lương, mình đã định viện cớ công việc. Anh mở lịch, thấy tháng sau vẫn kín, nhưng có một buổi tối có thể đổi cuộc họp. Anh nhắn mẹ hỏi bà còn muốn đi xem không.",
-      "Một hôm, Tuấn về muộn sau chuyến công tác. Vừa thấy anh bước vào, mẹ vui vẻ gọi: “May quá, con về đúng lúc. Mẹ mua được hai vé xem cải lương, đi với mẹ nhé.” Tuấn nhìn đồng hồ, định nói sáng mai còn phải làm. Nhưng mẹ đã cất vé trong chiếc hộp từ lâu, sợ anh bận nên không dám hỏi. Anh đi cùng mẹ. Vở diễn không phải điều anh yêu thích, ghế hơi cứng, còn mẹ kể chuyện suốt giờ nghỉ. Trên đường về, mẹ hỏi lần sau có đi nữa không. Tuấn định nói để xem lịch, rồi tự sửa lời: “Nếu mẹ muốn, tháng sau mình đi tiếp.” Cuốn sổ kế hoạch vẫn nằm trên bàn, nhưng anh bắt đầu viết thêm những ngày có thể về ăn cơm."
-    ],
+      "Tuấn có một cuốn sổ ghi những việc sẽ làm khi cuộc sống khá hơn. Khi có nhà rộng, anh sẽ sửa căn bếp cho mẹ. Khi công việc bớt bận, anh sẽ đưa mẹ đi xem cải lương. Khi tiết kiệm đủ tiền, anh sẽ tổ chức một chuyến du lịch cho cả nhà. Những dự định ấy được viết rất cẩn thận, có cả thời gian và số tiền cần chuẩn bị.",
+      "Tuấn không phải người hay thất hứa. Anh chỉ thường dời lời hứa sang một ngày khác. Mẹ rủ về ăn cơm, anh nói đợi xong dự án. Mẹ hỏi cuối tuần đi khám cùng mẹ được không, anh xin dời sang tuần sau. Mỗi lần như vậy, anh đều có lý do chính đáng. Công việc đang vào mùa bận, khoản vay chưa trả hết, kế hoạch thăng chức còn dang dở.",
+      "Một tối, mẹ gửi ảnh chiếc vòi nước trong bếp bị rò. Tuấn gọi thợ quen, chuyển tiền rồi dặn mẹ đừng tự sửa. Mẹ nhắn lại: “Mẹ sửa xong rồi. Chỉ định gửi con xem thôi.” Tuấn đọc tin nhắn, thấy hơi chạnh lòng nhưng lại bị cuộc họp kéo đi. Anh tự nhủ cuối tuần sẽ gọi lâu hơn.",
+      "Cuối tuần ấy, Tuấn về nhà lấy giấy tờ. Trên bàn có hai tấm vé xem cải lương đã quá ngày. Mẹ nói hàng xóm cho, nhưng hôm đó mẹ không đi vì nghĩ anh sẽ về. Tuấn cầm vé lên, hỏi sao mẹ không gọi. Mẹ cười: “Mẹ biết con bận. Với lại, vở này chắc còn diễn lại.” Mẹ nói nhẹ tênh, nhưng Tuấn nhận ra mình đã để mẹ phải đoán xem lúc nào anh rảnh.",
+      "Anh mở cuốn sổ kế hoạch. Những việc lớn vẫn nằm ở đó: chuyến du lịch, căn bếp mới, khoản tiết kiệm. Bên cạnh chúng, anh viết thêm một dòng nhỏ: “Chủ nhật này ăn cơm với mẹ.” Anh gọi cho mẹ, hỏi tuần tới có vở nào đang diễn không. Mẹ vui vẻ kể tên một nhà hát, rồi dặn anh đừng mua vé hàng đầu vì ngồi lâu sẽ mỏi cổ.",
+      "Chủ nhật, Tuấn đưa mẹ đi xem cải lương. Vở diễn không phải điều anh quen thuộc, ghế hơi cứng và có đoạn anh chưa hiểu. Nhưng mẹ kể cho anh nghe nhân vật nào đang giận ai, lúc nghỉ còn mua hai ly nước mía. Trên đường về, mẹ hỏi lần sau có đi nữa không. Tuấn không mở lịch kiểm tra. Anh nói: “Mẹ chọn ngày đi, con sắp xếp.” Cuốn sổ vẫn còn đó, chỉ là lần đầu tiên anh không dùng nó để hoãn một niềm vui."
+],
     "proverb": {
       "text": "Hãy cứ hướng đến thành công, nhưng đừng đợi đến ngày chạm đích mới cho phép mình sống vui với hành trình.",
       "by": "Từng Khoảnh Khắc"
