@@ -13,6 +13,7 @@
 
 var MAX_AUDIO = 24 * 1024 * 1024;     /* KV cho tối đa 25 MiB mỗi giá trị */
 var SESSION_SECONDS = 8 * 3600;
+var STORY_VERSION = 2;
 var ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 var MAX_PARA = 8000, MAX_PARAS = 60, MAX_STORIES = 200;   /* giới hạn nội dung: ký tự mỗi đoạn, số đoạn, số truyện */
 var TRACK_RE = /^[\p{L}\p{N} _().\-]{1,120}\.(mp3|m4a|wav|ogg)$/iu;   /* tên file nhạc nền trong public/audio */
@@ -336,11 +337,12 @@ export async function onRequest(context) {
       if (!(await isAdmin(req, env))) return json({ error: 'unauthorized' }, 401);
       var sp;
       try { sp = await req.json(); } catch (e) { return json({ error: 'bad-request' }, 400); }
+      if (Number(sp && sp.version) !== STORY_VERSION) return json({ error: 'version-mismatch', version: STORY_VERSION }, 409);
       var sprob = lenProblem(sp && sp.stories, true);
       if (sprob) return json({ error: 'too-long', detail: sprob }, 400);
       var sc = cleanStories(sp && sp.stories);
       if (!sc) return json({ error: 'bad-data' }, 400);
-      await env.STORE.put(skey, JSON.stringify({ stories: sc }));
+      await env.STORE.put(skey, JSON.stringify({ version: STORY_VERSION, stories: sc }));
       return json({ ok: true, count: sc.length });
     }
     return json({ error: 'method' }, 405);
