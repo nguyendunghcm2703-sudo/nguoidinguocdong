@@ -2,7 +2,8 @@
   'use strict';
 
   var B = window.BOOK;
-  /* truyện do admin sửa: dùng bản đã lưu ở lần mở trước (nếu có), bản trong sách là dự phòng */
+  var STORY_VERSION = Number(B.storyVersion) || 1;
+  /* Chỉ dùng bản cache/ máy chủ cùng phiên bản; dữ liệu 21 truyện cũ không được phép ghi đè bản sách mới. */
   function goodStories(l) {
     return Array.isArray(l) && l.length > 0 && l.every(function (s) {
       return s && s.id && s.title && Array.isArray(s.paras) && s.paras.length && s.proverb && s.proverb.text;
@@ -10,7 +11,8 @@
   }
   try {
     var cs = JSON.parse(localStorage.getItem('tkk-stories') || 'null');
-    if (goodStories(cs)) B.stories = cs;
+    if (cs && cs.version === STORY_VERSION && goodStories(cs.stories)) B.stories = cs.stories;
+    else if (cs) localStorage.removeItem('tkk-stories');
   } catch (e) {}
   var S = B.stories;
   var X = window.CHIEM_NGHIEM || { sections: [] };
@@ -886,10 +888,10 @@
     if (d.items) { AUD = d.items; put('tkk-aud', JSON.stringify(AUD)); syncListen(); }
   });
   loadJson('api/stories', function (d) {
-    if (!goodStories(d.stories)) return;
+    if (!d || Number(d.version) !== STORY_VERSION || !goodStories(d.stories)) return;
     var next = d.stories;
     if (JSON.stringify(next) === JSON.stringify(S)) return;
-    put('tkk-stories', JSON.stringify(next));
+    put('tkk-stories', JSON.stringify({ version: STORY_VERSION, stories: next }));
     /* đang đọc dở thì để bản mới cho lần mở sau, kẻo trang đang đọc bị lệch */
     if (view === 'book' && i <= 1 && !play.playing) {
       S.length = 0; next.forEach(function (x) { S.push(x); });
