@@ -511,7 +511,7 @@
     $('stList').innerHTML = html;
   }
   function saveStories() {
-    return api('stories', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stories: S }) })
+    return api('stories', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ version: Number(window.BOOK.storyVersion) || 1, stories: S }) })
       .then(chk).then(function () { stRemote = true; });
   }
   function nextStoryId() {
@@ -620,7 +620,7 @@
       loadTracks(),
       api('audio-meta').then(function (r) { return r.ok ? r.json() : { meta: {} }; }).then(function (d) { meta = d.meta || {}; }).catch(function () {}),
       api('stories?fresh=1').then(function (r) { return r.ok ? r.json() : { stories: null }; }).then(function (d) {
-        if (Array.isArray(d.stories) && d.stories.length) { S = d.stories; stRemote = true; }
+        if (Number(d.version) === (Number(window.BOOK.storyVersion) || 1) && Array.isArray(d.stories) && d.stories.length) { S = d.stories; stRemote = true; }
         renderSt(); renderRec();
       }),
       api('chiem-nghiem?fresh=1').then(function (r) { return r.ok ? r.json() : { sections: [] }; }).then(function (d) { remote = d.sections || []; cnOrder = Array.isArray(d.order) ? d.order : []; renderCn(); renderRec(); })
