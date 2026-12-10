@@ -41,6 +41,10 @@ KV gói Free cho 100.000 lượt đọc, 1.000 lượt ghi mỗi ngày, 1 GB lư
 - Người đọc tự viết ở tab Của bạn, lưu trên máy họ.
 - File âm thanh nghe được khi có mạng; âm thanh không lưu sẵn trong máy để nghe lúc mất mạng.
 
+## Định hướng sáng tác
+
+Tiêu chuẩn biên tập áp dụng cho mọi câu chuyện hiện tại và tương lai được ghi tại [`HUONG-DAN-SANG-TAC.md`](./HUONG-DAN-SANG-TAC.md). Đây là định hướng mở, không giới hạn số lượng truyện; chỉ đưa vào tuyển tập những câu chuyện đạt chất lượng.
+
 ## Thêm hoặc sửa truyện
 
 Mở `public/js/content.js`, thêm một đối tượng vào mảng `stories` (id mới, part là `dawn`, `morning`, `noon`, `dusk` hoặc `night`). Không cần sửa file nào khác.
