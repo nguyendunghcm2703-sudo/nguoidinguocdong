@@ -12,8 +12,8 @@ window.CHIEM_NGHIEM = {
 
         'Sống trọn vẹn trong hiện tại không có nghĩa là phải vội vàng tận hưởng mọi thứ hay lúc nào cũng sống trong tâm thế ngày mai có thể là ngày cuối cùng. Đó đơn giản là biết mình đang có gì, ai đang ở bên cạnh và điều gì thực sự đáng để dành thời gian. Một bữa cơm gia đình, một cuộc trò chuyện chân thành, một buổi chiều bình yên hay một công việc được hoàn thành bằng sự tận tâm đôi khi mang lại nhiều ý nghĩa hơn những điều lớn lao mà ta vẫn mải miết chờ đợi.',
 
-        'Tương lai vẫn cần được chuẩn bị và những ước mơ vẫn đáng để theo đuổi. Nhưng trong lúc hướng về phía trước, cũng đừng để những dự định chưa thành khiến ta bỏ quên những điều đang hiện hữu. Cuộc đời không chỉ được tạo nên từ những cột mốc đáng nhớ, mà còn từ vô số khoảnh khắc bình thường ta từng đi qua. Đến khi nhìn lại, có khi chính những điều giản dị ấy mới là phần khiến ta nhớ thương nhiều nhất.'
-        ,
+        'Tương lai vẫn cần được chuẩn bị và những ước mơ vẫn đáng để theo đuổi. Nhưng trong lúc hướng về phía trước, cũng đừng để những dự định chưa thành khiến ta bỏ quên những điều đang hiện hữu. Cuộc đời không chỉ được tạo nên từ những cột mốc đáng nhớ, mà còn từ vô số khoảnh khắc bình thường ta từng đi qua. Đến khi nhìn lại, có khi chính những điều giản dị ấy mới là phần khiến ta nhớ thương nhiều nhất.',
+
         'Trì hoãn không phải lúc nào cũng là vô tâm. Có những lúc ta thật sự bị cuốn vào công việc, trách nhiệm hoặc những việc cấp thiết hơn. Nhưng nếu một người hay một điều quan trọng liên tục phải chờ, ta nên tự hỏi liệu mình đang thiếu thời gian, hay chỉ chưa dành cho nó một vị trí xứng đáng. Quý thời gian không có nghĩa là lúc nào cũng phải vội; đôi khi, đó là biết điều gì không nên tiếp tục để dành cho ngày mai.'
       ]
     },
