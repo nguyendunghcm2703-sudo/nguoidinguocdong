@@ -4,6 +4,8 @@
    Truyện không có kind là truyện sáng tác.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
+  /* Tăng phiên bản khi cần loại bỏ dữ liệu truyện cũ đã lưu trên máy chủ hoặc thiết bị. */
+  "storyVersion": 2,
   "stories": [
     {
       "id": "s01",
