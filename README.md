@@ -1,6 +1,6 @@
 # Từng Khoảnh Khắc
 
-Sách điện tử PWA: 20 câu chuyện nhỏ, phương ngôn và một việc nhỏ mỗi ngày. HTML, CSS, JS thuần, không cần build.
+Sách điện tử PWA: tuyển tập những câu chuyện về cuộc sống, phương ngôn và một việc nhỏ mỗi ngày. Số lượng truyện không cố định; chỉ giữ lại những câu chuyện đạt tiêu chuẩn biên tập. HTML, CSS, JS thuần, không cần build.
 
 ## Cấu trúc
 
