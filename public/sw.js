@@ -2,7 +2,7 @@
    Trang, mã nguồn và nội dung lấy bản mới từ mạng trước (tối đa 4 giây), chỉ khi không có mạng
    mới dùng bản đã lưu. Nhờ vậy đưa bản mới lên host là thấy ngay ở lần mở kế tiếp.
    Mỗi lần sửa, nên đổi VERSION để máy người đọc dọn bộ nhớ cũ. */
-var VERSION = 'tkk-v14';
+var VERSION = 'tkk-v15';
 var FONTS = 'tkk-fonts-v1';
 var SHELL = [
   './', 'index.html', 'css/style.css', 'js/content.js', 'js/chiem-nghiem.js', 'js/app.js',
