@@ -4,7 +4,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'tron-ven-trong-tung-khoanh-khac',
-      title: 'Trọn vẹn trong từng khoảnh khắc hiện tại',
+      title: 'Sống trọn hôm nay',
       paras: [
         'Cuộc sống luôn có những thay đổi mà con người khó lòng dự đoán. Những điều ta từng nghĩ sẽ kéo dài mãi có thể dần đổi khác, những cuộc gặp gỡ tưởng chừng bình thường đôi khi lại trở thành ký ức đáng nhớ. Không phải mọi kế hoạch đều diễn ra như mong đợi, cũng không phải mọi cơ hội đều xuất hiện đúng lúc ta đã sẵn sàng. Có lẽ vì thế mà càng trưởng thành, ta càng nhận ra giá trị của hiện tại, nơi những điều bình dị vẫn đang diễn ra nhưng đôi khi chưa được mình quan tâm đúng mức.',
 
@@ -20,7 +20,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'cach-song',
-      title: 'Về cách sống và lòng người',
+      title: 'Sống theo cách mình chọn',
       paras: [
         'Mỗi người đều có một cách hình dung riêng về cuộc sống mình mong muốn. Có người thích sự bình dị, có người muốn trải nghiệm nhiều điều mới mẻ, cũng có người dành cả tuổi trẻ để theo đuổi những ước mơ lớn lao. Không nhất thiết phải sống theo một khuôn mẫu chung mới được xem là thành công hay hạnh phúc. Đôi khi, một cuộc đời không có gì quá nổi bật nhưng luôn khiến người ta cảm thấy an lòng lại là điều đáng quý. Bởi sau tất cả, người trực tiếp trải qua những lựa chọn ấy vẫn là chính mình, chứ không phải những người đứng ngoài nhận xét.',
 
@@ -34,7 +34,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'moi-quan-he',
-      title: 'Về các mối quan hệ',
+      title: 'Giữ nhau bằng sự chân thành',
       paras: [
         'Các mối quan hệ có thể làm cuộc sống trở nên phong phú và ý nghĩa hơn, nhưng không phải ai cũng cần một cuộc sống luôn đông vui hay gắn bó với thật nhiều người. Có người tìm thấy niềm vui trong sự kết nối, có người lại cảm thấy thoải mái khi được sống với những khoảng riêng. Điều quan trọng không nằm ở số lượng những người xuất hiện trong cuộc đời, mà ở chất lượng của những tình cảm ta đang có. Một mối quan hệ tốt đẹp nên là nơi con người có thể chia sẻ, đồng hành và trưởng thành, chứ không phải nơi khiến một người phải đánh mất chính mình để níu giữ.',
 
@@ -48,7 +48,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'nhin-nhan-con-nguoi',
-      title: 'Về cách nhìn nhận con người',
+      title: 'Đừng vội phán xét',
       paras: [
         'Có những điều ta nhìn thấy ở một người chưa chắc đã phản ánh đầy đủ con người họ. Một khoảnh khắc nóng giận không thể nói lên tất cả tính cách, một lần vấp ngã cũng chưa đủ để định nghĩa cả hành trình. Đằng sau mỗi người đều có những câu chuyện, những hoàn cảnh và những trải nghiệm mà người ngoài chưa chắc hiểu hết. Vì thế, đôi khi dành thêm một chút thời gian để tìm hiểu sẽ công bằng hơn là vội vàng kết luận từ những gì vừa nhìn thấy.',
 
@@ -62,7 +62,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'khiem-nhuong',
-      title: 'Về sự khiêm nhường và nhận thức',
+      title: 'Càng hiểu, càng khiêm nhường',
       paras: [
         'Một trong những điều khiến con người dễ mắc sai lầm là cảm giác mình đã hiểu đủ về mọi thứ. Khi quá tin vào suy nghĩ của bản thân, ta thường chỉ chú ý đến những điều củng cố quan điểm sẵn có và ít dành chỗ cho những góc nhìn khác. Nhưng cuộc sống rộng lớn hơn rất nhiều so với những gì một người có thể trải nghiệm. Điều ta cho là hiển nhiên hôm nay đôi khi lại cần được nhìn nhận theo một cách khác khi có thêm kiến thức, trải nghiệm hoặc một hoàn cảnh mới.',
 
@@ -76,7 +76,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'ton-trong-khac-biet',
-      title: 'Biết tôn trọng sự khác biệt cũng là một dạng trưởng thành',
+      title: 'Khác biệt, vẫn tôn trọng nhau',
       paras: [
         'Không phải mọi khác biệt trong cuộc sống đều cần được giải quyết bằng một cuộc tranh luận. Có những điều ta tin là đúng, người khác lại có cách nhìn riêng; có những lựa chọn phù hợp với người này nhưng chưa chắc đã thích hợp với người kia. Đôi khi, điều khiến một mối quan hệ trở nên dễ chịu không phải là hai người có cùng suy nghĩ, mà là dù không đồng tình, họ vẫn có thể dành cho nhau sự tôn trọng.',
 
@@ -102,7 +102,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'ky-vong',
-      title: 'Về những kỳ vọng và áp lực vô hình',
+      title: 'Kỳ vọng nào là của mình?',
       paras: [
         'Có những áp lực không đến từ công việc hay những khó khăn trước mắt, mà bắt nguồn từ những điều người khác mong đợi ở ta. Gia đình mong con cái có một tương lai ổn định, xã hội đặt ra những cột mốc về tuổi tác, thành công và hạnh phúc. Dần dần, những mong đợi ấy có thể trở thành một thước đo khiến ta luôn tự hỏi mình đã đủ tốt hay chưa, đã đi đúng hướng hay đang chậm hơn người khác. Điều đáng suy ngẫm là đôi khi ta mải đáp ứng những kỳ vọng ấy đến mức quên mất mình thực sự mong muốn điều gì.',
 
@@ -116,7 +116,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'biet-tu-choi',
-      title: 'Về việc biết từ chối và giữ giới hạn',
+      title: 'Từ chối cũng là một cách tử tế',
       paras: [
         'Có những người luôn cảm thấy khó khăn khi phải nói lời từ chối. Họ sợ người khác buồn, sợ bị hiểu lầm là thiếu quan tâm, sợ một lời không đồng ý sẽ làm thay đổi mối quan hệ. Vì thế, họ thường nhận thêm những việc vượt quá khả năng, chấp nhận những điều bản thân không thoải mái và cố gắng đáp ứng mọi mong đợi. Nhưng càng cố gắng làm hài lòng tất cả, họ càng dễ rơi vào trạng thái mệt mỏi mà không biết phải bắt đầu thay đổi từ đâu.',
 
@@ -130,7 +130,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'khong-can-chung-minh',
-      title: 'Không phải lúc nào cũng cần chứng minh bản thân',
+      title: 'Không cần sống để chứng minh',
       paras: [
         'Có những giai đoạn trong cuộc đời, con người dành rất nhiều sức lực để chứng minh mình có năng lực, mình không thua kém ai và những lựa chọn của mình là đúng đắn. Một lời nghi ngờ có thể khiến ta muốn giải thích, một sự xem thường có thể trở thành động lực để cố gắng nhiều hơn. Nhưng nếu mọi nỗ lực đều bắt đầu từ mong muốn khiến người khác phải công nhận, cuộc sống rất dễ trở thành một cuộc đua không có điểm dừng.',
 
@@ -144,7 +144,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'buong-bo-ap-luc',
-      title: 'Về những điều không nhất thiết phải mang theo',
+      title: 'Học cách đặt xuống',
       paras: [
         'Có những gánh nặng không nằm ở những việc ta đang làm, mà nằm trong cảm giác rằng mình phải làm tất cả. Phải luôn mạnh mẽ, phải luôn có trách nhiệm, phải không được mắc sai lầm và phải khiến những người xung quanh hài lòng. Những suy nghĩ ấy có thể xuất phát từ mong muốn sống tốt, nhưng khi trở thành những yêu cầu không có giới hạn, chúng dễ khiến con người quên rằng bản thân cũng có lúc mệt mỏi và cần được nghỉ ngơi.',
 
@@ -158,7 +158,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'hanh-trinh-va-dich-den',
-      title: 'Về hành trình và những đích đến',
+      title: 'Đừng quên đường đi',
       paras: [
         'Ai cũng có những điều mong muốn đạt được trong cuộc đời. Có người mong muốn thành công trong công việc, có người muốn xây dựng một gia đình hạnh phúc, có người chỉ mong có một cuộc sống ổn định và đủ đầy. Những mục tiêu ấy giúp ta có phương hướng để cố gắng, nhưng đôi khi chính việc quá chú tâm vào đích đến lại khiến ta quên mất ý nghĩa của hành trình mình đang đi.',
 
@@ -174,7 +174,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'so-sanh',
-      title: 'Đừng dùng hành trình của người khác để đánh giá cuộc đời mình',
+      title: 'Đừng lấy đời người làm thước đo',
       paras: [
         'Mỗi người đều có một xuất phát điểm, hoàn cảnh và những điều kiện khác nhau. Có người sớm tìm thấy con đường mình muốn đi, có người phải mất nhiều năm mới nhận ra điều phù hợp. Có người đạt được thành tựu khi còn rất trẻ, cũng có người chỉ thực sự ổn định khi đã đi qua nhiều thăng trầm. Vì thế, lấy một cột mốc của người khác để làm thước đo cho cuộc đời mình đôi khi là một cách so sánh không công bằng.',
 
@@ -190,7 +190,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'binh-yen-noi-tam',
-      title: 'Về sự bình yên trong tâm hồn',
+      title: 'Bình yên bắt đầu từ bên trong',
       paras: [
         'Bình yên không nhất thiết là một cuộc sống không có khó khăn, cũng không phải là khi mọi chuyện đều diễn ra đúng như mong muốn. Có những vấn đề không thể giải quyết ngay lập tức, có những người ta không thể thay đổi và có những hoàn cảnh dù cố gắng đến đâu cũng không thể kiểm soát hoàn toàn. Đôi khi, sự bình yên bắt đầu từ việc hiểu rõ điều gì nằm trong khả năng của mình và điều gì cần học cách chấp nhận.',
 
@@ -206,7 +206,7 @@ window.CHIEM_NGHIEM = {
 
     {
       id: 'long-tot-va-su-tu-te',
-      title: 'Về lòng tốt và sự tử tế',
+      title: 'Giữ lòng tốt, giữ cả mình',
       paras: [
         'Lòng tốt đôi khi không nằm ở những việc lớn lao mà hiện diện trong những hành động rất bình thường. Một lời hỏi thăm đúng lúc, một sự giúp đỡ không cần nhắc đến, một thái độ chân thành hay cách cư xử có chừng mực cũng có thể khiến người khác cảm thấy được trân trọng. Không phải lúc nào chúng ta cũng có thể thay đổi hoàn cảnh của một người, nhưng đôi khi có thể giúp họ cảm thấy nhẹ lòng hơn bằng cách đối xử tử tế.',
 
