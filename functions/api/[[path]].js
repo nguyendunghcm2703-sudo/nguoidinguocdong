@@ -342,6 +342,13 @@ export async function onRequest(context) {
       if (sprob) return json({ error: 'too-long', detail: sprob }, 400);
       var sc = cleanStories(sp && sp.stories);
       if (!sc) return json({ error: 'bad-data' }, 400);
+      /* Giữ bản dữ liệu cũ trước lần chuyển phiên bản đầu tiên để có thể khôi phục nếu cần. */
+      var previousStories = await env.STORE.get(skey, { type: 'text' });
+      if (previousStories) {
+        var backupKey = 'backup:data:stories:pre-v2';
+        var existingBackup = await env.STORE.get(backupKey, { type: 'text' });
+        if (!existingBackup) await env.STORE.put(backupKey, previousStories);
+      }
       await env.STORE.put(skey, JSON.stringify({ version: STORY_VERSION, stories: sc }));
       return json({ ok: true, count: sc.length });
     }
