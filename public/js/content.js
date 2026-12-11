@@ -32,7 +32,7 @@ window.BOOK = {
         "by": "Từng Khoảnh Khắc"
       },
       "task": "Chọn một cuộc gọi, lời hỏi thăm hoặc cuộc hẹn với người thân mà bạn vẫn để dành cho lúc rảnh. Nếu có thể, hãy chủ động thực hiện trong hôm nay."
-    }
+    },
     {
       "id": "s02",
       "title": "Người khách chỉ mua một chiếc đinh",
