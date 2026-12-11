@@ -5,33 +5,33 @@
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
   /* Tăng phiên bản khi cần loại bỏ dữ liệu truyện cũ đã lưu trên máy chủ hoặc thiết bị. */
-  "storyVersion": 3,
+  "storyVersion": 4,
   "stories": [
-    {
-      "id": "s01",
-      "title": "Người đàn ông luôn hẹn ngày mai",
-      "paras": [
-        "Bố tôi có một câu cửa miệng mà hồi nhỏ tôi nghe đến phát chán: “Để mai bố làm.” Cái vòi nước trong bếp rỉ suốt ba tháng, bố bảo mai sửa. Chiếc đèn ngoài hiên chập chờn, bố bảo cuối tuần sẽ thay. Mẹ nhờ bố đưa đi khám răng, bố bảo đợi hết đợt hàng này.",
-        "Bố không phải người lười. Ngược lại, ông là người làm việc rất chăm chỉ. Ông nhận sửa máy bơm, quạt điện, nồi cơm, đủ thứ đồ gia dụng trong khu phố. Khách gọi lúc nào cũng có mặt, nhiều hôm ăn cơm tối xong còn xách hộp đồ nghề đi tiếp. Tôi từng nghĩ bố chỉ có một khuyết điểm: việc của người khác thì ông làm rất nhanh, còn việc của gia đình thì cứ để ngày mai.",
-        "Có lần, tôi nhờ bố sửa chiếc xe đạp để sáng hôm sau đi thi. Bố đã hứa từ chiều, nhưng đến tối vẫn chưa đụng vào. Tôi cáu, tự lấy đồ nghề ra loay hoay. Đến lúc bố về, ông thấy tôi đang ngồi bên chiếc xe, hai bàn tay đen sì dầu mỡ. Ông không mắng. Ông chỉ lặng lẽ ngồi xuống, kiểm tra lại phanh và siết từng con ốc. Sáng hôm sau, xe chạy tốt. Nhưng tôi vẫn giận. Tôi nghĩ nếu bố làm sớm hơn, tôi đã không phải thức đến khuya.",
-        "Nhiều năm sau, tôi chuyển lên thành phố làm việc. Tôi ít về nhà hơn. Những cuộc điện thoại với bố thường diễn ra rất nhanh, phần lớn xoay quanh vài câu hỏi quen thuộc: công việc thế nào, ăn uống ra sao, bao giờ về. Bố vẫn sửa đồ cho cả khu phố. Mỗi lần tôi về, ông lại có thêm một món đồ mới trong hộp nghề, một chiếc kính lão dày hơn và vài câu chuyện về những khách hàng mà tôi chẳng biết là ai.",
-        "Có lần, tôi nói sẽ về nhà vào cuối tuần để đưa bố đi khám mắt. Ông bảo không cần vội, mắt chỉ hơi mờ khi đọc chữ nhỏ. Tôi đặt lịch khám, gửi địa chỉ phòng khám qua điện thoại, rồi lại bận việc. Đến cuối tuần, tôi không về được. Bố gọi, hỏi tôi có về không. Tôi nói công việc phát sinh, tuần sau sẽ thu xếp. Ông chỉ bảo: “Ừ, cứ làm việc đi.” Tôi nghe giọng bố bình thường, nên cũng chẳng nghĩ gì nhiều.",
-        "Tuần sau, tôi lại bận. Rồi thêm một tuần nữa. Mãi đến một buổi chiều, tôi nhận được tin nhắn của mẹ: bố đã tự đi khám mắt. Bác sĩ nói thị lực giảm do tuổi tác, cần theo dõi và thay kính. Mẹ còn gửi kèm tấm ảnh bố ngồi trước cửa tiệm, đeo chiếc kính mới, đang cúi xuống sửa một cái quạt bàn. Tôi gọi về ngay. Bố cười, bảo kính mới nhìn rõ hơn nhiều. Tôi hỏi sao không đợi tôi về đưa đi. Bố nói có gì đâu mà phải đợi. Câu nói ấy làm tôi khó chịu hơn cả khi bố quên sửa chiếc xe đạp ngày trước.",
-        "Tôi bắt đầu nhận ra mình đã trở thành một phiên bản khác của bố. Tôi cũng có những việc luôn để sang ngày mai. Chỉ khác là bố trì hoãn việc sửa vòi nước, còn tôi trì hoãn những cuộc gọi, những lần về thăm, những bữa cơm mà tôi luôn nghĩ rằng có thể ăn vào tuần sau.",
-        "Một tháng sau, tôi về nhà. Căn nhà vẫn vậy. Chiếc vòi nước trong bếp đã được sửa. Bóng đèn ngoài hiên sáng đều. Chiếc quạt bàn cũ nằm trên kệ, bên cạnh hộp đồ nghề của bố. Tôi hỏi bố đã sửa hết từ bao giờ. Ông bảo có người hàng xóm sang giúp. Tôi nhìn chiếc hộp đồ nghề, thấy bên trong có một chiếc đồng hồ báo thức cũ. Mặt kính đã nứt, kim phút đứng yên ở một vị trí.",
-        "Tôi hỏi bố sao không sửa. Bố cầm chiếc đồng hồ lên, xoay nhẹ núm chỉnh giờ rồi đặt lại chỗ cũ. Ông bảo đó là đồng hồ của mẹ tôi, ngày trước bà dùng để thức dậy đi chợ. Nó hỏng đã lâu. Bố từng định sửa nhiều lần, nhưng rồi cứ để đấy. Tôi ngạc nhiên, vì mẹ đã nghỉ bán hàng từ mấy năm trước. Bà đâu còn cần chiếc đồng hồ ấy. Bố không giải thích. Ông chỉ nói chiếc đồng hồ vẫn còn chạy được nếu thay bộ máy, nhưng thay rồi thì không còn là chiếc đồng hồ cũ nữa.",
-        "Tối hôm ấy, tôi ngồi ăn cơm với bố mẹ. Bố kể chuyện một khách hàng mang đến chiếc nồi cơm điện đã dùng mười lăm năm, muốn sửa dù mua cái mới còn rẻ hơn. Tôi hỏi sao bố không khuyên người ta mua cái khác cho nhanh. Bố cười, bảo người ta thích cái nồi ấy vì nó là món quà cưới của con gái. Bố sửa được thì cứ sửa.",
-        "Tôi nhìn đôi bàn tay bố. Những ngón tay đã chai, móng tay có vài vết đen không rửa sạch. Tôi chợt nhớ những lần mình từng bực bội vì ông làm việc chậm, vì ông dành hàng giờ cho một chiếc quạt cũ trong khi việc nhà vẫn còn đó. Có lẽ bố không phải lúc nào cũng biết sắp xếp thời gian. Có lẽ ông đã nhiều lần dùng công việc để trì hoãn những điều đáng lẽ phải làm. Tôi không muốn biến ông thành một người cha hoàn hảo chỉ vì bây giờ đã lớn hơn và hiểu chuyện hơn.",
-        "Nhưng tôi cũng hiểu một điều: có những món đồ người ta giữ lại không phải vì chúng còn hữu ích, mà vì chúng gắn với một phần đời không thể mua lại. Và có những người ta vẫn nghĩ sẽ luôn ở đó, nên cứ hẹn họ đến ngày mai.",
-        "Sáng hôm sau, trước khi rời nhà, tôi lấy điện thoại ra đặt lịch tái khám cho bố. Lần này, tôi chọn ngày rồi ghi ngay vào lịch làm việc, không để một lời hứa chung chung. Bố nhìn tôi, hỏi có cần phải làm thế không. Tôi bảo có. Ông cười, rồi quay vào tiệm.",
-        "Trên chiếc bàn gỗ, chiếc đồng hồ báo thức cũ vẫn nằm nguyên chỗ cũ. Tôi không biết bố có bao giờ sửa nó nữa không. Nhưng tôi biết mình không muốn tiếp tục sống như thể mọi cuộc hẹn đều có thể dời sang ngày mai."
-      ],
-      "proverb": {
-        "text": "Biết quý thời gian không chỉ là làm đúng hẹn, mà còn là đừng để những điều quan trọng mãi chờ ngày mai.",
-        "by": "Từng Khoảnh Khắc"
+{
+            "id": "s01",
+            "title": "Người đàn ông luôn hẹn ngày mai",
+            "paras": [
+                  "Trong nhà tôi, “ngày mai” là một ngày rất bận rộn. Nó phải sửa vòi nước trong bếp, thay bóng đèn ngoài hiên, đóng lại cánh cửa tủ bị xệ và đưa mẹ tôi đi khám răng. Những việc ấy được bố phân công cho ngày mai từ năm này sang năm khác, đến mức tôi từng nghi ngờ ngày mai nhà mình có dài hơn hai mươi bốn tiếng hay không.",
+                  "Bố tôi không phải người lười. Ông làm nghề sửa đồ điện gia dụng, sáng mở cửa tiệm, tối có khi vẫn chạy sang nhà khách sửa cái quạt hay chiếc nồi cơm. Khách vừa gọi, bố đã xách hộp đồ nghề đi ngay. Còn mẹ nhắc cái vòi nước rỉ, bố thường cúi xuống nghe thử rồi kết luận rất chuyên môn: “Nó mới rỉ thôi, chưa đến mức phải cấp cứu.”",
+                  "Mẹ bảo bố sửa vòi nước, bố nói phải mua đúng cái ron. Mẹ hỏi bao giờ mua, bố đáp: “Mai.” Mẹ nhờ thay bóng đèn, bố bảo để cuối tuần làm một thể. Đến cuối tuần, bố lại có khách. Mẹ thở dài, còn tôi thì được dịp chọc: “Bố mà mở dịch vụ sửa ngày mai chắc đông khách lắm.” Bố cười tỉnh bơ: “Nghề đó không có đối thủ.”",
+                  "Hồi nhỏ, tôi từng là nạn nhân của cái ngày mai ấy. Trước hôm thi, chiếc xe đạp của tôi bị tuột xích. Bố bảo ăn cơm xong sẽ xem. Nhưng một khách mang chiếc quạt bàn đến, rồi một người khác gọi nhờ sửa máy bơm. Đến lúc bố về, tôi đã tự loay hoay bên chiếc xe, tay dính đầy dầu. Bố ngồi xuống chỉnh lại xích, kiểm tra phanh rồi dặn sáng mai đi chậm một chút. Tôi giận, nghĩ bụng nếu bố làm đúng lời hứa thì mình đâu phải biến thành thợ sửa xe bất đắc dĩ.",
+                  "Lớn lên, tôi rời quê lên thành phố làm việc. Tôi vẫn thường kể với bạn bè rằng bố có một tật xấu rất dễ nhận ra: việc của thiên hạ thì ông làm ngay, việc nhà thì để mai. Tôi kể câu ấy bằng vẻ tự hào của người đã nhìn thấu một vấn đề, dù lúc đó tôi chưa nhận ra mình cũng đang tập làm giống hệt ông.",
+                  "Mẹ thỉnh thoảng gọi hỏi bao giờ tôi về. Tôi thường trả lời bằng những câu nghe rất có kế hoạch: cuối tháng, khi xong dự án, sau đợt bận này. Có lần mẹ nhắn bố đọc chữ trên điện thoại ngày càng khó, muốn tôi thu xếp đưa ông đi khám mắt. Tôi gọi về, hứa cuối tuần sẽ về. Rồi công việc kéo dài, cuộc họp nối cuộc họp, cuối tuần ấy trôi qua lúc nào không hay.",
+                  "Bố không trách. Ông chỉ nhắn một câu: “Bố tự đi được, con cứ làm việc.” Tôi đọc tin nhắn trong lúc đang chờ thang máy, nghĩ bụng tuần sau nhất định phải về. Nhưng tuần sau, tôi lại có một lý do nghe cũng rất chính đáng.",
+                  "Đến khi mẹ gửi ảnh bố đeo cặp kính mới ngồi trước cửa tiệm, tôi mới gọi về. Bố vui vẻ khoe nhìn rõ hơn hẳn, còn đọc được cả những dòng chữ nhỏ trên hộp linh kiện. Tôi hỏi sao bố không chờ tôi. Bố đáp: “Chờ con thì cái kính này chắc phải đợi thêm một mùa báo cáo nữa.” Ông nói nhẹ tênh, còn tôi chẳng biết nên cười hay nên xin lỗi.",
+                  "Cuối tuần kế tiếp, tôi về nhà. Cái vòi nước trong bếp đã hết rỉ, bóng đèn ngoài hiên cũng sáng trưng. Tôi hỏi ai sửa, mẹ bảo bố làm từ hôm trước. Tôi quay sang nhìn ông, định trêu rằng cuối cùng ngày mai cũng đã đến. Bố chỉ cười: “Tại nó rỉ đến mức không thể giả vờ không nghe thấy nữa.”",
+                  "Trong bữa cơm, bố kể chuyện một khách đem chiếc nồi cơm điện cũ đến sửa. Mua cái mới có khi còn rẻ hơn, nhưng đó là món quà cưới của con gái người ta. Bố nói cái nồi ấy đáng sửa, vì mỗi lần nhìn thấy nó, người ta lại nhớ một chuyện. Mẹ nghe vậy liền chỉ chiếc đồng hồ báo thức cũ trên kệ, bảo bố cũng giữ khư khư cái đồng hồ hỏng của bà, bao năm rồi chẳng chịu bỏ.",
+                  "Bố cầm chiếc đồng hồ lên, vặn thử núm chỉnh giờ. Ông bảo vẫn định thay bộ máy, nhưng cứ lần lữa. Mẹ cười: “Ông mà sửa xong, chắc tôi lại phải dậy sớm đi chợ như hồi trước.” Bố đặt đồng hồ xuống, nói: “Thì bà cứ ngủ. Tôi giữ lại để nhớ hồi đó bà dậy sớm hơn cả gà.” Mẹ lườm ông, nhưng khóe miệng cũng cười. Câu chuyện nhỏ ấy làm tôi nhận ra bố không chỉ trì hoãn vì bận. Có những thứ ông giữ lại, có những việc ông chần chừ, bởi ông không muốn một phần quen thuộc của cuộc sống biến mất quá nhanh.",
+                  "Tôi từng nghĩ mình hiểu bố chỉ qua những lần ông không làm điều đã hứa. Nhưng có lẽ tôi đã nhìn ông quá đơn giản. Bố có thể vụng về trong cách sắp xếp thời gian, có thể khiến mẹ phải nhắc đi nhắc lại, nhưng ông cũng là người nhớ rất rõ chiếc nồi nào là quà cưới, cái quạt nào của bà cụ sống một mình cuối hẻm. Ông dành thời gian cho những món đồ vì hiểu chúng có câu chuyện phía sau. Chỉ có điều, đôi khi ông quên rằng người thân trong nhà cũng cần được dành thời gian như thế.",
+                  "Chiều hôm ấy, trước khi lên xe trở lại thành phố, tôi mở lịch điện thoại, đặt ngày đưa bố đi tái khám. Tôi gọi cho mẹ, đọc lại ngày giờ để bà cùng nhớ. Bố đứng cạnh nghe, hỏi: “Lần này có chắc không, hay lại để ngày mai?” Tôi đáp: “Con đã ghi vào lịch rồi. Ngày mai không được quyền nhận việc này nữa.” Bố bật cười, bảo thế thì ngày mai nhà mình được nghỉ một hôm.",
+                  "Trên đường đi, tôi nghĩ đến câu cửa miệng của bố. Hồi nhỏ, tôi tưởng “để mai” chỉ là cách ông né một việc khó chịu. Bây giờ tôi hiểu đôi khi đó còn là cách người ta tự trấn an rằng mình vẫn còn nhiều thời gian. Tôi không biết từ nay bố có hết hẹn ngày mai hay không. Có lẽ cái vòi nước rồi sẽ lại rỉ, bóng đèn rồi sẽ lại cháy. Nhưng tôi muốn những cuộc gọi về nhà, những lần ngồi ăn cơm cùng bố mẹ, đừng cứ phải xếp hàng chờ đến một ngày thuận tiện nào đó."
+            ],
+            "proverb": {
+                  "text": "Có những việc có thể để ngày mai, nhưng đừng mặc định những người thân yêu sẽ luôn ở đó để chờ ta.",
+                  "by": "Từng Khoảnh Khắc"
+            },
+            "task": "Chọn một cuộc gọi, lời hỏi thăm hoặc cuộc hẹn với người thân mà bạn vẫn để dành cho lúc rảnh. Nếu có thể, hãy chủ động thực hiện trong hôm nay."
       },
-      "task": "Chọn một cuộc gọi, lời hỏi thăm hoặc cuộc hẹn bạn đã nhiều lần trì hoãn, rồi chủ động dành thời gian thực hiện nếu điều đó vẫn còn có thể."
-    },
     {
       "id": "s02",
       "title": "Người khách chỉ mua một chiếc đinh",
