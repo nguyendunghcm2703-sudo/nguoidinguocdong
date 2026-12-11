@@ -13,7 +13,7 @@
 
 var MAX_AUDIO = 24 * 1024 * 1024;     /* KV cho tối đa 25 MiB mỗi giá trị */
 var SESSION_SECONDS = 8 * 3600;
-var STORY_VERSION = 4;
+var STORY_VERSION = 5;
 var ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 var MAX_PARA = 8000, MAX_PARAS = 60, MAX_STORIES = 200;   /* giới hạn nội dung: ký tự mỗi đoạn, số đoạn, số truyện */
 var TRACK_RE = /^[\p{L}\p{N} _().\-]{1,120}\.(mp3|m4a|wav|ogg)$/iu;   /* tên file nhạc nền trong public/audio */

@@ -5,7 +5,7 @@
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
   /* Tăng phiên bản khi cần loại bỏ dữ liệu truyện cũ đã lưu trên máy chủ hoặc thiết bị. */
-  "storyVersion": 4,
+  "storyVersion": 5,
   "stories": [
 {
       "id": "s01",
@@ -458,6 +458,48 @@ window.BOOK = {
         "by": "Từng Khoảnh Khắc"
       },
       "task": "Trong một cuộc trò chuyện với người thân, hãy thử hỏi họ muốn gì trước khi khuyên họ nên làm gì."
-    }
+    },
+    {
+      "id": "s06",
+      "title": "Người giữ lại những lời khen",
+      "paras": [
+            "Tôi có một thói quen không mấy dễ chịu: nhìn một việc vừa làm xong, tôi thường nhớ ngay chỗ nào chưa ổn.",
+            "Một chiếc bánh hơi cháy cạnh. Một bức tranh treo lệch. Một câu chuyện kể hơi dài. Một người làm việc cẩn thận nhưng chậm chạp. Tôi đều có thể tìm ra điều gì đó để nhận xét.",
+            "Ngược lại, khi gặp một điều thật sự tốt đẹp, tôi thường chỉ gật đầu. Không phải tôi không nhìn thấy. Tôi nhìn thấy chứ. Chỉ là lời khen cứ nằm đâu đó trong đầu, không chịu đi ra ngoài.",
+            "Có lần, một người quen khoe chiếc bàn gỗ mới đóng. Tôi ngắm nghía một hồi rồi bảo: “Chân bàn hơi yếu đấy.” Người ấy cúi xuống nhìn bốn cái chân bàn, sau đó nói: “Ừ, để tôi xem lại.” Cuộc trò chuyện kết thúc ở đó.",
+            "Tôi không nghĩ mình đã nói điều gì quá đáng. Bàn yếu thì nói yếu. Chẳng lẽ phải khen đẹp rồi để người ta dùng mãi một chiếc bàn không chắc chắn? Tôi vẫn tự nhận mình thẳng tính; còn người nghe vui hay buồn, tôi ít khi nghĩ đến.",
+            "Hôm ấy, nhà văn hóa khu phố tổ chức một buổi đổi sách cũ. Người mang sách đến có thể đổi lấy một cuốn khác, hoặc đơn giản ngồi đọc rồi uống trà. Chương trình không lớn, chủ yếu để mọi người có dịp gặp nhau.",
+            "Tôi được nhờ phụ trách một chiếc bàn nhỏ ở góc sân. Việc cũng đơn giản: ghi tên sách, đánh dấu số lượng và trông chừng những cuốn chưa có người nhận. Tôi đến sớm, xếp sách theo kích thước, lau mặt bàn, đặt một chiếc hộp giấy để đựng phiếu đổi. Làm xong, tôi lùi lại ngắm. Mọi thứ khá ngay ngắn, dù chẳng có gì đáng để tự hào.",
+            "Một cô trong ban tổ chức đi ngang, nhìn chiếc bàn rồi nói: “Anh sắp xếp gọn quá.” Tôi đáp: “Có mấy cuốn sách thôi mà.” Cô cười, đi tiếp. Tôi ngồi xuống, lấy tờ giấy ghi danh sách ra xem lại. Tôi không quen được khen. Mỗi khi ai nói một điều tốt về mình, phản ứng đầu tiên của tôi thường là tìm cách làm nó nhỏ đi.",
+            "Một lát sau, một cậu thanh niên mang đến chiếc bảng giới thiệu chương trình. Cậu tên Minh, sống ở dãy nhà phía bên kia. Tôi từng gặp cậu vài lần, chủ yếu là những cái gật đầu ngoài cổng. Chiếc bảng khá bắt mắt, có hình những quyển sách nhỏ và vài nhành cây vẽ bằng màu nước. Nhưng dòng chữ ở giữa hơi lệch, một góc giấy còn nhăn.",
+            "Minh đặt bảng xuống, hỏi: “Anh thấy thế nào?” Tôi nhìn một lúc rồi nói: “Ý tưởng được. Nhưng chữ chưa đều, góc này dán chưa phẳng.” Cậu cúi xuống nhìn theo ngón tay tôi. “À, em cũng thấy thế.” Cậu lấy một miếng giấy nhỏ, định che chỗ nhăn. Tôi nói: “Che thế này lại càng lộ.”",
+            "Minh dừng tay. Cậu nhìn chiếc bảng thêm vài giây rồi đặt miếng giấy xuống. “Vậy để em sửa sau.” Cậu quay đi, không hỏi thêm. Tôi thấy mình đã giúp được một việc. Nếu không nói, cậu có thể cứ để nguyên chiếc bảng như vậy. Tôi không hiểu vì sao người ta đôi khi lại buồn chỉ vì một lời góp ý đúng.",
+            "Gần đến giờ bắt đầu, mọi người lần lượt mang sách đến. Một cô bé ôm cuốn truyện tranh đứng khá lâu trước bàn, cuối cùng mới chịu đổi lấy một cuốn khác. Tôi ghi chép, đánh dấu, thỉnh thoảng giúp tìm sách theo tên tác giả. Công việc không khó, nhưng phải để ý nhiều thứ cùng lúc. Đến giữa buổi, chiếc bàn của tôi đã bớt ngay ngắn hơn lúc đầu rất nhiều.",
+            "Minh đi qua, đặt cạnh tôi một chai nước. “Anh uống đi. Nãy giờ anh chưa nghỉ.” Tôi nhìn chai nước. “Cảm ơn. Em làm bảng xong chưa?” “Dạ rồi.” Cậu chỉ tay về phía sân. Chiếc bảng đã được dựng lên, đặt cạnh một chậu cây. Dòng chữ vẫn hơi lệch, nhưng phần hình vẽ trông vui mắt hơn lúc sáng.",
+            "Tôi định nói góc dưới còn nhăn. Nhưng đúng lúc ấy, một đứa trẻ chạy đến, hỏi tôi cuốn sách có hình con voi còn không. Tôi quay đi tìm sách. Chuyện chiếc bảng tạm thời bị bỏ lại trong đầu, cùng với vài việc khác chưa xong.",
+            "Đến gần trưa, gió nổi lên. Mấy tờ giấy giới thiệu trên bàn bay lật phật. Một chồng sách mỏng đổ nghiêng. Mọi người vội giữ đồ, kéo bàn vào gần mái hiên. Chiếc bảng của Minh bị gió đẩy ngã. Cậu chạy đến đỡ, nhưng chân đế vướng vào một chiếc ghế. Tấm bảng nghiêng hẳn sang bên, một góc chạm xuống nền. “Cẩn thận!” tôi gọi.",
+            "Tôi bước tới giữ một cạnh. Minh giữ cạnh còn lại. Hai người loay hoay một lúc mới dựng được bảng lên. Cậu nhìn phần giấy bị trầy, nhăn mặt. “Chắc phải làm lại rồi anh.” Tôi nhìn tấm bảng. Vết trầy không lớn. Mấy nét màu nước vẫn còn nguyên, chỉ có một góc bị bẩn. “Không cần đâu. Lau nhẹ là được.”",
+            "Minh lấy khăn, cúi xuống lau. Tôi giữ bảng cho cậu. Một lúc sau, cậu lùi lại, nhìn thành quả. “Cũng đỡ rồi.” “Ừ. Nhìn vẫn ổn.” Minh cười: “Lần đầu có người khen cái bảng này đấy.” Tôi ngạc nhiên: “Thế lúc sáng tôi không khen à?” “Anh nói ý tưởng được, rồi chỉ ra mấy chỗ chưa ổn.” Cậu nói với vẻ bình thản, không trách móc. Chính vì vậy, tôi lại không biết đáp thế nào.",
+            "Minh dựng lại bảng, lần này kê sát vào tường. Cậu quay sang giúp tôi nhặt những cuốn sách bị rơi. Trong lúc xếp lại, cậu cầm một cuốn sách có bìa đã bạc màu, phủi bụi ở gáy rồi đặt lên trên cùng. “Cuốn này hay lắm,” cậu nói. “Em đọc mấy lần rồi.”",
+            "Tôi nhìn tên sách, hỏi: “Hay ở chỗ nào?” Minh bắt đầu kể. Cậu nói về một nhân vật, về đoạn kết, về một chi tiết nhỏ mà cậu thích. Cậu kể không thật trôi chảy, đôi chỗ phải dừng lại tìm từ. Nhưng càng nói, gương mặt cậu càng sáng lên. Tôi nghe một lúc rồi thử nói: “Em kể cũng...” Minh ngẩng lên. “Dạ?” “Cũng hay. Nhưng...” Chữ “nhưng” vừa ra khỏi miệng, tôi đã dừng lại.",
+            "Minh chờ. Tôi cũng chờ, như thể phía sau chữ ấy còn một câu gì đó đang xếp hàng. Một chiếc lá khô từ chậu cây bay xuống, mắc vào mép cuốn sách. Tôi gỡ nó ra, đặt lên bàn. “Không có gì. Em kể tiếp đi.” Minh nhìn tôi một thoáng rồi tiếp tục câu chuyện. Nhưng cậu không còn hào hứng như lúc đầu.",
+            "Tôi cúi xuống xếp sách. Trong đầu vẫn còn chữ “nhưng” vừa rồi, lơ lửng như một món đồ không biết nên đặt vào đâu. Một lát sau, Minh quay lại bàn sách. Cậu cúi xuống ngang tầm mắt một đứa trẻ, kiên nhẫn lật từng trang để tìm cuốn có hình con voi. Đứa bé chỉ vào một trang, cậu dừng lại, cười rồi đưa cuốn sách cho nó.",
+            "Tôi nhìn cảnh ấy. Cậu không nói gì nhiều, cũng chẳng cần ai khen. Chỉ là cậu đã nhớ đứa trẻ đang tìm cuốn nào, và chịu khó tìm đến cùng. Tôi cầm chai nước Minh đưa lúc nãy. Nước đã bớt lạnh. “Minh này.” “Dạ?” “Cái hình quyển sách trên bảng... em vẽ à?” “Dạ. Em vẽ.” “Trông được đấy.” Minh cười, hơi ngạc nhiên. “Em vẽ vội thôi anh.” “Ừ. Nhưng nhìn ra quyển sách ngay.” Tôi vừa nói xong đã muốn tìm thêm một câu gì đó để giải thích. Nhưng lần này, tôi thôi.",
+            "Buổi đổi sách tiếp tục đến đầu giờ chiều. Khi khách đã vãn, Minh mang đến chiếc bảng giới thiệu đã được lau sạch. Cậu đặt nó cạnh bàn, hỏi: “Giờ anh thấy sao?” Tôi không trả lời ngay. Trên bảng, dòng chữ vẫn hơi nghiêng. Tôi nhìn lâu hơn một chút. Những chữ cái không nằm thẳng hàng, nhưng chúng được viết bằng nét bút có độ đậm nhạt khác nhau. Chỗ cao, chỗ thấp. Bên cạnh là những quyển sách nhỏ, mỗi quyển một màu. Tôi để ý một nét cong ở chữ cuối cùng, hơi vụng nhưng làm dòng chữ trông giống như đang chuyển động.",
+            "Lúc ấy, cô bé ôm truyện tranh ban sáng chạy ngang qua. Nó dừng lại trước tấm bảng, ngẩng đầu đọc từng chữ. Đọc xong, nó chỉ vào hình quyển sách màu vàng, gọi Minh: “Chú ơi, cái này giống sách của cháu!” Minh cúi xuống: “Ừ, giống thật.” Cô bé cười rồi chạy đi.",
+            "Tôi nhìn lại dòng chữ. “Chữ hơi nghiêng thật. Nhưng nhìn vui mắt. Cái nét cuối này đẹp.” Minh cúi xuống nhìn theo. “Chỗ đó em viết hỏng đấy.” “Thế à?” “Dạ. Em định sửa mà rồi quên.” Tôi gật đầu. “May mà quên.” Minh bật cười. Cậu không nói gì thêm, chỉ đưa tay vuốt nhẹ mép giấy vừa được lau sạch. Tôi cũng cười. Lần này, tôi không phải cố tìm một câu để nói tiếp.",
+            "Cuối buổi, mọi người thu dọn sách và bàn ghế. Những cuốn chưa có người nhận được xếp vào thùng để gửi tặng một lớp học nhỏ. Minh tháo bảng, cẩn thận cuộn phần giấy trang trí còn thừa lại. Tôi hỏi: “Em giữ mấy thứ này làm gì?” “Để lần sau dùng tiếp. Bỏ đi cũng tiếc.” Cậu nói rồi đưa tôi một cuốn sách đã chọn sẵn. “Cuốn này hợp với anh đấy. Không dài lắm.”",
+            "Tôi nhận lấy, nhìn bìa sách. “Cảm ơn em.” Minh xách đồ đi trước. Tôi đứng lại kiểm tra chiếc bàn lần cuối. Trên mặt bàn còn một mẩu giấy nhỏ, có dòng chữ viết vội: “Cảm ơn các cô chú đã cho cháu đổi sách.” Nét chữ trẻ con, chữ to chữ nhỏ không đều. Tôi định bỏ vào thùng giấy vụn, rồi lại gấp đôi, đặt vào trong cuốn sổ ghi chép.",
+            "Trên đường về, tôi ghé ngang nhà người quen đã đóng chiếc bàn gỗ hôm nọ. Người ấy đang loay hoay buộc lại chiếc giỏ xe. Tôi dừng lại giữ giúp chiếc giỏ, để người ấy siết lại sợi dây. “Xong rồi. Cảm ơn nhé.” Tôi nhìn chiếc giỏ, thấy nút buộc khá gọn. “Buộc chắc đấy. Chạy đường xa cũng yên tâm.” Người ấy cười, nói thêm vài câu về chiếc xe mới mua. Chiếc bàn gỗ đặt ngoài hiên, mặt bàn vừa được lau sạch.",
+            "Tôi đặt tay lên mặt bàn, thử lay nhẹ. Bàn đứng yên. “Chân bàn sửa rồi à?” tôi hỏi. “Ừ. Thay cái chốt bên trong. Giờ chắc lắm.” Tôi nhìn những đường vân gỗ chạy dọc mặt bàn. “Vân gỗ đẹp đấy. Nhìn kỹ mới thấy.” Người ấy ngẩng lên, cười: “Lần này không tìm ra chân nào yếu nữa hả?” Tôi bật cười. “Chưa. Để tôi xem thêm vài bữa.” Người ấy cười theo. Chúng tôi nói thêm một lúc về chiếc bàn, rồi tôi chào ra về.",
+            "Tối hôm đó, tôi đặt cuốn sách Minh tặng lên bàn. Bên cạnh là chiếc sổ ghi chép, vẫn còn mẩu giấy nhỏ của đứa trẻ. Tôi mở sổ, định ghi lại số sách đã chuyển đi. Ở trang cuối, có một dòng chữ cũ tôi từng viết: “Những việc cần làm.” Tôi nhìn dòng chữ ấy một lúc, rồi lật sang trang mới.",
+            "Lần này, tôi ghi thêm một mục: “Những điều đáng khen.” Tôi chưa viết được gì ngay. Nhưng trước khi gấp sổ, tôi nhớ đến chiếc bảng nhiều màu, cuốn sách cũ và cách Minh kiên nhẫn ngồi tìm truyện cho một đứa trẻ. Tôi viết tên cậu vào dòng đầu tiên. Nét mực ở chữ M đậm hơn những chữ còn lại một chút."
+      ],
+      "proverb": {
+            "text": "Có những lời nói nhỏ ở lại lâu hơn người nói tưởng.",
+            "by": "Từng Khoảnh Khắc"
+      },
+      "task": "Hãy nói với một người một điều cụ thể mà bạn thật sự trân trọng ở họ."
+}
   ]
 };

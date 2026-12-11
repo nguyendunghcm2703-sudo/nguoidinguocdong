@@ -3,7 +3,7 @@
 
   var B = window.BOOK;
   var STORY_VERSION = Number(B.storyVersion) || 1;
-  /* Chỉ dùng bản cache/ máy chủ cùng phiên bản; dữ liệu 21 truyện cũ không được phép ghi đè bản sách mới. */
+  /* Chỉ dùng bản cache/ máy chủ cùng phiên bản; dữ liệu cũ không được ghi đè tuyển tập mới. */
   function goodStories(l) {
     return Array.isArray(l) && l.length > 0 && l.every(function (s) {
       return s && s.id && s.title && Array.isArray(s.paras) && s.paras.length && s.proverb && s.proverb.text;
@@ -888,8 +888,18 @@
     if (d.items) { AUD = d.items; put('tkk-aud', JSON.stringify(AUD)); syncListen(); }
   });
   loadJson('api/stories', function (d) {
-    if (!d || Number(d.version) !== STORY_VERSION || !goodStories(d.stories)) return;
-    var next = d.stories;
+    if (!d || !goodStories(d.stories)) return;
+    var remoteVersion = Number(d.version);
+    if (remoteVersion !== STORY_VERSION && remoteVersion !== STORY_VERSION - 1) return;
+    var next = d.stories.slice();
+    /* Chuyển v4 -> v5: giữ truyện admin đã lưu, chỉ bổ sung truyện mới của bản sách. */
+    if (remoteVersion === STORY_VERSION - 1) {
+      var seenStoryIds = {};
+      next.forEach(function (x) { seenStoryIds[x.id] = true; });
+      S.forEach(function (x) {
+        if (x.id === 's06' && !seenStoryIds[x.id]) { next.push(x); seenStoryIds[x.id] = true; }
+      });
+    }
     if (JSON.stringify(next) === JSON.stringify(S)) return;
     put('tkk-stories', JSON.stringify({ version: STORY_VERSION, stories: next }));
     /* đang đọc dở thì để bản mới cho lần mở sau, kẻo trang đang đọc bị lệch */

@@ -620,7 +620,16 @@
       loadTracks(),
       api('audio-meta').then(function (r) { return r.ok ? r.json() : { meta: {} }; }).then(function (d) { meta = d.meta || {}; }).catch(function () {}),
       api('stories?fresh=1').then(function (r) { return r.ok ? r.json() : { stories: null }; }).then(function (d) {
-        if (Number(d.version) === (Number(window.BOOK.storyVersion) || 1) && Array.isArray(d.stories) && d.stories.length) { S = d.stories; stRemote = true; }
+        var currentVersion = Number(window.BOOK.storyVersion) || 1, remoteVersion = Number(d.version);
+        if (Array.isArray(d.stories) && d.stories.length && remoteVersion === currentVersion) {
+          S = d.stories; stRemote = true;
+        } else if (Array.isArray(d.stories) && d.stories.length && remoteVersion === currentVersion - 1) {
+          /* Chuyển v4 -> v5: giữ toàn bộ nội dung admin, thêm truyện s06 nếu chưa có. */
+          S = d.stories.slice();
+          var hasS06 = S.some(function (x) { return x.id === 's06'; });
+          if (!hasS06) BASE_S.forEach(function (x) { if (x.id === 's06') S.push(x); });
+          stRemote = true;
+        }
         renderSt(); renderRec();
       }),
       api('chiem-nghiem?fresh=1').then(function (r) { return r.ok ? r.json() : { sections: [] }; }).then(function (d) { remote = d.sections || []; cnOrder = Array.isArray(d.order) ? d.order : []; renderCn(); renderRec(); })
