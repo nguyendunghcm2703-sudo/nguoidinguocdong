@@ -53,7 +53,7 @@ test('chiêm nghiệm chung: lưu, làm sạch, từ chối dữ liệu sai', as
 });
 test('truyện: chưa sửa thì null, lưu và làm sạch, từ chối dữ liệu sai', async () => {
   assert.equal((await (await call('stories')).json()).stories, null);
-  assert.equal((await call('stories', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ version: 6, stories: [{ id: 'old', title: 'Cũ', paras: ['x'], proverb: { text: 'y' } }] }) })).status, 409);
+  assert.equal((await call('stories', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ version: 5, stories: [{ id: 'old', title: 'Cũ', paras: ['x'], proverb: { text: 'y' } }] }) })).status, 409);
   const st = { id: 's21', title: 'Truyện <b>mới</b>', paras: ['Đoạn một', ' '], proverb: { text: 'Câu', by: 'Ai' }, task: '', kind: 'real', source: { name: 'Báo', url: 'https://bao.test/x' } };
   assert.equal((await call('stories', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ version: 6, stories: [st] }) })).status, 200);
   const got = (await (await call('stories?fresh=1')).json()).stories[0];
