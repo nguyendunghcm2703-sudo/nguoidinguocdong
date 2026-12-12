@@ -624,7 +624,7 @@
         if (Array.isArray(d.stories) && d.stories.length && remoteVersion === currentVersion) {
           S = d.stories; stRemote = true;
         } else if (Array.isArray(d.stories) && d.stories.length && remoteVersion === currentVersion - 1) {
-          /* Chuyển v5 -> v6: cập nhật sáu truyện biên tập, giữ truyện admin bổ sung. */
+          /* Chuyển v6 -> v7: cập nhật truyện theo ID, giữ truyện admin bổ sung. */
           S = d.stories.map(function (x) {
             var revised = BASE_S.find(function (b) { return b.id === x.id; });
             return revised || x;
