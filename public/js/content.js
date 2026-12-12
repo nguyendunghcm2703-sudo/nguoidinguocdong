@@ -3,7 +3,7 @@
    kind: 'real' = chuyện có thật kể lại từ báo (cần source), kind: 'idea' = truyện sáng tác lấy ý từ một bài báo.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
-  "storyVersion": 6,
+  "storyVersion": 7,
   "stories": [
     {
       "id": "s01",
@@ -110,24 +110,24 @@ window.BOOK = {
     },
     {
       "id": "s06",
-      "title": "Người giữ lại những lời khen",
+      "title": "Một lời khen đúng lúc",
       "paras": [
-        "Tôi có một khả năng khá đặc biệt: nhìn thấy chỗ chưa ổn nhanh hơn chỗ đang tốt. Bánh hơi cháy cạnh, tranh treo lệch, câu chuyện kể dài, chiếc bàn có chân chưa chắc. Tôi đều nhận ra. Còn lời khen, dù nghĩ trong đầu rất rõ, thường mắc kẹt ở đâu đó trước khi ra khỏi miệng.",
-        "Một lần, người quen khoe chiếc bàn gỗ mới đóng. Tôi cúi xuống lay thử rồi chỉ ngay cái chân hơi yếu. Người ấy gật đầu, bảo sẽ xem lại. Tôi ra về với cảm giác mình vừa giúp họ tránh được một rắc rối. Tôi không để ý nụ cười lúc đầu đã biến mất.",
-        "Cuối tuần, tôi phụ một buổi đổi sách ở nhà văn hóa. Minh, cậu thanh niên trong khu phố, mang đến chiếc bảng giới thiệu tự vẽ. Hình sách và cành cây khá vui mắt, chỉ có dòng chữ hơi lệch, một góc giấy nhăn. Khi cậu hỏi ý kiến, tôi lập tức chỉ ra từng lỗi. Minh im lặng, cất miếng giấy định che góc nhăn rồi mang bảng đi sửa.",
-        "Giữa buổi, Minh đặt cạnh tôi chai nước. Cậu không nói gì về chuyện lúc sáng, chỉ quay lại dựng bảng gần chậu cây. Gió nổi lên, tấm bảng đổ xuống nền. Tôi và Minh cùng giữ hai bên, dựng nó dậy rồi lau vết bẩn. Giấy vẫn nhăn một góc, nhưng màu vẽ còn nguyên.",
-        "Minh nhìn thành quả, bảo chắc phải làm lại. Tôi định nói thêm một nhận xét, rồi nhìn thấy hình quyển sách màu vàng ở góc bảng. Nó hơi vụng, nhưng nhìn một cái là nhận ra ngay. Tôi bảo hình ấy đẹp, nhìn ra quyển sách ngay. Minh ngạc nhiên, nói cậu vẽ vội thôi. Tôi suýt thêm chữ “nhưng”, rồi thôi.",
-        "Một lát sau, Minh kể về cuốn sách cũ cậu thích. Cậu kể không trôi chảy lắm, có chỗ phải dừng lại tìm từ, nhưng gương mặt sáng lên mỗi khi nhắc đến đoạn kết. Tôi định sửa cách cậu kể, rồi nhận ra mình đang nghe một người hào hứng nói về điều họ yêu thích. Tôi để cậu kể hết.",
-        "Đến trưa, một cô bé tìm cuốn truyện có hình con voi. Minh nhớ cuốn ấy nằm ở đâu, kiên nhẫn lật từng chồng sách để tìm. Khi đưa được sách cho cô bé, cậu vui như vừa tìm thấy món đồ của chính mình. Tôi nhìn chiếc bảng dựng cạnh tường. Dòng chữ vẫn nghiêng, nhưng cô bé đã đứng đọc nó từ đầu đến cuối.",
-        "Cuối buổi, Minh cuộn phần giấy trang trí còn thừa, bảo để dành lần sau, bỏ đi cũng tiếc. Tôi giúp cậu xếp sách. Trên bàn còn một mẩu giấy trẻ con viết lời cảm ơn, chữ to chữ nhỏ không đều. Tôi định bỏ vào thùng giấy vụn, rồi gấp lại, đặt vào cuốn sổ.",
-        "Trên đường về, tôi ghé nhà người quen có chiếc bàn gỗ hôm trước. Chân bàn đã được sửa. Tôi thử lay nhẹ, rồi nhìn những đường vân gỗ chạy dọc mặt bàn. Lần này, tôi nói vân gỗ đẹp, nhìn kỹ mới thấy. Người ấy cười, hỏi tôi đã tìm được lỗi nào chưa. Tôi cũng cười, bảo để vài hôm nữa xem tiếp.",
-        "Tối đó, tôi mở cuốn sổ. Trang cuối có dòng “Những việc cần làm”. Tôi lật sang trang mới, viết “Những điều đáng khen”. Dòng đầu tiên là tên Minh. Bên cạnh, tôi ghi chiếc bảng nhiều màu và cách cậu kiên nhẫn tìm sách cho một đứa trẻ."
+        "Trong nhóm, Quân có một thói quen khiến mọi người hơi khó hiểu: cậu hiếm khi khen ai, nhưng lại rất nhanh nhận ra chỗ người khác làm chưa tốt. Một bản báo cáo thiếu tiêu đề, một email dài dòng, một thao tác chậm hơn cần thiết — Quân đều nhìn thấy. Còn khi ai đó giúp mình, cậu thường nói cảm ơn rất nhanh rồi quay lại màn hình, như thể thế là đủ.",
+        "Quân không nghĩ mình lạnh lùng. Cậu chỉ ngại những lời khen nghe có vẻ xã giao. Ở công ty cũ, cậu từng nghe những câu như “đỉnh quá”, “xuất sắc quá” được nói đều đặn đến mức chẳng còn biết người nói có thật lòng hay không. Vì thế, cậu chọn cách im lặng. Làm tốt là việc của mỗi người, cậu nghĩ.",
+        "Một lần, hệ thống báo cáo của nhóm gặp lỗi ngay trước buổi trình bày với khách hàng. Quân đã thử nhiều cách nhưng số liệu vẫn lệch. Trưởng nhóm Lan không trách ai, kéo ghế ngồi cạnh cậu, lần lượt kiểm tra từng bước. Chị phát hiện lỗi nằm ở một giả định nhỏ trong cách tổng hợp dữ liệu, rồi chỉ cho Quân cách lần ngược từ kết quả về nguồn. Chị không làm thay. Chị để cậu tự tìm ra chỗ sai, đến khi màn hình hiện đúng con số.",
+        "Buổi trình bày diễn ra suôn sẻ. Quân thở phào, rồi gửi một tin nhắn cảm ơn chị Lan. Chị trả lời rằng cậu đã kiên trì kiểm tra đến cùng. Quân đọc xong, gõ ngay: “Cũng bình thường thôi chị.” Cậu định gửi, nhưng dừng lại. Nếu chuyện vừa rồi bình thường, có lẽ cậu đã không loay hoay gần cả buổi. Cậu xóa câu ấy, viết lại rằng cách chị hướng dẫn lần ngược dữ liệu rất đáng học, vì từ nay cậu có thể tự tìm lỗi thay vì thử mò từng chỗ. Lần đầu tiên, lời cảm ơn của cậu có thêm một điều cụ thể.",
+        "Vài tuần sau, đến lượt Quân hướng dẫn một nhân viên mới. Cậu nhận ra mình đã bắt chước đúng cách chị Lan từng làm: không giành chuột, không vội đưa đáp án, chỉ hỏi người kia đang nghĩ gì và gợi một bước tiếp theo. Khi bạn mới tự sửa được lỗi, Quân nói cậu ấy đã tìm ra nguyên nhân rất nhanh. Câu khen vừa ra khỏi miệng, Quân hơi ngượng, nhưng người đối diện vui thấy rõ.",
+        "Chiều đó, Duy, đồng nghiệp ngồi cạnh, góp ý bản hướng dẫn của Quân còn thiếu một bước khiến người mới dễ làm nhầm. Quân thoáng khó chịu. Cậu đã dành cả buổi để viết tài liệu, và trong đầu lập tức xuất hiện một danh sách lý do để giải thích. Nhưng Duy mở đúng đoạn đang vướng, làm thử theo hướng dẫn rồi chỉ ra chỗ bị bỏ qua. Quân nhìn lại, nhận ra góp ý ấy chính xác. Cậu sửa ngay và cảm ơn Duy đã thử như người mới, thay vì chỉ đọc lướt.",
+        "Cuối tuần, trong buổi họp nhóm, chị Lan nhắc đến tài liệu Quân vừa hoàn thiện. Chị nói phần hướng dẫn rõ ràng hơn trước, nhất là cách cậu thêm ví dụ để người mới tự kiểm tra. Mọi người quay sang nhìn. Quân vẫn thấy ngượng, nhưng lần này cậu không vội phủ nhận. Cậu chỉ nói cảm ơn, rồi kể rằng mình đã học cách hướng dẫn ấy từ chị và phần góp ý của Duy đã giúp tài liệu tốt hơn.",
+        "Trên đường về, Quân nghĩ đến những người trong nhóm. Chị Lan không chỉ sửa một lỗi mà còn chỉ cho cậu cách tự tìm lỗi. Duy không chỉ chê tài liệu mà đã dành thời gian thử nó như một người mới. Cậu cũng nhớ gương mặt sáng lên của nhân viên mới khi tự giải quyết được việc đầu tiên. Những điều ấy không ồn ào, nhưng đều đáng để nể phục.",
+        "Sáng thứ hai, Quân thấy Duy đang loay hoay với một bảng tính. Cậu ghé qua, chỉ ra một cách rút ngắn thao tác mà mình vừa học được. Trước khi quay về chỗ, Quân nói thêm rằng Duy có thói quen thử tài liệu bằng góc nhìn của người chưa biết việc, điều đó giúp cả nhóm tránh được nhiều lỗi. Duy hơi bất ngờ, rồi cười bảo lâu nay chưa ai để ý chuyện ấy.",
+        "Quân trở lại bàn làm việc. Cậu vẫn không phải người nói lời hay ý đẹp thường xuyên. Nhưng cậu bắt đầu hiểu rằng một lời khen chân thành không cần bóng bẩy; chỉ cần gọi đúng tên điều đáng quý. Và khi ai đó khen mình, có lẽ cũng không cần tìm cách đẩy lời khen trả lại. Đôi khi, chỉ cần nhận lấy bằng một lời cảm ơn, rồi tiếp tục làm tốt hơn."
       ],
       "proverb": {
-        "text": "Có những lời nói nhỏ ở lại lâu hơn người nói tưởng.",
+        "text": "Nể phục thật lòng khiến lời khen tự nhiên; biết đón nhận khiến ta còn có thể học thêm.",
         "by": "Từng Khoảnh Khắc"
       },
-      "task": "Hãy nói với một người một điều cụ thể mà bạn thật sự trân trọng ở họ."
+      "task": "Hãy thử nói với một đồng nghiệp điều cụ thể bạn thật sự nể phục ở họ; nếu nhận được lời khen hay góp ý, hãy dành một nhịp để lắng nghe trước khi đáp lại."
     }
   ]
 };
