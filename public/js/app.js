@@ -892,7 +892,7 @@
     var remoteVersion = Number(d.version);
     if (remoteVersion !== STORY_VERSION && remoteVersion !== STORY_VERSION - 1) return;
     var next = d.stories.slice();
-    /* Chuyển v5 -> v6: thay nội dung sáu truyện biên tập, giữ truyện bổ sung do admin tạo. */
+    /* Chuyển v6 -> v7: thay nội dung truyện theo ID, giữ truyện bổ sung do admin tạo. */
     if (remoteVersion === STORY_VERSION - 1) {
       var revisedById = {};
       S.forEach(function (x) { revisedById[x.id] = x; });
