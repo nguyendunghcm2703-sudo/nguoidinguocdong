@@ -892,13 +892,16 @@
     var remoteVersion = Number(d.version);
     if (remoteVersion !== STORY_VERSION && remoteVersion !== STORY_VERSION - 1) return;
     var next = d.stories.slice();
-    /* Chuyển v4 -> v5: giữ truyện admin đã lưu, chỉ bổ sung truyện mới của bản sách. */
+    /* Chuyển v5 -> v6: thay nội dung sáu truyện biên tập, giữ truyện bổ sung do admin tạo. */
     if (remoteVersion === STORY_VERSION - 1) {
+      var revisedById = {};
+      S.forEach(function (x) { revisedById[x.id] = x; });
       var seenStoryIds = {};
-      next.forEach(function (x) { seenStoryIds[x.id] = true; });
-      S.forEach(function (x) {
-        if (x.id === 's06' && !seenStoryIds[x.id]) { next.push(x); seenStoryIds[x.id] = true; }
+      next = next.map(function (x) {
+        if (revisedById[x.id]) { seenStoryIds[x.id] = true; return revisedById[x.id]; }
+        return x;
       });
+      S.forEach(function (x) { if (!seenStoryIds[x.id]) next.push(x); });
     }
     if (JSON.stringify(next) === JSON.stringify(S)) return;
     put('tkk-stories', JSON.stringify({ version: STORY_VERSION, stories: next }));
