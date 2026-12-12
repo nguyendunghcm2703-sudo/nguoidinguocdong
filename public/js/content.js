@@ -89,24 +89,32 @@ window.BOOK = {
       "id": "s05",
       "title": "Con đường trên cát",
       "paras": [
-        "Trong nhà tôi, có một quy luật không thành văn: khi bố bắt đầu kể chuyện công trình, mọi người nên để ông kể hết. Bố từng xử lý một vụ sụt nền ở miền Trung, từng thức nhiều đêm giữa công trường. Chuyện được kể nhiều đến mức mỗi lần nghe lại, số đội thi công và lượng mưa dường như đều tăng lên một chút.",
-        "Phòng khách treo đầy bằng khen của bố. Khách đến nhà thường được ông dẫn qua đó trước khi mời ngồi. Tôi không có gì để treo. Tôi làm công việc nhập liệu, sức khỏe không tốt, mỗi ngày chỉ mong hoàn thành phần việc của mình mà không để sót lỗi.",
-        "Bố không nghĩ thế là đủ. Ông thường hỏi tôi có định học thêm, tìm vị trí tốt hơn hay đặt mục tiêu lớn hơn không. Tôi trả lời đang tính. Ông bảo người ta phải làm rồi mới có kết quả.",
-        "Hồi nhỏ, tôi từng thích theo bố ra bãi cát cạnh công trường. Ông dùng que vẽ đường đi, nhà cửa và cống thoát nước. Tôi thường phá bản vẽ bằng cách thêm một cái hồ ở chỗ chẳng ai ngờ. Bố không mắng, chỉ vẽ lại con đường vòng qua cái hồ ấy. Có lần tôi hỏi nếu người ta muốn đi đường khác thì sao. Bố bảo phải xem họ cần đi đâu, không thể bắt ai cũng theo ý mình.",
-        "Chủ nhật vừa rồi, bố rủ tôi đi dự buổi gặp mặt đồng nghiệp cũ. Ở nhà hàng, mọi người gọi bố là kỹ sư, nhắc lại những công trình ngày trước. Bố vui ra mặt. Khi giới thiệu tôi, ông nói tôi làm công nghệ, rồi kể thêm rằng tôi hơi an phận, không chịu tìm cơ hội.",
-        "Tôi ngồi bên ly nước, nghe câu chuyện về vụ sụt nền thêm một lần nữa. Đến lúc bố gắp cá vào bát, tôi nhắc mình không ăn được nhiều theo lời bác sĩ. Ông nhíu mày, bảo tôi cái gì cũng có lý do. Tôi xin phép ra ngoài.",
-        "Trên đường về, bố hỏi có phải ông đã nói quá trước mặt mọi người. Tôi bảo mình không thích bị kể như một việc chưa thành công của bố. Ông nói góp ý thì có gì sai. Tôi đáp góp ý không sai, nhưng đem những điều ấy kể với người khác khiến tôi thấy mình như đang bị đem ra so sánh.",
-        "Bố im lặng một đoạn. Rồi ông bắt đầu nói ngày trước bằng tuổi tôi đã đi công trường khắp nơi. Tôi nhìn vết xước trên mặt đồng hồ ông, chợt nhớ có lần mình cũng nói với một đồng nghiệp mới rằng việc đơn giản như thế mà cũng phải chỉ từng bước. Tôi đã dùng kinh nghiệm của mình làm thước đo cho người khác, giống như bố đang làm với tôi.",
-        "Tôi nói mình không giỏi như bố, nhưng vẫn đang cố gắng theo cách của mình. Bố không đáp. Đến đèn đỏ, ông nhìn thấy vỉ thuốc trong túi tôi, cầm lên xem ngày dùng rồi đặt lại.",
-        "Vài hôm sau, tôi về ăn cơm. Bố lại kể chuyện buổi gặp mặt. Lần này tôi hỏi thêm về một tấm ảnh cũ. Trong ảnh, ông đứng cạnh một người đồng nghiệp, cả hai cúi trên bản vẽ trải rộng.",
-        "Bố phóng to bức ảnh, chỉ cho tôi con đường vào công trường và kể nó đã phải sửa nhiều lần. Tôi nhìn thấy một ô trống giữa hai dãy nhà, hỏi chỗ ấy dùng làm gì. Bố bảo ông cố ý chừa lại, phòng khi có người cần.",
-        "Tôi nhìn con đường nhỏ vòng qua ô trống. Trên màn hình, nó không giống một bản thiết kế hoàn chỉnh. Nó giống một lời nhắc rằng đôi khi, điều quan trọng không phải là vẽ sẵn mọi lối đi, mà là đừng lấp kín chỗ dành cho người khác."
+        "Tôi là anh cả trong nhà, phía sau tôi là ba cô em gái. Theo cách phân công không ai chính thức công bố, tôi được giao nhiệm vụ làm người khiến bố lo lắng nhất.",
+        "Ba đứa em gái đều có công việc ổn định, gia đình yên ấm. Còn tôi làm việc theo hợp đồng ở tỉnh khác, hết dự án này lại tìm dự án khác. Chỗ ở cũng thay đổi theo công việc, có khi vừa quen đường đến chợ đã phải chuyển đi.",
+        "Bố tôi từng là kỹ sư xây dựng. Ông thích mọi thứ phải chắc chắn, ngay ngắn và có kế hoạch. Vì thế, mỗi lần tôi về nhà, dường như đều có một cuộc kiểm tra không báo trước.",
+        "Tôi thay bóng đèn, bố bảo chọn loại không đúng. Tôi sửa vòi nước, bố kiểm tra lại rồi nói vẫn còn rỉ. Có lần tôi quét sân, bố đi ra chỉ vào mấy chiếc lá nằm sát chân tường. Tôi nghĩ nếu bụi cũng biết nghe lời, chắc nó đã tự chuyển sang nhà hàng xóm từ lâu.",
+        "Tôi không hiểu sao mình làm gì cũng không vừa ý bố. Mỗi lần kể chuyện công việc, tôi lại được hỏi hợp đồng còn bao lâu, thu nhập có đều không, bao giờ mới ổn định. Tôi giải thích công việc có những đặc thù riêng, bố lại hỏi nếu dự án kết thúc thì người ta có tiếp tục thuê không.",
+        "Tôi muốn giải thích thêm, nhưng lại sợ bố nghĩ mình đang dát vàng lên một chiếc xe đạp cũ. Những lần sau, bố hỏi gì tôi cũng trả lời ngắn gọn: công việc bình thường, chỗ ở cũng được, mọi thứ vẫn ổn. Tôi nghĩ mình đã lớn, không cần báo cáo từng chuyện trong cuộc sống cho bố nữa.",
+        "Một buổi chiều mưa, tôi thấy bố đứng ngoài hiên kiểm tra máng xối. Ông vừa cúi xuống vừa xoa đầu gối, rồi kéo chiếc thang lại gần. Tôi định bước ra giúp, nhưng lại thôi. Tôi biết nếu làm không đúng ý, việc sửa máng xối có thể biến thành một buổi hướng dẫn kỹ thuật miễn phí.",
+        "Tối hôm ấy, bố hỏi các em gái về công việc, chuyện gia đình. Đến lượt tôi, ông lại hỏi hợp đồng hiện tại còn bao lâu. Tôi đáp chưa biết. Bố gắp thêm thức ăn, không hỏi nữa. Tôi càng tin rằng giữa hai bố con chẳng còn gì để nói.",
+        "Cho đến một hôm, mấy người bạn cũ đến chơi. Hôm ấy, bố vui khác hẳn ngày thường. Ông kể chuyện những công trình ngày trước, nhắc tên đồng nghiệp cũ, thỉnh thoảng cười lớn đến mức tôi đang ở trong phòng cũng phải ngó ra.",
+        "Khách về, tôi thấy bố ngồi một mình, tay cầm tấm ảnh gia đình cũ. Trong ảnh có bố, mẹ, ba đứa em gái và cả tôi lúc còn nhỏ. Tôi đứng phía trước, một tay đặt lên vai cô em út, mặt nghiêm túc như thể đang chịu trách nhiệm cho cả bức ảnh. Bố nhìn tấm ảnh một lúc rồi nhẹ nhàng lau lớp bụi trên mặt kính.",
+        "Tôi chợt nhớ hồi nhỏ, mỗi lần bố đi làm về, tôi thường chạy ra đón, đòi ông cõng đi quanh sân.",
+        "Tôi trách bố không chịu lắng nghe, nhưng mỗi lần ông hỏi chuyện công việc, tôi lại trả lời qua loa. Tôi trách bố không hiểu cuộc sống của mình, nhưng chưa bao giờ kể cho ông nghe những ngày khó khăn. Tôi muốn bố ghi nhận nỗ lực của mình, nhưng lại chẳng mấy khi hỏi ông đã từng trải qua những gì. Tôi quen nhìn bố khó tính đến mức quên mất ông cũng từng trẻ.",
+        "Sáng hôm sau, tôi pha hai cốc trà mang ra bàn. Lần đầu tiên sau nhiều năm, tôi kể với bố về hợp đồng vừa thay đổi, chỗ trọ mới và cả những buổi tối trở về phòng chẳng biết làm gì ngoài ăn qua loa rồi ngủ.",
+        "Bố vẫn nhắc tôi phải tính đường dài. Nhưng lần này, tôi không vội phản bác. Tôi hỏi bố ngày trước đi làm có khi nào gặp một công trình mà không biết phải giải quyết thế nào không.",
+        "Bố kể về một dự án làm đường nhiều năm trước. Bản thiết kế ban đầu rất đẹp, nhưng khi khảo sát kỹ, ông phát hiện nền đất bên dưới khá yếu, chủ yếu là cát. Nếu cứ làm theo bản vẽ cũ, con đường khó bảo đảm chất lượng. Bố phải điều chỉnh phương án, tính toán lại nhiều đoạn. Công việc kéo dài, tiến độ bị ảnh hưởng, ông mất ngủ không ít vì lo kỹ thuật và trách nhiệm. Ông lấy từ ngăn tủ ra tập bản vẽ đã ngả màu, chỉ cho tôi những nét bút sửa trên đó.",
+        "Bố kể say sưa đến mức cốc trà nguội lúc nào không hay. Tôi ngồi nghe, thỉnh thoảng hỏi thêm. Làm con bố gần bốn mươi năm, vậy mà hồ sơ về đời ông trong tôi vẫn còn để trống.",
+        "Trước khi tôi về, bố đưa cho tôi chiếc thước thủy cũ. “Cầm lấy. Sau này có việc thì dùng.” Tôi ngắm nghía: “Bố đang tin tưởng giao lại một phần gia tài nghề nghiệp đấy à?” Bố đáp: “Cầm cho cẩn thận. Làm mất thì đừng hỏi bố cái khác.” Tôi bật cười.",
+        "Tôi nói tháng sau sẽ về sửa mái hiên. Bố dặn phải kiểm tra độ dốc máng xối. Tôi bảo lần này sẽ làm đúng tiêu chuẩn nghiệm thu. Bố nhìn tôi: “Đừng có nói trước.”",
+        "Ra đến cổng, tôi hỏi đầu gối bố còn đau không. Bố bảo đỡ rồi, sau đó hỏi chỗ trọ mới có gần chỗ làm không. Tôi kể kỹ hơn mọi lần. Bố đứng nghe, thỉnh thoảng gật đầu.",
+        "Tôi dắt xe ra đường. Trong túi có chiếc thước thủy cũ. Tháng sau tôi sẽ về, có lẽ bố vẫn chê mái hiên chưa thẳng, rồi bắt làm lại. Tôi cũng sẽ cãi rằng lần này đã đo rất kỹ. Tôi biết mình còn nhiều chuyện muốn hỏi. Và hình như ông vẫn còn một cuộn bản vẽ chưa mở hết."
       ],
       "proverb": {
-        "text": "Có những con đường không cần vẽ sẵn; chỉ cần chừa chỗ cho người khác lựa chọn.",
+        "text": "Muốn được thấu hiểu, đôi khi ta phải bắt đầu bằng việc thật lòng lắng nghe.",
         "by": "Từng Khoảnh Khắc"
       },
-      "task": "Trong một cuộc trò chuyện với người thân, hãy thử hỏi họ muốn gì trước khi khuyên họ nên làm gì."
+      "task": "Hôm nay, hãy hỏi một người thân về điều họ từng trải qua mà bạn chưa bao giờ tò mò tìm hiểu."
     },
     {
       "id": "s06",
