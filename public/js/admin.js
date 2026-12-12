@@ -624,10 +624,13 @@
         if (Array.isArray(d.stories) && d.stories.length && remoteVersion === currentVersion) {
           S = d.stories; stRemote = true;
         } else if (Array.isArray(d.stories) && d.stories.length && remoteVersion === currentVersion - 1) {
-          /* Chuyển v4 -> v5: giữ toàn bộ nội dung admin, thêm truyện s06 nếu chưa có. */
-          S = d.stories.slice();
-          var hasS06 = S.some(function (x) { return x.id === 's06'; });
-          if (!hasS06) BASE_S.forEach(function (x) { if (x.id === 's06') S.push(x); });
+          /* Chuyển v5 -> v6: cập nhật sáu truyện biên tập, giữ truyện admin bổ sung. */
+          S = d.stories.map(function (x) {
+            var revised = BASE_S.find(function (b) { return b.id === x.id; });
+            return revised || x;
+          });
+          var ids = {}; S.forEach(function (x) { ids[x.id] = true; });
+          BASE_S.forEach(function (x) { if (!ids[x.id]) S.push(x); });
           stRemote = true;
         }
         renderSt(); renderRec();
