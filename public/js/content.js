@@ -3,7 +3,7 @@
    kind: 'real' = chuyện có thật kể lại từ báo (cần source), kind: 'idea' = truyện sáng tác lấy ý từ một bài báo.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
-  "storyVersion": 8,
+  "storyVersion": 9,
   "stories": [
     {
       "id": "s01",
@@ -137,24 +137,50 @@ window.BOOK = {
     },
     {
       "id": "s06",
-      "title": "Một lời khen đúng lúc",
+      "title": "Lời khen",
       "paras": [
-        "Quân có một nguyên tắc làm việc khá đơn giản: ai làm được việc gì thì ghi nhận đúng việc ấy. Không thêm thắt, cũng không bớt đi. Anh cho rằng lời khen giống như chiếc áo sơ mi: mặc vừa thì đẹp, cố nhét thêm vài cỡ thì người mặc lẫn người nhìn đều khó xử.",
-        "Một lần, cậu nhân viên mới gửi nhầm báo cáo cho khách hàng. Cậu đến bàn Quân, giải thích một hồi về mạng chập chờn, máy tính chạy chậm và vài yếu tố khách quan khác. Nghe xong, Quân hỏi: “Thế em đã kiểm tra file trước khi gửi chưa?” Cậu im lặng. Quân giúp xử lý sự cố, rồi gửi cậu một mẫu checklist. “Nhớ dùng nhé. Đừng để cái máy tính phải chịu trách nhiệm thay mình mãi. Nó cũng có lòng tự trọng.” Cậu nhân viên bật cười, nhẹ nhõm hơn nhiều.",
-        "Ở công ty, Quân được quý vì những chuyện như thế. Anh không tranh công, không đổ lỗi, cũng không ngại nói điều cần nói. Trong các cuộc họp, anh thường ít phát biểu, nhưng mỗi lần lên tiếng, mọi người có xu hướng ngừng gõ bàn phím. Có lẽ vì họ biết anh không định phát biểu chỉ để chứng minh mình vẫn còn ngồi trong phòng. Khi trưởng phòng muốn rút ngắn thời gian kiểm thử, Quân đưa ra số liệu rồi nói: “Mình có thể giao hàng sớm hơn hai ngày. Nhưng nếu khách hàng phải mất thêm hai tuần tìm lỗi thì có lẽ chúng ta chỉ đang chuyển công việc từ bàn mình sang bàn họ.” Trưởng phòng nghe xong, đồng ý.",
-        "Rồi Duy được giao phụ trách một dự án lớn. Duy hoạt bát, nói chuyện có duyên, nhớ tên khách hàng và đặc biệt giỏi viết email cảm ơn. Mỗi lần dự án hoàn thành, anh đều nhắc tên từng người, khen từng đóng góp. Email của Duy thường dài hơn một chút, nhưng chẳng ai phàn nàn. Trong môi trường công sở, được nhắc tên trong một email tử tế đôi khi còn dễ chịu hơn được mời ăn trưa bằng tiền túi.",
-        "Quân không phản đối việc khen ngợi. Anh chỉ băn khoăn khi Duy đôi lúc khen cả những việc chưa thực sự hoàn thành. Trong một cuộc họp, Duy ca ngợi nhóm kỹ thuật đã xử lý xuất sắc một vấn đề, dù Quân biết hệ thống vẫn còn lỗi. Hai ngày sau, khi mọi thứ hoàn tất, Duy lại gửi email cảm ơn cả nhóm. Quân nghĩ lời khen cũng giống dấu chấm câu: đặt đúng chỗ thì câu văn rõ nghĩa, đặt lung tung thì người đọc phải đoán. Một lần khác, Duy trình bày kết quả dự án trước ban giám đốc, nói nhiều về tinh thần phối hợp nhưng không nhắc đến hệ thống kiểm soát lỗi mà nhóm đã mất gần ba tuần xây dựng. Quân là người phụ trách chính. Anh không cần tên mình xuất hiện trên màn hình, nhưng nghĩ rằng nếu đã nói về thành quả thì ít nhất cũng nên nói đúng thành quả nào đã tạo nên kết quả ấy.",
-        "Sau cuộc họp, Duy đến cảm ơn Quân vì phần kiểm soát lỗi rất tốt. Quân đáp đó là công việc của mình. Duy cười, nói chính vì thế mới đáng được ghi nhận. Quân cũng cười, không nói thêm. Từ những chuyện ấy, anh dần có một nhận xét về Duy: một người biết cách khiến mọi người cảm thấy được trân trọng, nhưng chưa chắc đã thực sự nhìn thấy giá trị trong công việc của họ. Nhận xét ấy nghe khá hợp lý. Ít nhất, Quân có đủ dẫn chứng để bảo vệ nó nếu chẳng may bị hỏi trong một cuộc họp.",
-        "Vài tuần sau, công ty tổ chức buổi đánh giá dự án. Duy trình bày kết quả, nhắc tên Quân cùng các thành viên khác và cảm ơn tất cả vì tinh thần trách nhiệm. Quân nghe chăm chú. Anh đã quen với những lời cảm ơn như vậy; đôi khi mọi đóng góp đều được xếp chung vào một chiếc giỏ mang tên tinh thần đồng đội. Sau cuộc họp, Quân ở lại lấy máy tính. Trên bàn có tập tài liệu Duy để quên. Anh định mang trả thì thấy bản tổng kết nội bộ, liệt kê từng hạng mục, người phụ trách và những rủi ro đã xử lý. Ở phần kiểm soát lỗi, tên Quân được ghi rõ, kèm nhận xét: “Đây là phần quyết định khả năng vận hành ổn định của toàn bộ hệ thống. Cần ghi nhận đúng mức đóng góp của người phụ trách.” Trang tiếp theo là đề xuất Duy gửi trưởng phòng, đề nghị Quân phụ trách kỹ thuật dự án mới vì năng lực chuyên môn, sự cẩn trọng và khả năng chịu trách nhiệm.",
-        "Quân đọc lại hai lần. Những email cảm ơn, buổi trình bày và những lần Duy đến tận bàn nói lời cảm ơn vẫn ở đó; chỉ có cách anh hiểu chúng là chưa đầy đủ. Duy không chỉ biết nói lời hay trước đám đông. Anh còn âm thầm ghi nhận đóng góp cụ thể khi chẳng có ai đứng cạnh để nghe. Quân mang tập tài liệu sang phòng Duy. Duy giải thích bản tổng kết là tài liệu nội bộ, còn email cảm ơn là cách anh muốn mọi người đều được ghi nhận. Quân không hỏi thêm. Có những điều, sau khi hiểu ra, không cần một cuộc họp riêng để kết luận.",
-        "Hôm sau, một nhân viên trẻ trình bày phương án xử lý vấn đề mà cả nhóm loay hoay mấy ngày. Cách làm không phức tạp, nhưng cậu đã kiên nhẫn tìm đúng nguyên nhân thay vì sửa hết mọi thứ rồi hy vọng điều kỳ diệu xảy ra. Quân nói: “Cách em tìm ra điểm nghẽn rất tốt. Không phải vì phương án này phức tạp, mà vì em không vội sửa những thứ chưa chắc đã hỏng. Đây là cách làm rất đáng học.” Cậu nhân viên ngẩng lên, nụ cười rõ ràng hơn. Cuối buổi, trưởng phòng khen báo cáo của Quân dễ hiểu. Anh định đáp đó chỉ là việc bình thường, nhưng rồi dừng lại: “Cảm ơn anh. Em đã dành khá nhiều thời gian để làm cho nó dễ hiểu hơn. Nghe anh nói vậy, em thấy công sức ấy có ích.”",
-        "Chiều hôm ấy, Quân đi ngang bàn Duy thì dừng lại: “Bản tổng kết dự án lần trước rất kỹ. Tôi đặc biệt nể cách ông ghi nhận từng phần việc. Không phải ai cũng chịu khó làm chuyện đó.” Duy hơi bất ngờ rồi cười. Quân trở về bàn. Anh vẫn không phải người nói lời hay ý đẹp thường xuyên. Nhưng anh hiểu rằng một lời khen chân thành không cần bóng bẩy; chỉ cần gọi đúng tên điều đáng quý. Và khi ai đó khen mình, có lẽ cũng không cần tìm cách đẩy lời khen trả lại. Đôi khi, chỉ cần nhận lấy bằng một lời cảm ơn, rồi tiếp tục làm tốt hơn."
+        "Trong công ty, nếu có một người được cả phòng yêu quý, người đó chắc chắn là Duy.",
+        "Duy đi lấy cà phê, có người nhờ mua hộ. Duy xuống căn tin, có người xin đi cùng. Có lần Duy chỉ ho một tiếng trong cuộc họp, ba chai nước lập tức được đẩy về phía cậu.",
+        "Quân ngồi ngay bên cạnh, cũng từng ho, nhất là khi đọc báo cáo của người khác. Nhưng lần ấy, thứ duy nhất được đẩy về phía cậu là một tập tài liệu cần sửa.",
+        "Nói Quân không ghen tị thì cũng không đúng. Ai mà chẳng thích được mọi người quý mến, được rủ đi ăn, thỉnh thoảng ho một tiếng cũng có người mang nước tới?",
+        "Nhưng Quân nhanh chóng tự nhủ mình chẳng có gì phải phàn nàn. Công việc được giao, cậu làm đúng hạn. Báo cáo sai, cậu góp ý. Ai làm chưa tốt, cậu nói thẳng. Cậu không xu nịnh, không tranh công, cũng không đổ lỗi. Sống như thế có gì không ổn?",
+        "Quân ít khi khen người khác. Cậu nghĩ làm tốt công việc được giao là trách nhiệm, có gì đáng khen. Còn làm chưa tốt thì phải góp ý để sửa. Chỉ có điều, mỗi lần cả phòng rủ nhau đi ăn mà không ai nhớ hỏi Quân, cậu lại thấy bữa trưa hôm ấy hơi mất ngon.",
+        "Một hôm, Quân và Duy cùng đi gặp khách hàng. Trên xe, nhìn Duy vừa nghe điện thoại vừa vui vẻ trò chuyện với đồng nghiệp, Quân không nhịn được mà khen cậu hết lời. Cậu thật lòng nể cách Duy được mọi người yêu quý.",
+        "Duy chỉ cười: “Tôi nói ông nghe, hồi mới vào công ty, tôi cũng chẳng được như bây giờ đâu. Thậm chí, có một thời gian, chắc mọi người chỉ mong tôi nghỉ phép.”",
+        "Rồi Duy kể:",
+        "“Hồi đó tôi ít khi khen ai. Tôi nghĩ làm tốt là trách nhiệm, có gì đáng khen. Còn làm chưa tốt thì phải nói để sửa. Khen nhiều quá, nhỡ người ta chủ quan thì sao?",
+        "Ai gửi tài liệu thiếu thông tin, tôi trả lại. Ai làm sai, tôi góp ý ngay. Tôi luôn nghĩ mình đang giúp mọi người làm việc tốt hơn. Chỉ có điều, sau mỗi lần được tôi giúp, có người trông như vừa hoàn thành thêm một ca làm ngoài giờ.",
+        "Có lần một đồng nghiệp làm báo cáo rất tốt. Tôi đọc xong chỉ trả lời: ‘Được rồi, không cần sửa.’",
+        "Cậu ấy nhắn lại: ‘Hôm nay anh vui à?’",
+        "Tôi còn tưởng người ta đang đùa.",
+        "Lần khác, Hùng gửi báo cáo nhờ xem qua. Tôi đọc kỹ, gửi lại hai trang nhận xét, đánh số từ một đến hai mươi ba. Hùng trả lời rất lễ phép: ‘Em đã nhận được. Cảm ơn anh nhiều ạ!’",
+        "Tôi vui cả buổi chiều. Hai mươi ba ý kiến mà vẫn cảm ơn, đúng là tinh thần cầu tiến đáng quý.",
+        "Ba tuần sau, tôi làm rơi cây bút dưới bàn Hùng. Cúi xuống nhặt, tôi phát hiện một xấp giấy gấp làm tám, đang chèn dưới chân bàn. Nhìn kỹ, tôi nhận ra dòng chữ quen thuộc: ‘23. Cần xem lại cách trình bày.’",
+        "Hùng cũng cúi xuống. Hai đứa nhìn nhau dưới gầm bàn.",
+        "Hùng bình tĩnh giải thích: ‘Anh đừng giận. Bốn tờ công văn không đủ dày. Của anh thì vừa khít.’",
+        "Hóa ra hai trang góp ý của tôi cuối cùng cũng có ích. Chỉ là người ta tìm được một công dụng mà tôi chưa từng nghĩ tới.",
+        "Sau đó, tôi còn tình cờ nghe mấy đồng nghiệp nói chuyện về mình. Họ bảo tôi làm việc chắc chắn, nhưng trao đổi thì mệt. Ai không đồng ý, tôi giải thích đến khi người ta không còn muốn nói nữa. Nhiều lúc họ chỉ gật đầu cho xong, chứ chẳng phải đã đồng ý.",
+        "Hôm ấy tôi mới hiểu, ‘em đã nhận được, cảm ơn anh’ đôi khi chỉ có nghĩa là ‘em đã nhận được, còn cảm xúc thì xin phép không nhận thêm’.",
+        "Sau lần đó, tôi thử thay đổi. Lần tiếp theo Hùng gửi báo cáo, thay vì viết hai trang nhận xét, tôi chỉ hỏi xem Hùng thấy đoạn nào khó làm nhất.",
+        "Hai tiếng sau, Hùng hỏi tôi có phải tài khoản vừa bị ai hack không.",
+        "Tôi tập lắng nghe nhiều hơn, hỏi han trước khi góp ý, và cũng không tiếc lời khen chân thành khi ai đó làm tốt. Công việc vẫn cần phản hồi, nhưng đâu phải lúc nào người khác cũng cần thêm một bản báo cáo về những điều họ làm chưa đúng.”",
+        "Duy kể đến đó thì bật cười. Quân cũng cười theo. Hai mươi ba góp ý cuối cùng cũng phát huy tác dụng, chỉ là không đúng lĩnh vực chuyên môn.",
+        "Chiếc xe dừng trước tòa nhà khách hàng. Duy xuống trước để gọi báo lễ tân.",
+        "Quân còn ngồi lại. Cậu nhớ đến những cuộc họp im phăng phắc sau khi mình phân tích xong. Trước nay cậu vẫn xếp sự im lặng ấy vào mục “đã thống nhất”. Có khi nào mọi người chỉ đang chờ cậu kết thúc để còn đi ăn trưa?",
+        "Cậu mở email góp ý gửi Minh hôm trước. Email dài đến mức phải chia làm hai phần. Bên dưới là dòng trả lời quen thuộc: “Em đã nhận được. Cảm ơn anh!”",
+        "Quân bấm trả lời. Cậu định hỏi Minh có chỗ nào chưa đồng ý không, nhưng theo thói quen lại gõ “Vì thứ nhất…”. Cậu nhìn một lúc rồi xóa đi, thay bằng: “Có chỗ nào em thấy chưa hợp lý thì cứ nói thật nhé.”",
+        "Minh trả lời gần như ngay lập tức: “Anh hỏi thật ạ?”",
+        "Quân đáp: “Anh hỏi thật.”",
+        "Trên màn hình hiện ba dấu chấm. Chúng nhấp nháy rất lâu, tắt đi, rồi lại hiện lên.",
+        "Quân chợt tưởng tượng dưới chân bàn Minh cũng có một xấp giấy được gấp làm tám.",
+        "Cậu nhận ra mình vẫn mong người khác nhìn thấy những điều tốt đẹp ở mình, nhưng lại ít khi nói ra điều tốt đẹp mình nhìn thấy ở họ. Một lời khen chân thành chẳng tốn bao nhiêu thời gian, nhưng có thể khiến người khác vui cả ngày.",
+        "Ba dấu chấm vẫn đang nhấp nháy. Quân đặt điện thoại xuống, rồi lại cầm lên. Hóa ra chờ người khác trả lời còn căng thẳng hơn cả chờ kết quả một cuộc họp."
       ],
       "proverb": {
-        "text": "Nể phục thật lòng khiến lời khen tự nhiên; biết đón nhận khiến ta còn có thể học thêm.",
+        "text": "Một lời khen chân thành không làm công việc nhẹ đi, nhưng có thể khiến người làm việc thấy mình được trân trọng.",
         "by": "Từng Khoảnh Khắc"
       },
-      "task": "Hãy thử nói với một đồng nghiệp điều cụ thể bạn thật sự nể phục ở họ; nếu nhận được lời khen hay góp ý, hãy dành một nhịp để lắng nghe trước khi đáp lại."
-    }
+      "task": "Hôm nay, hãy nói với một người một điều cụ thể mà bạn thật sự ghi nhận ở họ. Đừng chỉ nghĩ trong đầu; đôi khi người khác cần được nghe điều ấy."
+    }    }
   ]
 };
