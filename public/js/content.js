@@ -3,7 +3,7 @@
    kind: 'real' = chuyện có thật kể lại từ báo (cần source), kind: 'idea' = truyện sáng tác lấy ý từ một bài báo.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
-  "storyVersion": 11,
+  "storyVersion": 12,
   "stories": [
     {
       "id": "s01",
@@ -87,22 +87,25 @@ window.BOOK = {
       "id": "s04",
       "title": "Một ô chưa đánh dấu",
       "paras": [
-        "Ở công ty, mọi người thường đùa rằng trước khi giao việc cho tôi, nên chuẩn bị sẵn câu trả lời cho ít nhất ba câu hỏi. Tôi thích mọi thứ rõ ràng: thời hạn, người phụ trách, tiêu chí hoàn thành. Một câu “chắc được rồi” không bao giờ khiến tôi yên tâm.",
-        "Tôi từng thấy một dự án rối tung chỉ vì mỗi người hiểu chữ “xong” theo một cách. Từ đó, tôi ghi mọi thứ thành văn bản. Tôi tin rằng nếu yêu cầu đủ rõ, sẽ không ai phải đoán.",
-        "Tuần ấy, khách hàng muốn nhóm tôi làm trang báo cáo dễ nhìn và thuận tiện hơn. Tôi chuyển yêu cầu cho Hạnh, đồng nghiệp nhanh nhẹn nhưng thường khiến tôi phát bực vì hay nói “chắc được”. Hạnh đọc email rồi hỏi nên bắt đầu từ đâu. Tôi bảo cứ tối ưu trải nghiệm người dùng.",
-        "Cô nhìn tôi một lúc, hỏi trải nghiệm nào cần tối ưu. Tôi chỉ vào tài liệu, nơi chính tôi vừa viết câu ấy. Hạnh hỏi tiếp: sửa tìm kiếm, đổi vị trí nút bấm, tăng cỡ chữ hay giảm số bước thao tác? Tôi định trả lời, nhưng nhận ra mình chưa quyết định điều gì.",
-        "Buổi sáng, tôi đã bắt Nam, nhân viên mới, làm lại giao diện vì cậu hiểu “gọn hơn” theo cách khác tôi nghĩ. Cậu thu các nhóm thông tin vào một khối, thu nhỏ chữ và chuyển nút xuống cuối trang. Tôi chỉ từng dòng trong tài liệu, yêu cầu cậu sửa đúng như đã ghi.",
-        "Đến chiều, Hạnh đặt trước mặt tôi bản yêu cầu tuần tới. Một dòng in đậm ghi: “Tối ưu trải nghiệm người dùng, bảo đảm thao tác thuận tiện và trực quan hơn.” Cô hỏi nếu làm xong, tôi sẽ dựa vào đâu để xác nhận đạt. Tôi đọc lại câu ấy. Nó nghe rất chuyên nghiệp, nhưng chẳng giúp ai biết phải làm gì.",
-        "Tôi mở tài liệu mới. Lần này, tôi ghi từng thay đổi cụ thể: giữ nguyên nhóm thông tin, tăng cỡ chữ tiêu đề, đưa bộ lọc lên đầu trang, thử giảm số bước tìm kiếm. Tôi thêm tiêu chí kiểm tra và người xác nhận.",
-        "Nam đọc xong, chỉ vào một dòng: tăng cỡ chữ lên bao nhiêu? Tôi nhìn lại. Tôi vẫn còn quên một chi tiết. Tôi bổ sung con số, rồi bảo cậu làm thử một màn hình trước.",
-        "Cuối giờ, bản thử gửi đến. Có hai chỗ cần sửa, một chỗ đã đúng. Tôi đánh dấu từng mục, không còn viết chung chung rằng cần làm tốt hơn.",
-        "Trước khi về, tôi mở bảng checklist. Ô cuối cùng ghi “Khách hàng xác nhận”. Con trỏ chuột dừng ngay trên ô vuông. Tôi không đánh dấu. Lần này, tôi biết rõ mình đang chờ điều gì."
+        "Ở công ty, mọi người thường đùa rằng giao việc cho tôi giống như điền hồ sơ xin cấp phép: thiếu một mục là có thể phải làm lại từ đầu. Tôi không thấy câu đó có gì quá đáng. Công việc vốn cần rõ ràng. Ai phụ trách, hạn chót lúc nào, kết quả phải đạt đến đâu, định dạng ra sao… càng cụ thể càng tốt.",
+        "Tôi từng chứng kiến một dự án trễ cả tuần chỉ vì hai người hiểu chữ “hoàn thành” theo hai cách khác nhau. Từ đó, tôi quyết tâm không để chuyện tương tự xảy ra. Một email giao việc của tôi thường dài hơn email báo cáo kết quả. Có lần, tôi yêu cầu đổi tên một tệp ảnh, rồi gửi lại vì đồng nghiệp viết dấu gạch ngang thay vì dấu gạch dưới. Tôi bảo quy ước đã thống nhất thì phải làm đúng. Cậu ấy chỉ đáp: “Dạ, em sẽ nhớ.”",
+        "Trong nhóm, mọi người dần quen với việc hỏi tôi trước khi làm. Có người gửi bản nháp chỉ để xác nhận màu nút bấm. Có người hỏi một câu trong email nên dùng dấu chấm hay dấu hai chấm. Tôi thấy yên tâm vì mọi thứ đều nằm trong tầm kiểm soát. Nếu có ai làm sai, ít nhất tôi cũng tìm được chỗ để chỉ ra.",
+        "Tuần ấy, khách hàng muốn nhóm tôi cải thiện trang báo cáo. Tôi giao cho Hạnh, người làm giao diện nhanh và có nhiều ý tưởng. Nhưng tôi dặn khá kỹ: không tự ý đổi bố cục, không thêm màu mới, không thay đổi thứ tự thông tin, không chỉnh cỡ chữ nếu chưa hỏi. Hạnh nhìn danh sách rồi hỏi vậy cô còn được tự quyết phần nào. Tôi bảo cứ làm theo yêu cầu, có gì chưa rõ thì hỏi.",
+        "Đến trưa, Hạnh gửi tôi một bản đề xuất. Trong đó có ba phương án, mỗi phương án đều ghi ưu điểm, hạn chế, ảnh hưởng đến các màn hình khác và cả lý do chưa chọn hai phương án còn lại. Cuối tài liệu là một danh sách câu hỏi, từ việc có được bo góc nút bấm hay không đến việc khoảng cách giữa hai dòng tiêu đề nên giữ nguyên bao nhiêu.",
+        "Tôi đọc khá lâu. Tài liệu rất đầy đủ, không có gì để bắt bẻ. Nhưng nhìn sang Hạnh, tôi thấy cô đang chờ tôi duyệt từng mục trước khi dám làm tiếp. Tôi hỏi sao cô phải ghi cả những chuyện nhỏ như vậy. Hạnh đáp nhẹ tênh rằng cô muốn hỏi một lần cho đủ, đỡ phải sửa đi sửa lại. Cô còn nói đã quen với việc làm xong một phần rồi mới biết có một chi tiết tôi muốn khác.",
+        "Tôi định giải thích rằng mình chỉ muốn công việc chỉn chu. Nhưng đúng lúc ấy, Nam mang sang một tờ giấy. Cậu mới vào nhóm được vài tháng, trước đây từng bị tôi yêu cầu làm lại một bản trình bày chỉ vì tiêu đề chưa đúng kích thước. Lần này, trước khi bắt đầu, cậu đã liệt kê sẵn từng điểm cần tôi xác nhận. Có cả câu hỏi liệu tên tệp cuối cùng có cần thêm ngày tháng theo định dạng năm-tháng-ngày hay không.",
+        "Tôi nhìn tờ giấy, rồi nhìn tài liệu của Hạnh. Hai người đang cố làm một việc đơn giản theo cách ít có khả năng khiến tôi không hài lòng nhất. Tôi bỗng nhớ ra mình từng than phiền rằng nhóm thiếu chủ động. Hóa ra mỗi lần ai đó tự quyết, tôi lại tìm một chi tiết để yêu cầu làm lại. Sau vài lần như thế, có lẽ hỏi trước là lựa chọn an toàn hơn cả.",
+        "Chiều hôm đó, tôi mở lại yêu cầu gửi cho Hạnh. Những dòng dặn dò chi li chiếm gần hết trang, còn điều khách hàng thực sự cần lại chỉ nằm trong một câu: trang báo cáo dễ đọc và dễ sử dụng hơn. Tôi đã mô tả rất kỹ cách mình muốn người khác làm, nhưng chưa chắc đã nói rõ kết quả nào mới là quan trọng.",
+        "Tôi xóa bớt những quy định không cần thiết. Tôi giữ lại mục tiêu, những giới hạn thực sự ảnh hưởng đến hệ thống và tiêu chí để cả nhóm cùng đánh giá. Phần còn lại, tôi để Hạnh đề xuất cách làm. Với Nam, tôi chỉ yêu cầu cậu hoàn thiện một màn hình mẫu rồi cùng xem có giải quyết được vấn đề không.",
+        "Vài ngày sau, bản thử nghiệm được đưa lên. Hạnh đã đổi vị trí một số thông tin và điều chỉnh khoảng cách giữa các mục. Tôi không chọn đúng phương án mình từng nghĩ đến, nhưng trang báo cáo dễ nhìn hơn thật. Nam cũng chủ động đề xuất một cách trình bày mà trước đây có lẽ cậu sẽ không dám thử.",
+        "Trước khi kết thúc buổi họp, tôi mở bảng checklist. Các mục về thiết kế, kiểm tra dữ liệu và chạy thử đều đã được đánh dấu. Ô cuối cùng ghi “Khách hàng xác nhận” vẫn còn trống. Tôi nhìn nó một lúc rồi đóng máy.",
+        "Lần này, tôi không cần lấp đầy mọi ô ngay lập tức. Có những việc chỉ cần thống nhất điều cần đạt, rồi để người làm có khoảng trống để tìm ra cách tốt nhất."
       ],
       "proverb": {
-        "text": "Rõ ràng không chỉ là đòi hỏi người khác; đôi khi, nó bắt đầu từ cách mình giao một việc.",
+        "text": "Rõ ràng để cùng hiểu việc cần làm, không phải để người khác sợ làm sai ý mình.",
         "by": "Từng Khoảnh Khắc"
       },
-      "task": "Trước khi giao việc tiếp theo, hãy thử viết rõ kết quả cần đạt và cách kiểm tra. Sau đó hỏi người nhận xem họ đã hiểu giống mình chưa."
+      "task": "Khi giao việc, hãy nói rõ mục tiêu và những yêu cầu thật sự cần thiết. Thử để người nhận đề xuất cách thực hiện trước khi quy định từng bước."
     },
     {
       "id": "s05",
