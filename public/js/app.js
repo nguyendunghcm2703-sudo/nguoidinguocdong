@@ -938,7 +938,11 @@
           if (installing.state === 'installed' && navigator.serviceWorker.controller) showWaiting(reg.waiting || installing);
         });
       });
-      function checkForUpdate() { if (document.visibilityState === 'visible') reg.update().catch(function () {}); }
+      function checkForUpdate() {
+        if (document.visibilityState !== 'visible') return;
+        if (reg.waiting && navigator.serviceWorker.controller) showWaiting(reg.waiting);
+        reg.update().catch(function () {});
+      }
       window.setInterval(checkForUpdate, 5 * 60 * 1000);
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkForUpdate(); });
       window.addEventListener('pageshow', function () { if (document.visibilityState === 'visible') checkForUpdate(); });
