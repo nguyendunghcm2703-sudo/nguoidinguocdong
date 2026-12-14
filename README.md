@@ -6,7 +6,7 @@ Sách điện tử PWA: tuyển tập những câu chuyện về cuộc sống, 
 
 - `public/`: toàn bộ sách (HTML, CSS, JS, icon). Sửa nội dung ở đây.
 - `worker.js`, `functions/api/`: phần API cho trang quản trị (đăng nhập, thu âm, chiêm nghiệm chung).
-- `build.mjs`: chép `public/` sang `dist/`, đổi tên cache của service worker theo mỗi lần build, làm rối mức vừa `app.js` và `admin.js`.
+- `build.mjs`: chép `public/` sang `dist/`, đóng dấu phiên bản riêng vào service worker mỗi lần build, làm rối mức vừa `app.js` và `admin.js`.
 - `wrangler.jsonc`: cấu hình Worker (thư mục `dist/`, KV namespace `STORE`).
 - `tests/`: kiểm thử phần API, chạy bằng `npm test`.
 
@@ -61,7 +61,7 @@ Menu cố định ở đầu trang có hai mục: Đọc sách và Chiêm nghi�
 
 ## Cài đặt và cập nhật
 
-Mục lục có phần Cài đặt: bật, tắt hiệu ứng cây bút (mặc định theo thiết bị) và chọn giao diện Cổ (mặc định), Đêm đèn dầu hoặc Hiện đại. Service worker lấy bản mới từ mạng trước, nên đưa bản mới lên host là thấy ở lần mở kế tiếp; máy đang mở sách sẽ hiện thanh “Có bản mới của sách”.
+Mục lục có phần Cài đặt: bật, tắt hiệu ứng cây bút (mặc định theo thiết bị) và chọn giao diện Cổ (mặc định), Đêm đèn dầu hoặc Hiện đại. PWA kiểm tra phiên bản mới mỗi 5 phút và khi người đọc quay lại ứng dụng. Khi có bản mới, ứng dụng hiện thông báo với hai lựa chọn “Cập nhật ngay” và “Để sau”; không tự tải lại trang. Service worker mới cache sẵn HTML, JS, CSS và các tài nguyên cốt lõi trước khi chờ xác nhận. Trong lúc chờ, service worker hiện tại tiếp tục phục vụ bản đang dùng và nội dung offline. Chỉ khi người đọc chọn “Cập nhật ngay”, ứng dụng mới gửi `SKIP_WAITING`; sau khi worker mới kiểm soát trang, ứng dụng tải lại một lần.
 
 ## Nghe
 
