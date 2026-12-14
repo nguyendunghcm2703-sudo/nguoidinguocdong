@@ -3,7 +3,7 @@
    kind: 'real' = chuyện có thật kể lại từ báo (cần source), kind: 'idea' = truyện sáng tác lấy ý từ một bài báo.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
-  "storyVersion": 10,
+  "storyVersion": 11,
   "stories": [
     {
       "id": "s01",
@@ -137,31 +137,30 @@ window.BOOK = {
     },
     {
       "id": "s06",
-      "title": "Lời khen",
+      "title": "Một lời khen để trong bụng",
       "paras": [
-        "Ở công ty, Phong nổi tiếng là người làm việc rất có trách nhiệm. Việc khó cứ giao cho Phong, việc gấp cũng có thể yên tâm nhờ cậu. Tài liệu gửi đến thường được trả lại khá nhanh, kèm theo những góp ý chi tiết đến mức đôi khi người nhận chỉ biết tự hỏi không hiểu cậu lấy đâu ra thời gian để soi kỹ đến vậy.",
-        "Tôi từng làm việc với Phong và phải công nhận cậu là người có năng lực. Cậu thẳng thắn, công tâm, không vì thân quen mà dễ dãi, cũng chẳng vì không hợp tính mà đánh giá thấp công sức của ai.",
-        "Phong cũng tự hào về điều đó. Cậu cho rằng khen ngợi đôi khi chỉ khiến người ta vui nhất thời, còn góp ý mới giúp họ tiến bộ lâu dài.",
-        "Một hôm, công ty tổ chức một hoạt động khá thú vị. Mỗi người được viết vài dòng góp ý cho đồng nghiệp, không cần ghi tên. Những lời nhắn ấy được gửi riêng đến từng người, nên chẳng ai biết ai đã viết cho mình.",
-        "Phong khá háo hức chờ xem mọi người viết gì về mình. Cậu đoán chắc cũng có vài lời khen về sự nhiệt tình, trách nhiệm và tính cẩn thận vốn đã thành thương hiệu của mình. Chỉ nghĩ đến đó thôi, Phong đã thấy hoạt động này khá đáng mong đợi.",
-        "Khi mở những lời nhắn gửi đến mình, Phong đọc dòng đầu tiên rồi hơi khựng lại:",
-        "“Làm tốt thì chẳng bao giờ được nghe khen. Làm sai một dấu phẩy thì nhận được nguyên một bài văn nghị luận.”",
-        "Người khác nhắn: “Mỗi lần gửi tài liệu cho anh Phong, tôi có cảm giác đang nộp bài thi đại học.”",
-        "Một lời góp ý còn nhận xét rất công bằng: “Anh Phong không thiên vị ai cả. Ai cũng có cơ hội được anh góp ý như nhau.”",
-        "Phong đọc xong, vừa ngạc nhiên vừa có chút tự ái. Cậu muốn giải thích rằng mình chỉ muốn mọi người làm tốt hơn. Nhưng rồi, cậu nhớ đến những lần đồng nghiệp thức muộn hoàn thành công việc, còn mình chỉ đáp: “Được rồi.” Cậu có thể dành cả trang giấy để chỉ ra một lỗi nhỏ, nhưng lại chẳng mấy khi nói một câu ghi nhận.",
-        "Phong chợt nhận ra có lẽ mình đã quá quen với việc nhìn thấy những gì người khác làm chưa tốt, đến mức quên mất những điều họ đã làm rất tốt.",
-        "Từ hôm đó, cậu thử thay đổi. Một đồng nghiệp xử lý tình huống khó rất khéo, Phong chủ động khen cách giải quyết. Một người tiến bộ rõ rệt, cậu cũng nói ra điều mình nhận thấy.",
-        "Ban đầu, Phong hơi vụng về. Có lần vừa được cậu khen, một đồng nghiệp còn hỏi lại: “Anh có cần em kiểm tra lại file không?”",
-        "Phong bật cười. Xem ra, để mọi người tin lời khen của mình, cậu còn phải cố gắng thêm một chút.",
-        "Dần dần, Phong hiểu rằng lời khen không phải là tâng bốc. Đó chỉ là cách nói ra điều tốt đẹp mình thực sự nhìn thấy, đúng lúc người khác xứng đáng được nghe.",
-        "Cậu vẫn thẳng thắn góp ý khi cần, nhưng không còn xem nỗ lực của người khác là điều hiển nhiên.",
-        "Hóa ra, đôi khi người giúp một tập thể tiến bộ không chỉ là người giỏi chỉ ra lỗi sai, mà còn là người biết nói một lời khen chân thành đúng lúc."
+        "Hôm đó, trong lúc ngồi uống cà phê với Quân, cậu ấy hỏi tôi có bí quyết gì để làm việc với mọi người mà không mất lòng ai không.",
+        "Tôi bảo có chứ. Ngày trước, bí quyết của tôi rất đơn giản: không khen ai thì không sợ khen nhầm, cũng chẳng lo bị mang tiếng nịnh nọt. Một phương pháp an toàn tuyệt đối, chỉ có điều hơi thiệt cho những người xung quanh.",
+        "Hồi mới đi làm, tôi khá tự tin vào khả năng đánh giá công việc. Ai làm tốt, tôi biết. Ai làm chưa tốt, tôi cũng biết. Chỉ có một chuyện tôi không nghĩ là cần thiết: nói ra những điều tốt đẹp ấy.",
+        "Một đồng nghiệp gửi tôi bản báo cáo được chuẩn bị rất kỹ. Tôi đọc xong, nhắn lại: “Ổn rồi.” Cậu ấy hỏi có cần chỉnh sửa gì không. Tôi bảo không. Trong đầu tôi, thế là đã khen rõ ràng. Nếu người nhận chưa cảm nhận được thì có lẽ do khả năng giải mã thông điệp của họ còn hạn chế.",
+        "Một lần khác, có người ở lại muộn giúp tôi xử lý việc gấp. Sáng hôm sau, tôi chỉ nói cảm ơn rồi bắt tay vào việc mới. Tôi nghĩ đó là chuyện bình thường giữa đồng nghiệp với nhau. Hóa ra trong đầu tôi, lời khen và lời cảm ơn đều thuộc dạng tiết kiệm điện.",
+        "Chuyện chỉ thay đổi sau một buổi liên hoan công ty. Hôm ấy, tôi ra ngoài nghe điện thoại. Lúc quay lại, vừa đến gần cửa, tôi nghe mấy đồng nghiệp đang nói chuyện về mình. Họ đã hơi ngà ngà, câu chuyện cứ nhảy từ việc này sang việc khác.",
+        "Một người bảo làm việc với tôi khá yên tâm, giao việc gì cũng ít phải nhắc. Người khác kể có lần tôi giúp cậu ấy giải quyết một vấn đề khó mà chẳng hề kể công. Nghe đến đó, tôi cũng vui. Hóa ra mình được đánh giá tốt đến thế. Tôi còn đứng lại thêm một chút, tò mò xem mọi người còn khen gì nữa không.",
+        "Rồi một người bật cười: “Hôm trước tôi gửi ông ấy bản kế hoạch, sửa tới sửa lui cả buổi. Ông ấy xem xong bảo ổn rồi. Tôi mừng quá, tưởng được khen. Hôm sau mới biết ông ấy cũng nói y chang với người khác.”",
+        "Một người khác góp chuyện: “Ông ấy cảm ơn cũng tiết kiệm lắm. Có lần tôi giúp xử lý việc gấp, hôm sau chỉ được đúng một câu cảm ơn. Chắc phần còn lại để dành cuối năm tổng kết.” Cả nhóm cười ầm lên.",
+        "Tôi đứng ngoài cũng bật cười. Công nhận họ nói không sai. Nếu tính theo số chữ tôi dùng để khen người khác, có lẽ ngân sách của tôi còn dư đủ để chuyển sang năm sau.",
+        "Rồi một đồng nghiệp kể chuyện lần tôi nhờ cậu ấy hỗ trợ một việc khó. Hôm đó, cậu ấy phải ở lại kiểm tra số liệu và tìm cách xử lý một lỗi cả nhóm đang mắc. Cuối cùng mọi chuyện cũng ổn. Cậu ấy kể lúc về nhà đã vui vẻ nói với gia đình rằng mình vừa giúp được đồng nghiệp một việc quan trọng.",
+        "Tôi chợt nhớ ra chuyện ấy. Tôi nhớ mình đã cảm ơn, nhưng không nhớ có nói rằng phần việc cậu ấy làm rất tốt. Câu chuyện bên trong vẫn tiếp tục, mọi người chuyển sang đề tài khác, còn tôi đứng ngoài bỗng thấy lời khen mình giữ trong đầu có vẻ chẳng giúp được ai.",
+        "Tôi vốn nghĩ mình là người công bằng. Ai làm tốt, tôi đều ghi nhận. Nhưng người khác đâu thể nhìn thấy những gì nằm trong đầu tôi. Tôi có thể dành cả buổi để chỉ ra một lỗi nhỏ, vậy mà đôi khi lại tiếc một câu nói về điều họ đã làm tốt.",
+        "Từ hôm đó, tôi thử thay đổi. Khi một đồng nghiệp làm báo cáo tốt, tôi nói rõ phần phân tích nào dễ hiểu và hữu ích. Khi ai đó hỗ trợ tôi, tôi không chỉ cảm ơn mà còn nói cụ thể điều gì khiến công việc nhẹ đi. Ban đầu hơi ngượng. Có lần viết xong một tin nhắn khen, tôi đọc lại ba lần, như thể đang chuẩn bị gửi công văn cấp trên.",
+        "Dần dần, tôi nhận ra khen ngợi không cần hoa mỹ. Chỉ cần quan sát kỹ, nói đúng điều mình thực sự đánh giá cao và đừng đợi đến dịp đặc biệt. Tôi vẫn góp ý khi cần, nhưng không còn xem nỗ lực của người khác là điều hiển nhiên.",
+        "Tôi kể đến đó thì Quân hỏi: “Thế ông có nói với mọi người là ông đã nghe được cuộc trò chuyện hôm ấy không?” Tôi bảo chưa. Biết đâu sau này họ lại có thêm một buổi liên hoan, tôi còn được nghe vài nhận xét miễn phí. Chỉ có điều, lần tới nếu ai làm tốt, tôi sẽ không đợi đến lúc họ ngà ngà mới nói cho họ biết."
       ],
       "proverb": {
-        "text": "Một lời khen chân thành không làm công việc nhẹ đi, nhưng có thể khiến người làm việc thấy mình được trân trọng.",
+        "text": "Có những điều tốt đẹp ta nhìn thấy ở người khác; nếu không nói ra, họ có thể sẽ chẳng bao giờ biết.",
         "by": "Từng Khoảnh Khắc"
       },
-      "task": "Hôm nay, hãy nói với một người một điều cụ thể mà bạn thật sự ghi nhận ở họ. Đừng chỉ nghĩ trong đầu; đôi khi người khác cần được nghe điều ấy."
+      "task": "Hôm nay, hãy nói với một người một điều cụ thể mà bạn thật sự ghi nhận ở họ."
     }
   ]
 };
