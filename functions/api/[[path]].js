@@ -159,10 +159,10 @@ export async function onRequest(context) {
     return json({ error: 'not-configured' }, 503);
   }
 
-  /* chặn gọi chéo trang với các thao tác ghi */
+  /* Mọi request thay đổi dữ liệu phải có Origin đúng host; thiếu Origin cũng bị từ chối. */
   if (method !== 'GET' && method !== 'HEAD') {
     var origin = req.headers.get('origin');
-    if (origin && origin !== url.origin) return json({ error: 'forbidden' }, 403);
+    if (!origin || origin !== url.origin) return json({ error: 'forbidden' }, 403);
   }
 
   if (path === 'login' && method === 'POST') {
