@@ -36,7 +36,7 @@ const swPath = path.join(OUT, 'sw.js');
 const stamp = Date.now().toString(36) + '-' + randomBytes(4).toString('hex');
 const swSource = fs.readFileSync(swPath, 'utf8');
 if (!swSource.includes("var VERSION = 'tkk-dev';")) throw new Error('Không tìm thấy dấu phiên bản trong public/sw.js');
-fs.writeFileSync(swPath, swSource.replace("var VERSION = 'tkk-dev';", "var VERSION = 'tkk-' + stamp + ';"));
+fs.writeFileSync(swPath, swSource.replace("var VERSION = 'tkk-dev';", "var VERSION = 'tkk-" + stamp + "';"));
 
 if (noObf) {
   console.log(plain ? 'build:plain xong, không làm rối -> dist/' : 'Bỏ qua bước làm rối (--no-obfuscate) -> dist/');
