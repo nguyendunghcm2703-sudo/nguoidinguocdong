@@ -3,7 +3,7 @@
    kind: 'real' = chuyện có thật kể lại từ báo (cần source), kind: 'idea' = truyện sáng tác lấy ý từ một bài báo.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
-  "storyVersion": 12,
+  "storyVersion": 13,
   "stories": [
     {
       "id": "s01",
@@ -109,34 +109,34 @@ window.BOOK = {
     },
     {
       "id": "s05",
-      "title": "Con đường trên cát",
+      "title": "Người đàn ông trong bức ảnh",
       "paras": [
-        "Tôi là anh cả trong nhà, phía sau là ba cô em gái. Tôi được giao nhiệm vụ làm người khiến bố lo lắng nhất.",
-        "Ba em gái đều có công việc ổn định. Tôi làm theo hợp đồng ở tỉnh khác, hết dự án này đến dự án khác.",
-        "Bố tôi từng là kỹ sư xây dựng, thích mọi thứ chắc chắn, ngay ngắn. Mỗi lần tôi về, dường như có một cuộc kiểm tra không báo trước.",
-        "Tôi thay bóng đèn, bố chê chọn sai loại. Sửa vòi nước, bố bảo vẫn rỉ. Quét sân, ông lại chỉ mấy chiếc lá sát chân tường. Chắc bụi cũng muốn chuyển sang nhà hàng xóm.",
-        "Tôi không hiểu sao làm gì mình cũng không vừa ý bố. Kể chuyện công việc, tôi lại bị hỏi hợp đồng còn bao lâu, thu nhập có đều không, bao giờ ổn định. Tôi muốn giải thích, nhưng sợ bố nghĩ mình đang dát vàng lên một chiếc xe đạp cũ.",
-        "Những lần sau, bố hỏi gì tôi cũng đáp ngắn gọn: công việc bình thường, chỗ ở cũng được, mọi thứ vẫn ổn. Tôi đã lớn, đâu cần báo cáo mọi chuyện nữa.",
-        "Một chiều mưa, bố kiểm tra máng xối, vừa xoa đầu gối vừa kéo thang lại gần. Tôi định giúp nhưng lại thôi. Làm không đúng ý, tôi sẽ được hướng dẫn kỹ thuật miễn phí.",
-        "Trong bữa cơm, bố hỏi các em gái chuyện công việc, gia đình. Đến lượt tôi, ông lại hỏi hợp đồng còn bao lâu. Tôi đáp chưa biết. Bố im lặng. Tôi càng tin giữa hai bố con chẳng còn gì để nói.",
-        "Một hôm, mấy người bạn cũ đến chơi. Bố vui khác hẳn ngày thường, kể chuyện công trình, nhắc đồng nghiệp và cười lớn đến mức tôi đang ở trong phòng cũng phải ngó ra.",
-        "Khách về, tôi thấy bố ngồi một mình, cầm tấm ảnh gia đình cũ. Trong ảnh có bố, mẹ, ba đứa em gái và tôi lúc nhỏ, đứng phía trước đặt tay lên vai cô em út. Bố nhìn ảnh rồi lau nhẹ lớp bụi trên kính.",
-        "Tôi nhớ hồi nhỏ, mỗi lần bố đi làm về, tôi thường chạy ra đón, đòi ông cõng quanh sân.",
-        "Tôi trách bố không lắng nghe, nhưng mỗi lần ông hỏi chuyện công việc, tôi lại trả lời qua loa. Tôi trách bố không hiểu cuộc sống của mình, nhưng chưa từng kể những ngày khó khăn. Tôi muốn bố ghi nhận nỗ lực của mình, nhưng chẳng mấy khi hỏi ông đã trải qua những gì. Tôi quen nhìn bố khó tính đến mức quên mất ông cũng từng trẻ.",
-        "Sáng hôm sau, tôi pha hai cốc trà, kể với bố về hợp đồng vừa thay đổi, chỗ trọ mới và những buổi tối trở về phòng chỉ ăn qua loa rồi ngủ.",
-        "Bố vẫn nhắc tôi phải tính đường dài. Lần này, tôi không phản bác mà hỏi ngày trước ông có từng gặp công trình nào không biết giải quyết thế nào không.",
-        "Bố kể về một dự án làm đường. Bản thiết kế rất đẹp, nhưng khảo sát kỹ mới phát hiện nền đất yếu, chủ yếu là cát. Nếu làm theo bản vẽ cũ, con đường khó bảo đảm chất lượng. Bố phải sửa phương án, tính toán lại nhiều đoạn. Tiến độ chậm, ông mất ngủ vì lo kỹ thuật và trách nhiệm. Ông lấy tập bản vẽ cũ trong tủ, chỉ những nét bút sửa trên đó.",
-        "Bố kể say sưa đến mức trà nguội. Tôi ngồi nghe, thỉnh thoảng hỏi thêm. Làm con bố gần bốn mươi năm, vậy mà hồ sơ về đời ông trong tôi vẫn còn để trống.",
-        "Trước khi tôi về, bố đưa chiếc thước thủy cũ. “Cầm lấy, sau này có việc thì dùng.” Tôi ngắm nghía: “Bố đang tin tưởng giao lại gia tài nghề nghiệp đấy à?” Bố đáp: “Cầm cho cẩn thận. Làm mất thì đừng hỏi bố cái khác.” Tôi bật cười.",
-        "Tôi nói tháng sau sẽ về sửa mái hiên. Bố dặn kiểm tra độ dốc máng xối. Tôi bảo sẽ làm đúng tiêu chuẩn nghiệm thu. Bố nhìn tôi: “Đừng có nói trước.”",
-        "Ra cổng, tôi hỏi đầu gối bố còn đau không. Bố bảo đỡ rồi, rồi hỏi chỗ trọ mới có gần chỗ làm không. Tôi kể kỹ hơn mọi lần. Bố đứng nghe, thỉnh thoảng gật đầu.",
-        "Tôi dắt xe ra đường, chiếc thước thủy nằm trong túi. Tháng sau tôi sẽ về, có lẽ bố vẫn chê mái hiên chưa thẳng. Tôi sẽ cãi rằng lần này đã đo kỹ. Tôi còn nhiều chuyện muốn hỏi. Và hình như ông vẫn còn một cuộn bản vẽ chưa mở hết."
+        "Tôi là anh cả trong nhà, phía sau là ba cô em gái. Bố từng nói nuôi bốn đứa con giống như xây một công trình không có bản vẽ hoàn chỉnh: vừa làm vừa phát sinh. Tôi là hạng mục khiến ông phải điều chỉnh nhiều nhất.",
+        "Ba em gái đều có công việc ổn định, gia đình yên ấm. Còn tôi làm theo hợp đồng ở tỉnh khác, hết dự án này đến dự án khác. Mỗi lần về nhà, bố lại hỏi bao giờ mới ổn định. Tôi thường đáp rằng công việc vẫn tốt. Câu trả lời ấy ngắn gọn, tiết kiệm thời gian cho cả hai, dù chẳng giúp bố yên tâm hơn chút nào.",
+        "Bố tôi từng là kỹ sư xây dựng. Ông thích mọi thứ thẳng thớm, chắc chắn. Tôi thay bóng đèn, ông hỏi sao không chọn loại sáng hơn. Tôi sửa vòi nước, ông cúi xuống kiểm tra rồi bảo vẫn còn rỉ. Có lần tôi quét sân sạch sẽ, ông chỉ một chiếc lá mắc cạnh chậu cây. Tôi nhìn chiếc lá, nghĩ thầm nó đã chọn đúng nơi để kết thúc cuộc đời.",
+        "Chuyện trong nhà đã vậy, chuyện công việc còn mệt hơn. Tôi kể dự án mới, bố hỏi hợp đồng kéo dài bao lâu. Tôi nói sáu tháng, ông hỏi sau sáu tháng thì sao. Tôi bảo chưa biết, ông lại hỏi thế có kế hoạch gì chưa. Nhiều lúc tôi có cảm giác mình không về ăn cơm mà về dự buổi bảo vệ luận án, chỉ thiếu chiếc máy chiếu.",
+        "Tôi biết bố lo, nhưng cách ông hỏi khiến tôi thấy mình lúc nào cũng chưa đủ tốt. Bạn bè cùng tuổi có người đã mua nhà, đổi xe, đưa con đi học trường tốt. Bố thỉnh thoảng nhắc chuyện ấy. Tôi nghe mà khó chịu, nghĩ ông chỉ nhìn thành công của người khác rồi đem về làm thước đo cho con mình.",
+        "Thế nên những lần sau, bố hỏi gì tôi cũng trả lời qua loa: công việc bình thường, chỗ ở cũng được, mọi thứ vẫn ổn. Nếu bố hỏi thêm, tôi chuyển sang hỏi giá điện tháng này. Chủ đề ấy ít có nguy cơ bị so sánh với con nhà người ta.",
+        "Một chiều mưa, bố kéo thang ra kiểm tra máng xối. Ông vừa xoa đầu gối vừa loay hoay với chiếc thang. Tôi định ra đỡ, nhưng lại nghĩ bố sẽ hướng dẫn tôi cách cầm thang, cách đặt chân, rồi có thể cả cách nhìn trời trước khi mưa. Cuối cùng tôi đứng trong hiên, làm nhiệm vụ giám sát từ xa.",
+        "Tối đó, mấy người bạn cũ ghé chơi. Bố vui hẳn lên, kể chuyện công trình ngày trước, nhắc tên đồng nghiệp và cười vang. Tôi hiếm khi thấy ông nói nhiều như vậy. Có người còn khen ngày xưa bố phong độ, đi công trường mà áo sơ mi lúc nào cũng thẳng. Tôi nhìn bố đang rót trà, chiếc áo ở bụng hơi nhăn, tóc bạc lộ rõ dưới ánh đèn. Khó hình dung người đàn ông ấy từng là chàng kỹ sư khiến bạn bè phải trầm trồ.",
+        "Khách về, tôi thấy bố ngồi một mình bên chiếc tủ, trên tay là tấm ảnh gia đình cũ. Tôi ngồi xuống cạnh ông. Trong ảnh, bố đứng giữa sân, vai rộng, tóc đen dày, gương mặt sáng và nụ cười rất tự tin. Mẹ đứng bên cạnh, còn tôi và ba em gái bé xíu chen nhau phía trước. Nếu không biết trước, có lẽ tôi sẽ tưởng đó là ảnh quảng cáo cho một gia đình hạnh phúc, chứ không phải nhà mình.",
+        "Tôi nhìn lại bố. Tóc ông đã bạc gần hết, da mặt sạm đi, lưng cũng không còn thẳng như trong ảnh. Đôi bàn tay từng cầm bản vẽ giờ nổi gân, khớp ngón tay thô ráp. Tôi chợt nhớ những lần ông đi làm từ sáng sớm, những chuyến công trình xa, những năm tháng lo học phí, tiền nhà và đủ thứ chi tiêu trong gia đình. Người đàn ông trong ảnh đã đi qua từng ấy năm để chúng tôi lớn lên. Còn tôi, nhiều khi chỉ nhớ những lần ông chê mình quét sân chưa sạch.",
+        "Bố phủi nhẹ bụi trên khung ảnh rồi kể, dạo gần đây gặp mấy người bạn cũ. Con cái họ có người làm ăn thành đạt, nhà mới, xe mới. Bố nói nghe cũng mừng cho bạn, nhưng đôi lúc về nhà lại nghĩ không biết bao giờ các con mình được thong thả như vậy. Ông không nói thẳng rằng muốn tôi phải có nhà lầu xe hơi. Ông chỉ bảo: “Bố mẹ già rồi, chỉ mong các con đỡ vất vả.”",
+        "Tôi im lặng. Có lẽ trước đây tôi đã nghe những câu hỏi của bố như một bản đánh giá thành tích. Nhưng phía sau chúng có thể là nỗi lo của một người đã dành cả đời để con cái có cuộc sống tốt hơn, rồi đến khi nhìn bạn bè cùng tuổi, cũng không tránh khỏi chút chạnh lòng và mong ước.",
+        "Tôi vẫn không nghĩ việc so sánh con cái với người khác là đúng. Bố cũng có những lúc làm tôi buồn. Nhưng lần đầu tiên, tôi thử nhìn câu chuyện từ phía ông. Có khi bố không biết hỏi thế nào để tôi không thấy áp lực. Còn tôi thì đã quá quen với việc phòng thủ, đến mức câu hỏi thăm cũng nghe như câu chất vấn.",
+        "Sáng hôm sau, tôi pha hai cốc trà. Bố hỏi công việc thế nào, tôi không đáp “bình thường” như mọi lần nữa. Tôi kể dự án vừa thay đổi, chuyện chỗ trọ bị thấm nước và cả việc có hôm về muộn chỉ kịp ăn ổ bánh mì. Bố nghe, thỉnh thoảng hỏi thêm. Lần này, tôi không thấy mình đang báo cáo.",
+        "Rồi tôi hỏi bố về những công trình ngày trước. Bố kể một dự án làm đường trên nền đất yếu, chủ yếu là cát. Bản thiết kế ban đầu rất đẹp, nhưng khảo sát kỹ mới biết nếu cứ làm theo thì con đường khó bền. Ông phải tính toán lại, thay đổi phương án, chấp nhận chậm tiến độ. Có những đêm ông nằm nghĩ mãi vì sợ mình bỏ sót điều gì.",
+        "Bố kể say sưa, còn lấy tập bản vẽ cũ trong tủ ra cho tôi xem. Những nét bút sửa chằng chịt trên giấy. Tôi hỏi sao bố không giữ bản vẽ sạch hơn. Ông liếc tôi: “Làm thật thì phải có chỗ sửa. Chỉ có người chưa làm mới thích giấy lúc nào cũng đẹp.” Tôi định cãi, nhưng nhìn lại bàn làm việc của mình, nơi có mấy bản kế hoạch bị sửa đỏ, đành rót thêm trà.",
+        "Trước khi tôi về, bố đưa chiếc thước thủy cũ. Ông bảo cầm lấy, sau này có việc thì dùng. Tôi ngắm nghía rồi hỏi bố đang bàn giao gia tài nghề nghiệp đấy à. Bố đáp: “Cầm cho cẩn thận. Làm mất thì đừng hỏi bố cái khác.” Tôi cười, cất nó vào túi như vừa nhận một món đồ gia truyền có giá trị cao hơn giá bán ngoài tiệm.",
+        "Tôi nói tháng sau sẽ về sửa mái hiên. Bố dặn kiểm tra độ dốc máng xối. Tôi bảo lần này sẽ đo kỹ. Bố nhìn tôi, nhắc đừng nói trước. Có những chuyện trong nhà, dù tôi đã lớn đến đâu, bố vẫn giữ quyền nghiệm thu cuối cùng.",
+        "Ra cổng, tôi hỏi đầu gối bố còn đau không. Ông bảo đỡ rồi, rồi hỏi chỗ trọ mới có gần chỗ làm không. Tôi kể kỹ hơn mọi lần. Bố đứng nghe, thỉnh thoảng gật đầu. Tôi chợt nghĩ, có lẽ chúng tôi đã mất khá nhiều năm chỉ vì cả hai đều chờ người kia hiểu mình trước.",
+        "Chiếc thước thủy nằm trong túi khi tôi dắt xe ra đường. Tháng sau tôi sẽ về. Có thể bố vẫn chê mái hiên chưa thẳng, còn tôi vẫn sẽ cãi rằng đã đo rất kỹ. Nhưng lần tới, ngoài chuyện sửa nhà, tôi còn muốn hỏi bố thêm vài chuyện. Người đàn ông trong bức ảnh chắc vẫn còn nhiều điều chưa kể."
       ],
       "proverb": {
-        "text": "Muốn được thấu hiểu, đôi khi ta phải bắt đầu bằng việc thật lòng lắng nghe.",
+        "text": "Đôi khi, muốn hiểu cha mẹ hôm nay, ta cần biết người trẻ tuổi mà họ từng là.",
         "by": "Từng Khoảnh Khắc"
       },
-      "task": "Hôm nay, hãy hỏi một người thân về điều họ từng trải qua mà bạn chưa bao giờ tò mò tìm hiểu."
+      "task": "Hãy hỏi cha mẹ hoặc một người thân lớn tuổi về một giai đoạn trong cuộc đời họ mà bạn chưa từng nghe kể."
     },
     {
       "id": "s06",
