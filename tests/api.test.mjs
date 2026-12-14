@@ -61,7 +61,7 @@ test('truyện: chưa sửa thì null, lưu và làm sạch, từ chối dữ li
   const bad = (x) => call('stories', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ version: 9, stories: [x] }) });
   assert.equal((await bad({ ...st, id: 'Sai Id' })).status, 400);
   assert.equal((await bad({ ...st, proverb: {} })).status, 400);
-  const nosrc = await call('stories', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ stories: [{ ...st, source: { name: 'x', url: 'javascript:alert(1)' } }] }) });
+  const nosrc = await call('stories', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ version: 9, stories: [{ ...st, source: { name: 'x', url: 'javascript:alert(1)' } }] }) });
   assert.equal(nosrc.status, 200);
   assert.equal((await (await call('stories?fresh=1')).json()).stories[0].kind, undefined);
   assert.equal((await call('stories', { method: 'PUT', body: '{}' })).status, 401);
@@ -91,7 +91,7 @@ test('bản gốc chưa trộn: chỉ admin đọc/ghi và bị xóa cùng bản
 });
 
 test('nội dung quá dài bị báo rõ, không cắt im lặng', async () => {
-  const put = (path, body) => call(path, { method: 'PUT', headers: { cookie }, body: JSON.stringify(body) });
+  const put = (path, body) => call(path, { method: 'PUT', headers: { cookie }, body: JSON.stringify(path === 'stories' ? { version: 9, ...body } : body) });
   const st = { id: 's31', title: 'Dài', paras: ['a'.repeat(7000), 'b'], proverb: { text: 'Câu' }, task: '' };
   assert.equal((await put('stories', { stories: [st] })).status, 200);
   assert.equal((await (await call('stories?fresh=1')).json()).stories[0].paras[0].length, 7000);
