@@ -4,7 +4,7 @@ Sách điện tử PWA: tuyển tập những câu chuyện về cuộc sống, 
 
 ## Cấu trúc
 
-- `public/`: toàn bộ sách (HTML, CSS, JS, icon). Sửa nội dung ở đây.
+- `public/`: toàn bộ sách (HTML, CSS, JS, icon). Sửa nội dung ở đây. Build sẽ dừng nếu file nội dung sai cú pháp hoặc truyện thiếu trường.
 - `worker.js`, `functions/api/`: phần API cho trang quản trị (đăng nhập, thu âm, chiêm nghiệm chung).
 - `build.mjs`: chép `public/` sang `dist/`, đóng dấu phiên bản riêng vào service worker mỗi lần build, làm rối mức vừa `app.js` và `admin.js`.
 - `wrangler.jsonc`: cấu hình Worker (thư mục `dist/`, KV namespace `STORE`).

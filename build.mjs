@@ -5,6 +5,7 @@
    node build.mjs --no-obfuscate */
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { randomBytes } from 'node:crypto';
 
 const args = new Set(process.argv.slice(2));
@@ -17,6 +18,28 @@ if (!plain && /"id"\s*:\s*"DAN-ID-KV-VAO-DAY"/.test(fs.readFileSync('wrangler.js
   console.error('Chưa điền ID của KV namespace vào wrangler.jsonc (chỗ DAN-ID-KV-VAO-DAY). Xem README.');
   process.exit(1);
 }
+
+// Chặn bản hỏng: một lỗi cú pháp trong file nội dung sẽ làm trắng cả sách.
+// Build dừng ở đây thì Cloudflare giữ nguyên bản đang chạy.
+function checkSources() {
+  const load = (f) => new vm.Script(fs.readFileSync(path.join(SRC, f), 'utf8'), { filename: path.join(SRC, f) });
+  for (const f of ['js/app.js', 'js/admin.js', 'sw.js']) load(f);
+  const sandbox = { window: {} };
+  load('js/content.js').runInNewContext(sandbox);
+  load('js/chiem-nghiem.js').runInNewContext(sandbox);
+  const stories = sandbox.window.BOOK?.stories;
+  if (!Array.isArray(stories) || !stories.length) throw new Error('content.js: không có truyện nào');
+  const seen = new Set();
+  stories.forEach((s, k) => {
+    if (!s?.id || !s.title || !Array.isArray(s.paras) || !s.paras.length || !s.proverb?.text) {
+      throw new Error('content.js: truyện thứ ' + (k + 1) + ' thiếu id, title, paras hoặc proverb.text');
+    }
+    if (seen.has(s.id)) throw new Error('content.js: trùng id ' + s.id);
+    seen.add(s.id);
+  });
+  if (!Array.isArray(sandbox.window.CHIEM_NGHIEM?.sections)) throw new Error('chiem-nghiem.js: thiếu sections');
+}
+checkSources();
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, { recursive: true });
