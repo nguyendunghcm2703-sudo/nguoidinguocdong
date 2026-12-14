@@ -574,3 +574,9 @@ html[data-novol="1"] .rvol { display: none; }
 
 .strip .bar { display: block; height: 4px; border-radius: 2px; background: var(--ln); overflow: hidden; }
 .strip .bar i { display: block; height: 100%; background: var(--ac); border-radius: 2px; transition: width .4s; }
+
+/* Thông báo phiên bản mới */
+.upd{position:fixed;z-index:1000;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:34rem;margin:0 auto;padding:1rem;border:1px solid var(--ln);border-radius:14px;background:var(--paper);color:var(--fg);box-shadow:0 12px 36px rgba(0,0,0,.22)}
+.upd-copy{display:grid;gap:.2rem;min-width:0}.upd-copy strong{font:600 1rem/1.35 var(--f-ui)}.upd-copy span{color:var(--mut);font:400 .88rem/1.45 var(--f-ui)}
+.upd-actions{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end;gap:.45rem}.upd-actions .btn{min-height:40px;padding:.55rem .8rem;white-space:nowrap}.upd-actions .btn.ghost{border:1px solid var(--ln);background:transparent;color:var(--fg)}
+@media(max-width:480px){.upd{align-items:stretch;flex-direction:column;gap:.8rem}.upd-actions{display:grid;grid-template-columns:1fr 1fr}}
