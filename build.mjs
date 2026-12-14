@@ -5,6 +5,7 @@
    node build.mjs --no-obfuscate */
 import fs from 'node:fs';
 import path from 'node:path';
+import { randomBytes } from 'node:crypto';
 
 const args = new Set(process.argv.slice(2));
 const plain = args.has('--plain');
@@ -30,10 +31,12 @@ fs.mkdirSync(audioDir, { recursive: true });
 fs.writeFileSync(path.join(audioDir, 'music-list.json'), JSON.stringify({ tracks }));
 console.log('Nhạc nền tìm thấy: ' + (tracks.length ? tracks.join(', ') : '(chưa có file nào trong public/audio)'));
 
-// Đổi tên cache của service worker để máy người đọc nhận bản mới sau mỗi lần deploy.
+// Đóng dấu riêng cho từng build để trình duyệt luôn nhận ra service worker mới.
 const swPath = path.join(OUT, 'sw.js');
-const stamp = Date.now().toString(36);
-fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace(/tkk-v\d+/, `tkk-${stamp}`));
+const stamp = Date.now().toString(36) + '-' + randomBytes(4).toString('hex');
+const swSource = fs.readFileSync(swPath, 'utf8');
+if (!swSource.includes("var VERSION = 'tkk-dev';")) throw new Error('Không tìm thấy dấu phiên bản trong public/sw.js');
+fs.writeFileSync(swPath, swSource.replace("var VERSION = 'tkk-dev';", "var VERSION = 'tkk-' + stamp + ';"));
 
 if (noObf) {
   console.log(plain ? 'build:plain xong, không làm rối -> dist/' : 'Bỏ qua bước làm rối (--no-obfuscate) -> dist/');
