@@ -110,6 +110,13 @@ function cleanSections(list) {
   return out;
 }
 
+function safeHttpUrl(v) {
+  try {
+    var u = new URL(String(v == null ? '' : v).trim());
+    if ((u.protocol !== 'http:' && u.protocol !== 'https:') || u.username || u.password) return '';
+    return u.href.slice(0, 500);
+  } catch (e) { return ''; }
+}
 function txt(v, max) { return String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, max); }
 function cleanStories(list) {
   if (!Array.isArray(list) || list.length < 1 || list.length > MAX_STORIES) return null;
@@ -131,7 +138,7 @@ function cleanStories(list) {
     var by = txt(pv.by, 200); if (by) o.proverb.by = by;
     o.task = txt(s.task, 600);
     if (o.kind && s.source && typeof s.source === 'object') {
-      var url = txt(s.source.url, 500), name = txt(s.source.name, 200), idea = txt(s.source.idea, 400);
+      var url = safeHttpUrl(s.source.url), name = txt(s.source.name, 200), idea = txt(s.source.idea, 400);
       if (/^https?:\/\/[^\s]+$/i.test(url) && name) { o.source = { name: name, url: url }; if (idea) o.source.idea = idea; }
     }
     if (o.kind && !o.source) delete o.kind;
@@ -159,10 +166,10 @@ export async function onRequest(context) {
     return json({ error: 'not-configured' }, 503);
   }
 
-  /* chặn gọi chéo trang với các thao tác ghi */
+  /* Mọi request thay đổi dữ liệu phải có Origin đúng host; thiếu Origin cũng bị từ chối. */
   if (method !== 'GET' && method !== 'HEAD') {
     var origin = req.headers.get('origin');
-    if (origin && origin !== url.origin) return json({ error: 'forbidden' }, 403);
+    if (!origin || origin !== url.origin) return json({ error: 'forbidden' }, 403);
   }
 
   if (path === 'login' && method === 'POST') {
