@@ -3,7 +3,7 @@
    kind: 'real' = chuyện có thật kể lại từ báo (cần source), kind: 'idea' = truyện sáng tác lấy ý từ một bài báo.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
-  "storyVersion": 13,
+  "storyVersion": 14,
   "stories": [
     {
       "id": "s01",
@@ -109,7 +109,7 @@ window.BOOK = {
     },
     {
       "id": "s05",
-      "title": "Người đàn ông trong bức ảnh",
+      "title": "Bức ảnh của thời gian",
       "paras": [
         "Tôi là anh cả trong nhà, phía sau là ba cô em gái. Bố từng nói nuôi bốn đứa con giống như xây một công trình không có bản vẽ hoàn chỉnh: vừa làm vừa phát sinh. Tôi là hạng mục khiến ông phải điều chỉnh nhiều nhất.",
         "Ba em gái đều có công việc ổn định, gia đình yên ấm. Còn tôi làm theo hợp đồng ở tỉnh khác, hết dự án này đến dự án khác. Mỗi lần về nhà, bố lại hỏi bao giờ mới ổn định. Tôi thường đáp rằng công việc vẫn tốt. Câu trả lời ấy ngắn gọn, tiết kiệm thời gian cho cả hai, dù chẳng giúp bố yên tâm hơn chút nào.",
