@@ -139,8 +139,8 @@ window.BOOK = {
       "id": "s06",
       "title": "Lời khen",
       "paras": [
-        "Ở công ty, Phong là kiểu đồng nghiệp mà ai cũng muốn có. Cậu chăm chỉ, đúng giờ, làm việc có trách nhiệm và luôn sẵn lòng giúp đỡ người khác. Việc khó không né, việc gấp không than. Đã nhận lời thì nhất định làm đến nơi đến chốn.",
-        "Tôi từng nghĩ Phong gần như chẳng có điểm gì đáng phàn nàn. Cậu còn có một ưu điểm hiếm thấy: rất thẳng thắn và công tâm. Ai làm tốt, cậu không tâng bốc. Ai làm chưa tốt, cậu góp ý ngay, chẳng vì thân quen mà nương tay.",
+        "Ở công ty, Phong nổi tiếng là người làm việc rất có trách nhiệm. Việc khó cứ giao cho Phong, việc gấp cũng có thể yên tâm nhờ cậu. Tài liệu gửi đến thường được trả lại khá nhanh, kèm theo những góp ý chi tiết đến mức đôi khi người nhận chỉ biết tự hỏi không hiểu cậu lấy đâu ra thời gian để soi kỹ đến vậy.",
+        "Tôi từng làm việc với Phong và phải công nhận cậu là người có năng lực. Cậu thẳng thắn, công tâm, không vì thân quen mà dễ dãi, cũng chẳng vì không hợp tính mà đánh giá thấp công sức của ai.",
         "Phong cũng tự hào về điều đó. Cậu cho rằng khen ngợi đôi khi chỉ khiến người ta vui nhất thời, còn góp ý mới giúp họ tiến bộ lâu dài.",
         "Một hôm, công ty tổ chức khảo sát ẩn danh để mọi người thoải mái chia sẻ ý kiến về môi trường làm việc. Phong khá hào hứng. Cậu tin rằng đây là dịp mọi người nói ra những điều tốt đẹp mà bình thường còn ngại bày tỏ.",
         "Thế nhưng, khi kết quả được tổng hợp, Phong bắt đầu thấy hơi khó hiểu.",
