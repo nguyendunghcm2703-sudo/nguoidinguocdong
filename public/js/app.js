@@ -67,6 +67,7 @@
   if (SKINS.indexOf(skin) < 0) skin = 'co';
   var i = 0, curStory = null, navPrev = null, navNext = null;
   var timers = [], deferred = null;
+  var waitingWorker = null, reloadAfterUpdate = false, swReloading = false;
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -854,6 +855,8 @@
     else if (a === 'shShare') shareCard();
     else if (a === 'shSave') saveCard();
     else if (a === 'shClose') document.getElementById('sheet').hidden = true;
+    else if (a === 'updateNow') { if (waitingWorker) { reloadAfterUpdate = true; b.disabled = true; b.textContent = 'Đang cập nhật…'; waitingWorker.postMessage({ type: 'SKIP_WAITING' }); } }
+    else if (a === 'updateLater') document.getElementById('upd').hidden = true;
     else if (a === 'reload') location.reload();
     else if (a === 'install' && deferred) {
       deferred.prompt();
@@ -924,16 +927,29 @@
     if (view === 'refl' && stage.querySelector('.refl-list')) showReflList(null, null, true);
   });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    var hadCtrl = !!navigator.serviceWorker.controller;
+    var updateBanner = document.getElementById('upd');
+    function showWaiting(worker) { if (!worker) return; waitingWorker = worker; updateBanner.hidden = false; }
+    function watchRegistration(reg) {
+      if (reg.waiting && navigator.serviceWorker.controller) showWaiting(reg.waiting);
+      reg.addEventListener('updatefound', function () {
+        var installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', function () {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) showWaiting(reg.waiting || installing);
+        });
+      });
+      function checkForUpdate() { if (document.visibilityState === 'visible') reg.update().catch(function () {}); }
+      window.setInterval(checkForUpdate, 5 * 60 * 1000);
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkForUpdate(); });
+      window.addEventListener('pageshow', function () { if (document.visibilityState === 'visible') checkForUpdate(); });
+      window.addEventListener('focus', checkForUpdate);
+      checkForUpdate();
+    }
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (hadCtrl) document.getElementById('upd').hidden = false;
+      if (reloadAfterUpdate && !swReloading) { swReloading = true; location.reload(); }
     });
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').then(function (reg) {
-        document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'visible') reg.update().catch(function () {});
-        });
-      }).catch(function () {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(watchRegistration).catch(function () {});
     });
   }
 })();
