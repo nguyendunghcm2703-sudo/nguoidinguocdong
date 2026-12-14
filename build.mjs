@@ -1,5 +1,5 @@
-/* Build: chép thư mục public/ sang dist/, đổi tên cache của service worker theo mỗi lần build,
-   rồi làm rối ở mức vừa các file logic (app.js, admin.js). File nội dung và sw.js để nguyên.
+/* Build: chép thư mục public/ sang dist/, đóng dấu phiên bản riêng vào service worker mỗi lần build,
+   rồi làm rối ở mức vừa các file logic (app.js, admin.js).
    node build.mjs            đầy đủ, có làm rối (Cloudflare chạy lệnh này)
    node build.mjs --plain    không làm rối, để thử trên máy (npm run dev)
    node build.mjs --no-obfuscate */
