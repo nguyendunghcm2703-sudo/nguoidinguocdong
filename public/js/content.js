@@ -143,7 +143,7 @@ window.BOOK = {
         "Tôi từng làm việc với Phong và phải công nhận cậu là người có năng lực. Cậu thẳng thắn, công tâm, không vì thân quen mà dễ dãi, cũng chẳng vì không hợp tính mà đánh giá thấp công sức của ai.",
         "Phong cũng tự hào về điều đó. Cậu cho rằng khen ngợi đôi khi chỉ khiến người ta vui nhất thời, còn góp ý mới giúp họ tiến bộ lâu dài.",
         "Một hôm, công ty tổ chức một hoạt động khá thú vị. Mỗi người được viết vài dòng góp ý cho đồng nghiệp, không cần ghi tên. Những lời nhắn ấy được gửi riêng đến từng người, nên chẳng ai biết ai đã viết cho mình.",
-        "Phong rất hào hứng. Cậu nghĩ đây là dịp để mọi người thoải mái nói ra những điều bình thường ngại chia sẻ.",
+        "Phong khá háo hức chờ xem mọi người viết gì về mình. Cậu đoán chắc cũng có vài lời khen về sự nhiệt tình, trách nhiệm và tính cẩn thận vốn đã thành thương hiệu của mình. Chỉ nghĩ đến đó thôi, Phong đã thấy hoạt động này khá đáng mong đợi.",
         "Khi mở những lời nhắn gửi đến mình, Phong đọc dòng đầu tiên rồi hơi khựng lại:",
         "“Làm tốt thì chẳng bao giờ được nghe khen. Làm sai một dấu phẩy thì nhận được nguyên một bài văn nghị luận.”",
         "Người khác nhắn: “Mỗi lần gửi tài liệu cho anh Phong, tôi có cảm giác đang nộp bài thi đại học.”",
