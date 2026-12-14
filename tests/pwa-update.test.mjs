@@ -56,6 +56,9 @@ test('service worker waits for explicit SKIP_WAITING and keeps its offline shell
   assert.equal(skipped, 0, 'install must not activate itself');
   assert.ok(added.some((key) => key.includes('/js/app.js?__tkk_shell=')), 'JS shell is pre-cached with an isolated key');
   assert.ok(added.some((key) => key.includes('/css/style.css?__tkk_shell=')), 'CSS shell is pre-cached with an isolated key');
+  const versionCache = stores.get('tkk-dev');
+  assert.equal(await versionCache.match(new Request('https://app.test/js/app.js')), undefined, 'active worker cache keys cannot see the waiting shell');
+  assert.ok(await versionCache.match(new Request('https://app.test/js/app.js?__tkk_shell=tkk-dev')));
 
   listeners.message({ data: { type: 'SKIP_WAITING' } });
   assert.equal(skipped, 1, 'only the explicit message activates the waiting worker');
