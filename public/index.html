@@ -107,7 +107,10 @@
     <p class="sheet-hint">Trên điện thoại, bạn cũng có thể nhấn giữ vào ảnh để lưu.</p>
   </div>
 </div>
-<div class="upd" id="upd" hidden role="status"><span>Có bản mới của sách.</span><button class="btn" data-act="reload">Bấm để tải lại</button></div>
+<section class="upd" id="upd" hidden role="status" aria-live="polite" aria-label="Cập nhật phiên bản">
+  <div class="upd-copy"><strong>Đã có phiên bản mới</strong><span>Một phiên bản mới đã sẵn sàng.</span></div>
+  <div class="upd-actions"><button class="btn" type="button" data-act="updateNow">Cập nhật ngay</button><button class="btn ghost" type="button" data-act="updateLater">Để sau</button></div>
+</section>
 <p class="note" id="note" role="status" aria-live="polite"></p>
 
 <script>
