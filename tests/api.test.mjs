@@ -5,7 +5,14 @@ import worker from '../worker.js';
 import { fakeKV } from './fake-kv.mjs';
 
 const env = { STORE: fakeKV(), ADMIN_PASSWORD: 'mat-khau-thu', ASSETS: { fetch: async () => new Response('tinh') } };
-const call = (p, o = {}) => onRequest({ request: new Request('https://x.test/api/' + p, o), env });
+const call = (p, o = {}) => {
+  const { omitOrigin, ...init } = o;
+  const headers = new Headers(init.headers || {});
+  if (!omitOrigin && !['GET', 'HEAD'].includes(String(init.method || 'GET').toUpperCase()) && !headers.has('origin')) {
+    headers.set('origin', 'https://x.test');
+  }
+  return onRequest({ request: new Request('https://x.test/api/' + p, { ...init, headers }), env });
+};
 let cookie = '';
 
 test('thiếu cấu hình thì 503', async () => {
@@ -26,7 +33,9 @@ test('cookie giả bị từ chối, cookie thật được nhận', async () =>
 test('ghi cần đăng nhập và đúng origin', async () => {
   assert.equal((await call('audio/s01', { method: 'PUT', headers: { 'content-type': 'audio/webm' }, body: new Uint8Array([1]) })).status, 401);
   assert.equal((await call('audio/s01', { method: 'PUT', headers: { cookie, origin: 'https://evil.test', 'content-type': 'audio/webm' }, body: new Uint8Array([1]) })).status, 403);
+  assert.equal((await call('audio/s01', { method: 'PUT', omitOrigin: true, headers: { cookie, 'content-type': 'audio/webm' }, body: new Uint8Array([1]) })).status, 403);
   assert.equal((await call('audio/s02', { method: 'PUT', headers: { cookie, 'content-type': 'text/html' }, body: 'x' })).status, 415);
+  assert.equal((await call('settings', { method: 'PUT', omitOrigin: true, headers: { cookie }, body: JSON.stringify({ settings: { volume: 20 } }) })).status, 403);
 });
 test('thu âm: lưu, liệt kê, đọc, tua, xóa', async () => {
   const put = await call('audio/s01', { method: 'PUT', headers: { cookie, 'content-type': 'audio/webm;codecs=opus' }, body: new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) });
@@ -58,6 +67,13 @@ test('truyện: chưa sửa thì null, lưu và làm sạch, từ chối dữ li
   assert.equal((await call('stories', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ version: 9, stories: [st] }) })).status, 200);
   const got = (await (await call('stories?fresh=1')).json()).stories[0];
   assert.equal(got.title, 'Truyện bmới/b'); assert.equal(got.paras.length, 1); assert.equal(got.source.url, 'https://bao.test/x');
+  const hostile = { ...st, source: { name: 'Nguồn " onclick="alert(1)', url: 'https://bao.test/" onmouseover="alert(1)' } };
+  assert.equal((await bad(hostile)).status, 200);
+  const normalized = (await (await call('stories?fresh=1')).json()).stories[0].source.url;
+  assert.equal(normalized, 'https://bao.test/%22%20onmouseover=%22alert(1)');
+  const credentialUrl = await bad({ ...st, source: { name: 'Nguồn', url: 'https://user:pass@bao.test/x' } });
+  assert.equal((await (await call('stories?fresh=1')).json()).stories[0].source.url, 'https://bao.test/%22%20onmouseover=%22alert(1)');
+
   const bad = (x) => call('stories', { method: 'PUT', headers: { cookie }, body: JSON.stringify({ version: 9, stories: [x] }) });
   assert.equal((await bad({ ...st, id: 'Sai Id' })).status, 400);
   assert.equal((await bad({ ...st, proverb: {} })).status, 400);
