@@ -181,6 +181,6 @@ window.BOOK = {
         "by": "Từng Khoảnh Khắc"
       },
       "task": "Hôm nay, hãy nói với một người một điều cụ thể mà bạn thật sự ghi nhận ở họ. Đừng chỉ nghĩ trong đầu; đôi khi người khác cần được nghe điều ấy."
-    }    }
+    }
   ]
 };
