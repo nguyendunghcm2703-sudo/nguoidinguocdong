@@ -82,10 +82,16 @@
     return (s.title || 'r' + k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
   function origin(s) {
-    if (!s.source) return '';
-    var a = '<a href="' + s.source.url + '" target="_blank" rel="noopener noreferrer">' + s.source.name + '</a>';
+    if (!s.source || !s.source.url) return '';
+    var u;
+    try {
+      u = new URL(s.source.url, location.href);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      if (u.username || u.password) return '';
+    } catch (e) { return ''; }
+    var a = '<a href="' + esc(u.href) + '" target="_blank" rel="noopener noreferrer">' + esc(s.source.name || 'Nguồn tham khảo') + '</a>';
     if (s.kind === 'real') return '<p class="origin">Dựa trên câu chuyện có thật, kể lại bằng lời của sách và không nêu tên người. Nguồn: ' + a + '.</p>';
-    return '<p class="origin">Truyện sáng tác, lấy ý từ bài viết: ' + a + '. ' + (s.source.idea || '') + '</p>';
+    return '<p class="origin">Truyện sáng tác, lấy ý từ bài viết: ' + a + '. ' + esc(s.source.idea || '') + '</p>';
   }
 
   var nt;
