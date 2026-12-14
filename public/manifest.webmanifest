@@ -1,7 +1,7 @@
 {
   "name": "Từng Khoảnh Khắc",
   "short_name": "Khoảnh Khắc",
-  "description": "Sách điện tử gồm 20 câu chuyện nhỏ và những phương ngôn tiếp thêm sức, đọc theo một ngày từ bình minh đến đêm.",
+  "description": "Sách điện tử gồm những câu chuyện nhỏ và những phương ngôn tiếp thêm sức, đọc theo một ngày từ bình minh đến đêm.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

@@ -334,11 +334,11 @@
     return '<article class="page cover">' +
       '<p class="kick">Lời động viên cho từng ngày</p>' +
       '<h1 class="h-story">Từng <em>Khoảnh Khắc</em></h1>' +
-      '<blockquote class="epi hand"><p data-pen>Cuộc đời có lẽ không cần chúng ta phải hiểu hết mọi người, cũng không cần mọi người phải hiểu mình.</p><p data-pen>Điều quan trọng là hiểu đủ để không làm tổn thương người khác, tỉnh táo đủ để không đánh mất chính mình và khiêm nhường đủ để biết rằng mình vẫn còn nhiều điều phải học.</p></blockquote>' +
       '<div class="btns"><button class="btn" data-act="open">Mở sách</button>' +
       (resume ? '<button class="btn ghost" data-act="resume">Đọc tiếp trang ' + (last + 1) + '</button>' : '') +
       '<button class="btn ghost" data-act="bookListen">' + ICO.speak + '<span data-bl>Nghe cả sách</span></button>' +
       '<button class="btn ghost" data-act="install" ' + (deferred ? '' : 'hidden') + '>Cài lên màn hình</button></div>' +
+      '<blockquote class="epi hand"><p data-pen>Cuộc đời có lẽ không cần chúng ta phải hiểu hết mọi người, cũng không cần mọi người phải hiểu mình.</p><p data-pen>Điều quan trọng là hiểu đủ để không làm tổn thương người khác, tỉnh táo đủ để không đánh mất chính mình và khiêm nhường đủ để biết rằng mình vẫn còn nhiều điều phải học.</p></blockquote>' +
       '<div class="cover-foot"><p class="foot">' + S.length + ' truyện · đọc được khi không có mạng' + (installHint() ? ' · ' + installHint() : '') + '</p>' +
       '<div class="seal" aria-hidden="true"><span>Từng</span><span>Khoảnh</span><span>Khắc</span></div></div>' +
       '</article>';
@@ -407,7 +407,8 @@
       '<section><h2 class="h2">Đã ghi tâm</h2>' + savedHtml(true) + '</section>' +
       '<p class="care">Hôm nào thấy mệt, cứ làm chậm lại một chút. Nhắn cho một người bạn hay gọi về nhà cũng là một việc đáng làm.</p>' +
       '<div class="btns"><button class="btn" data-act="refl">Đọc những điều chiêm nghiệm</button><button class="btn ghost" data-act="goto" data-n="' + FIRST + '">Đọc lại từ đầu</button></div>' +
-      '<p class="src">Các câu trích từ kinh điển (Phật giáo, Nho gia, Lão Tử, khắc kỷ) được diễn đạt lại bằng tiếng Việt hiện đại, ghi “(ý)” khi không phải bản dịch từng chữ. Truyện có nhãn “Chuyện có thật” được kể lại từ báo chí bằng lời của sách, kèm nguồn ở cuối truyện; các truyện còn lại là sáng tác.</p>' +
+      '<p class="src">Các câu trích từ kinh điển (Phật giáo, Nho gia, Lão Tử, khắc kỷ) được diễn đạt lại bằng tiếng Việt hiện đại, ghi “(ý)” khi không phải bản dịch từng chữ.' +
+      (S.some(function (s) { return s.kind === 'real'; }) ? ' Truyện có nhãn “Chuyện có thật” được kể lại từ báo chí bằng lời của sách, kèm nguồn ở cuối truyện; các truyện còn lại là sáng tác.' : '') + '</p>' +
       '</article>';
   }
 
@@ -618,6 +619,11 @@
       el.querySelector('.ltime').textContent = t;
       el.querySelector('.lt').textContent = !has ? 'Chưa có bản thu' : (on ? 'Đang nghe' : (me && aud.currentTime > 0 ? 'Tạm dừng' : 'Nghe bài này'));
     });
+    /* chưa có bản thu thì không bày nút nghe */
+    var anyStory = S.some(function (s) { return !!AUD[s.id]; });
+    var anyRefl = R.some(function (s, k) { return !!AUD['r-' + rid(s, k)]; });
+    [].forEach.call(stage.querySelectorAll('[data-act="bookListen"]'), function (b) { b.hidden = !anyStory; });
+    [].forEach.call(stage.querySelectorAll('.refl-all'), function (b) { b.hidden = !anyRefl; });
     [].forEach.call(document.querySelectorAll('[data-bl]'), function (b) { b.textContent = play.book ? 'Dừng nghe' : (b.getAttribute('data-lab') || 'Nghe cả sách'); });
   }
   aud.addEventListener('timeupdate', syncListen);
