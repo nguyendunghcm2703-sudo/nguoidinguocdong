@@ -600,3 +600,30 @@ html[data-novol="1"] .rvol { display: none; }
 
 /* tên chủ đề trong mục lục */
 .topic { margin: 0 0 .25rem; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ac); }
+
+/* máy tính: tranh cao theo cửa sổ, nút thẳng lề chữ */
+@media (min-width: 1000px) {
+  .hero { height: clamp(230px, 38vh, 440px); }
+  body.reading .hero { height: clamp(130px, 20vh, 240px); }
+  .page > .btns { max-width: 41rem; margin-left: auto; margin-right: auto; width: 100%; }
+}
+
+/* mục Chiêm nghiệm: gọn phần mở đầu để thấy danh sách */
+@media (max-width: 999px) {
+  .page.refl-home { gap: .8rem; }
+  :root .page.refl-home .h-story { font-size: 1.6rem; }
+  .page.refl-home > .lead { margin: 0; font-size: 1rem; }
+}
+
+/* điện thoại xoay ngang: nhường chỗ cho chữ */
+@media (orientation: landscape) and (max-height: 520px) {
+  body .hero, body.reading .hero, body:not(.reading) .hero { height: 56px; }
+  body .hero-kick { display: none; }
+  .menu { position: relative; }
+  .mtab { min-height: 40px; }
+  .nav { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px)); margin-top: 6px; }
+  .nbtn { padding: .4rem .8rem; }
+  .strip { margin: 8px 0; }
+  .page { padding-top: 1rem; gap: .9rem; }
+  :root .page .h-story { font-size: 1.6rem; }
+}

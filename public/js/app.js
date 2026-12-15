@@ -519,10 +519,11 @@
   var reflTab = 'common';
   function commonHtml() {
     var c = X.closing, sp = X.spirit || [];
-    return '<p class="lead">Đọc chậm, từng điều một. Điều nào chạm vào bạn, hãy ghi tâm.</p>' +
-      '<ol class="toc-list refl-list">' + R.map(function (s, k) {
+    /* danh sách đứng trước lời dặn, để mở ra là thấy ngay điều để chọn */
+    return '<ol class="toc-list refl-list">' + R.map(function (s, k) {
         return '<li><button data-act="reflOpen" data-k="' + k + '"><em>' + esc(s.title) + '</em><span class="tk">' + (isSaved('r:' + rid(s, k)) ? ICO.heart : '') + '</span></button></li>';
       }).join('') + '</ol>' +
+      '<p class="lead">Đọc chậm, từng điều một. Điều nào chạm vào bạn, hãy ghi tâm.</p>' +
       (c ? '<figure class="proverb"><figcaption>' + esc(c.label) + '</figcaption><blockquote class="hand" data-pen>' + esc(c.text) + '</blockquote><p class="by">' + esc(c.by) + '</p>' +
         '<button class="chip pen-btn" data-act="rewrite">' + ICO.pen + '<span>Viết lại</span></button></figure>' : '') +
       (sp.length ? '<ul class="spirit">' + sp.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '');
@@ -543,7 +544,7 @@
   function showReflList(dir, tab, keep) {
     curStory = null; view = 'refl';
     if (tab) reflTab = tab;
-    var html = '<article class="page refl">' +
+    var html = '<article class="page refl refl-home">' +
       '<p class="kick">Chiêm nghiệm</p>' +
       '<h1 class="h-story">Những điều chiêm nghiệm về cuộc đời</h1>' +
       '<p class="lead">Khi ta nhận ra những điều mình từng ngộ nhận</p>' +
