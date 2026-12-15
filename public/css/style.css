@@ -597,3 +597,6 @@ html[data-novol="1"] .rvol { display: none; }
 .kept summary::after { content: "›"; margin-left: auto; color: var(--mut); font-size: 1.4rem; }
 .kept[open] summary::after { transform: rotate(90deg); }
 .kept > .empty, .kept > .saved-list { margin: 0 0 1rem; }
+
+/* tên chủ đề trong mục lục */
+.topic { margin: 0 0 .25rem; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ac); }
