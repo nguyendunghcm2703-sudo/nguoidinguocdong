@@ -588,3 +588,12 @@ html[data-novol="1"] .rvol { display: none; }
 .upd-copy{display:grid;gap:.2rem;min-width:0}.upd-copy strong{font:600 1rem/1.35 var(--f-ui)}.upd-copy span{color:var(--mut);font:400 .88rem/1.45 var(--f-ui)}
 .upd-actions{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end;gap:.45rem}.upd-actions .btn{min-height:40px;padding:.55rem .8rem;white-space:nowrap}.upd-actions .btn.ghost{border:1px solid var(--ln);background:transparent;color:var(--fg)}
 @media(max-width:480px){.upd{align-items:stretch;flex-direction:column;gap:.8rem}.upd-actions{display:grid;grid-template-columns:1fr 1fr}}
+
+/* "Đã ghi tâm" trong mục lục */
+.kept { border: 1px solid var(--ln); border-radius: 10px; padding: 0 1rem; }
+.kept summary { display: flex; align-items: center; gap: .6rem; min-height: 48px; cursor: pointer; list-style: none; font-weight: 600; }
+.kept summary::-webkit-details-marker { display: none; }
+.kept summary .ic { width: 18px; height: 18px; color: var(--ac); }
+.kept summary::after { content: "›"; margin-left: auto; color: var(--mut); font-size: 1.4rem; }
+.kept[open] summary::after { transform: rotate(90deg); }
+.kept > .empty, .kept > .saved-list { margin: 0 0 1rem; }

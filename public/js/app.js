@@ -329,13 +329,14 @@
   }
 
   function cover() {
-    var last = parseInt(get('tkk-page') || '0', 10);
-    var resume = last >= FIRST && last <= LAST;
+    /* tkk-last chỉ đổi khi mở truyện, nên vẽ bìa không ghi đè mất */
+    var last = parseInt(get('tkk-last'), 10);
+    var resume = last >= FIRST && last < LAST && !!S[last - FIRST];
     return '<article class="page cover">' +
       '<p class="kick">Lời động viên cho từng ngày</p>' +
       '<h1 class="h-story">Từng <em>Khoảnh Khắc</em></h1>' +
       '<div class="btns"><button class="btn" data-act="open">Mở sách</button>' +
-      (resume ? '<button class="btn ghost" data-act="resume">Đọc tiếp trang ' + (last + 1) + '</button>' : '') +
+      (resume ? '<button class="btn ghost" data-act="resume">Đọc tiếp “' + S[last - FIRST].title + '”</button>' : '') +
       '<button class="btn ghost" data-act="bookListen">' + ICO.speak + '<span data-bl>Nghe cả sách</span></button>' +
       '<button class="btn ghost" data-act="install" ' + (deferred ? '' : 'hidden') + '>Cài lên màn hình</button></div>' +
       '<blockquote class="epi hand"><p data-pen>Cuộc đời có lẽ không cần chúng ta phải hiểu hết mọi người, cũng không cần mọi người phải hiểu mình.</p><p data-pen>Điều quan trọng là hiểu đủ để không làm tổn thương người khác, tỉnh táo đủ để không đánh mất chính mình và khiêm nhường đủ để biết rằng mình vẫn còn nhiều điều phải học.</p></blockquote>' +
@@ -360,7 +361,7 @@
         '<span class="tk">' + (isSaved('s:' + st.id) ? ICO.heart : '') + '</span></button></li>';
     }).join('') + '</ol></section>';
     var resume = (lr >= FIRST && lr < LAST && S[lr - FIRST])
-      ? '<button class="now" data-act="goto" data-n="' + lr + '"><span class="now-t">Đọc tiếp</span><span class="now-n">“' + S[lr - FIRST].title + '”</span></button>' : '';
+      ? '<button class="now" data-act="resume"><span class="now-t">Đọc tiếp</span><span class="now-n">“' + S[lr - FIRST].title + '”</span></button>' : '';
     return '<article class="page toc">' +
       '<p class="kick">Mục lục</p>' +
       '<h1 class="h-story">Các câu chuyện</h1>' +
@@ -374,6 +375,7 @@
         '<em>Những điều chiêm nghiệm về cuộc đời</em><small>' + R.length + ' điều chung, và chỗ để bạn tự viết</small></button>' +
       '</div>' +
       resume +
+      '<details class="kept"><summary>' + ICO.heart + '<span>Đã ghi tâm</span></summary>' + savedHtml(false) + '</details>' +
       list + penPrefHtml() + '</article>';
   }
 
@@ -467,6 +469,29 @@
       penKey: i === 0 ? 'cover' : (i === LAST ? 'end' : (s ? s.id : null)),
       penAlways: i === 0
     });
+  }
+
+  /* ---------- nhớ chỗ đang đọc trong truyện ---------- */
+  var posTimer = 0;
+  function savePos() {
+    posTimer = 0;
+    if (view !== 'book' || !curStory) return;
+    var past = Math.max(0, Math.round(-stage.getBoundingClientRect().top));
+    put('tkk-pos', JSON.stringify({ id: curStory.id, y: past }));
+  }
+  window.addEventListener('scroll', function () { if (!posTimer) posTimer = setTimeout(savePos, 200); }, { passive: true });
+  window.addEventListener('pagehide', savePos);
+
+  /* mở lại truyện đang đọc, đúng đoạn đã dừng */
+  function openWhereLeft(n, dir) {
+    var pos = null, st = S[n - FIRST];
+    try { pos = JSON.parse(get('tkk-pos') || 'null'); } catch (e) {}
+    var hero = document.querySelector('.hero');
+    if (hero) hero.style.transition = 'none';
+    view = 'book';
+    go(n, dir);
+    if (pos && st && pos.id === st.id && pos.y > 0) window.scrollTo(0, window.scrollY + stage.getBoundingClientRect().top + pos.y);
+    if (hero) setTimeout(function () { hero.style.transition = ''; }, 50);
   }
 
   /* ---------- khu Chiêm nghiệm: Chung (admin thêm) và Của bạn (tự viết) ---------- */
@@ -769,7 +794,8 @@
       while (lines.length > 6 && size > 56);
       var lh = (size + 4) * 1.25, y = 340;
       lines.forEach(function (l, k) { x.fillText(l, 90, y + k * lh); });
-      if (s.proverb.by) {
+      /* tên sách đã in ở chân thẻ, không lặp lại */
+      if (s.proverb.by && s.proverb.by !== 'Từng Khoảnh Khắc') {
         x.fillStyle = p[2]; x.font = '400 34px "Be Vietnam Pro", sans-serif';
         x.fillText(s.proverb.by, 90, y + lines.length * lh + 40);
       }
@@ -815,14 +841,14 @@
     if (!b) return;
     var a = b.getAttribute('data-act');
     if (a === 'open') go(1);
-    else if (a === 'resume') go(parseInt(get('tkk-page') || '1', 10) || 1);
+    else if (a === 'resume') openWhereLeft(parseInt(get('tkk-last'), 10) || 1);
     else if (a === 'goto') { view = 'book'; go(parseInt(b.getAttribute('data-n'), 10)); }
     else if (a === 'next') { if (navNext) navNext(); }
     else if (a === 'prev') { if (navPrev) navPrev(); }
     else if (a === 'toc') { view = 'book'; go(1); }
     else if (a === 'home') { stopPlay(); view = 'book'; go(0, 'prev'); }
     else if (a === 'refl' || a === 'menuRefl') showReflList('next');
-    else if (a === 'menuRead') { view = 'book'; go(i, 'prev'); }
+    else if (a === 'menuRead') { if (i >= FIRST && i < LAST) openWhereLeft(i, 'prev'); else { view = 'book'; go(i, 'prev'); } }
     else if (a === 'reflTab') showReflList(null, b.getAttribute('data-tab'), true);
     else if (a === 'reflOpen') showRefl(parseInt(b.getAttribute('data-k'), 10));
     else if (a === 'tamAdd') tamAdd();
