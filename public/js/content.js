@@ -7,6 +7,7 @@ window.BOOK = {
   "stories": [
     {
       "id": "s01",
+      "topic": "Hiểu để thương",
       "title": "Hẹn ngày mai",
       "paras": [
         "Bố tôi có một nghề phụ: hẹn ngày mai. Vòi nước rỉ, mai sửa. Bóng đèn chập chờn, cuối tuần thay. Cánh cửa kêu cót két, để hôm nào rảnh bố tra dầu. Nhưng nếu khách gọi sửa chiếc quạt, ông có thể bỏ dở bữa cơm để đi ngay.",
@@ -47,6 +48,7 @@ window.BOOK = {
     },
     {
       "id": "s02",
+      "topic": "Hạnh phúc quanh đây",
       "title": "Người khách chỉ mua một chiếc đinh",
       "paras": [
         "Chiều nào ông Tư cũng ghé cửa hàng kim khí ở đầu hẻm. Hôm thì một chiếc đinh, hôm thì miếng giấy nhám, có hôm chỉ mua một con ốc vít. Cửa hàng bán đủ thứ, nhưng ông khách lớn tuổi luôn ra về với đúng một món.",
@@ -66,6 +68,7 @@ window.BOOK = {
     },
     {
       "id": "s03",
+      "topic": "Hạnh phúc quanh đây",
       "title": "Người luôn trả lại tiền thừa",
       "paras": [
         "Cô Hạnh bán cơm ở đầu phố và có một nguyên tắc hơi lạ: tiền thừa dù chỉ một nghìn cũng phải trả đủ. Khách đưa thiếu, cô nhắc. Khách đưa dư, cô gọi lại. Có người bảo cô tính kỹ quá, cô chỉ cười rằng tiền của ai thì trả người đó.",
@@ -85,6 +88,7 @@ window.BOOK = {
     },
     {
       "id": "s04",
+      "topic": "Ngộ",
       "title": "Một ô chưa đánh dấu",
       "paras": [
         "Ở công ty, mọi người thường đùa rằng giao việc cho tôi giống như điền hồ sơ xin cấp phép: thiếu một mục là có thể phải làm lại từ đầu. Tôi không thấy câu đó có gì quá đáng. Công việc vốn cần rõ ràng. Ai phụ trách, hạn chót lúc nào, kết quả phải đạt đến đâu, định dạng ra sao… càng cụ thể càng tốt.",
@@ -109,6 +113,7 @@ window.BOOK = {
     },
     {
       "id": "s05",
+      "topic": "Hiểu để thương",
       "title": "Bức ảnh của thời gian",
       "paras": [
         "Tôi là anh cả trong nhà, phía sau là ba cô em gái. Bố từng nói nuôi bốn đứa con giống như xây một công trình không có bản vẽ hoàn chỉnh: vừa làm vừa phát sinh. Tôi là hạng mục khiến ông phải điều chỉnh nhiều nhất.",
@@ -140,6 +145,7 @@ window.BOOK = {
     },
     {
       "id": "s06",
+      "topic": "Ngộ",
       "title": "Một lời khen để trong bụng",
       "paras": [
         "Hôm đó, trong lúc ngồi uống cà phê với Quân, cậu ấy hỏi tôi có bí quyết gì để làm việc với mọi người mà không mất lòng ai không.",

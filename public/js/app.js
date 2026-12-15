@@ -3,6 +3,17 @@
 
   var B = window.BOOK;
   var STORY_VERSION = Number(B.storyVersion) || 1;
+
+  /* Chủ đề theo thứ tự đọc. Truyện từ trang admin không ghi chủ đề thì lấy theo id gốc. */
+  var TOPICS = ['Hạnh phúc quanh đây', 'Hiểu để thương', 'Ngộ'], OTHER = 'Truyện khác', TOPIC_OF = {};
+  (B.stories || []).forEach(function (s) { if (s.topic) TOPIC_OF[s.id] = s.topic; });
+  function topicOf(s) { var t = s.topic || TOPIC_OF[s.id]; return TOPICS.indexOf(t) < 0 ? OTHER : t; }
+  function rank(s) { var k = TOPICS.indexOf(topicOf(s)); return k < 0 ? TOPICS.length : k; }
+  function arrange(l) {
+    return l.map(function (s, k) { return [s, k]; })
+      .sort(function (a, b) { return rank(a[0]) - rank(b[0]) || a[1] - b[1]; })
+      .map(function (x) { return x[0]; });
+  }
   /* Chỉ dùng bản cache/ máy chủ cùng phiên bản; dữ liệu cũ không được ghi đè tuyển tập mới. */
   function goodStories(l) {
     return Array.isArray(l) && l.length > 0 && l.every(function (s) {
@@ -14,7 +25,7 @@
     if (cs && cs.version === STORY_VERSION && goodStories(cs.stories)) B.stories = cs.stories;
     else if (cs) localStorage.removeItem('tkk-stories');
   } catch (e) {}
-  var S = B.stories;
+  var S = arrange(B.stories);
   var X = window.CHIEM_NGHIEM || { sections: [] };
   var RBASE = X.sections || [], R = RBASE.slice();
   /* điều lưu trên máy chủ: cùng id (hoặc cùng tiêu đề) với một mục có sẵn thì thay đúng mục đó, còn lại thì thêm vào cuối */
@@ -330,8 +341,8 @@
 
   function cover() {
     /* tkk-last chỉ đổi khi mở truyện, nên vẽ bìa không ghi đè mất */
-    var last = parseInt(get('tkk-last'), 10);
-    var resume = last >= FIRST && last < LAST && !!S[last - FIRST];
+    var last = lastPage();
+    var resume = last >= FIRST;
     return '<article class="page cover">' +
       '<p class="kick">Lời động viên cho từng ngày</p>' +
       '<h1 class="h-story">Từng <em>Khoảnh Khắc</em></h1>' +
@@ -355,12 +366,16 @@
   }
 
   function toc() {
-    var d = S[dayPick()], lr = parseInt(get('tkk-last'), 10);
-    var list = '<section class="toc-part"><ol class="toc-list">' + S.map(function (st, n) {
-      return '<li><button data-act="goto" data-n="' + (n + FIRST) + '"><em>' + st.title + '</em>' +
-        '<span class="tk">' + (isSaved('s:' + st.id) ? ICO.heart : '') + '</span></button></li>';
-    }).join('') + '</ol></section>';
-    var resume = (lr >= FIRST && lr < LAST && S[lr - FIRST])
+    var d = S[dayPick()], lr = lastPage();
+    var list = TOPICS.concat(OTHER).map(function (t) {
+      var items = S.map(function (st, n) {
+        if (topicOf(st) !== t) return '';
+        return '<li><button data-act="goto" data-n="' + (n + FIRST) + '"><em>' + st.title + '</em>' +
+          '<span class="tk">' + (isSaved('s:' + st.id) ? ICO.heart : '') + '</span></button></li>';
+      }).join('');
+      return items ? '<section class="toc-part"><h2 class="topic">' + t + '</h2><ol class="toc-list">' + items + '</ol></section>' : '';
+    }).join('');
+    var resume = (lr >= FIRST)
       ? '<button class="now" data-act="resume"><span class="now-t">Đọc tiếp</span><span class="now-n">“' + S[lr - FIRST].title + '”</span></button>' : '';
     return '<article class="page toc">' +
       '<p class="kick">Mục lục</p>' +
@@ -382,7 +397,7 @@
   function story(s) {
     var on = isSaved('s:' + s.id), num = S.indexOf(s) + 1;
     return '<article class="page story">' +
-      '<p class="kick">Truyện ' + num + ' / ' + S.length + (s.kind === 'real' ? ' · Chuyện có thật' : '') + '</p>' +
+      '<p class="kick">' + (topicOf(s) === OTHER ? '' : topicOf(s) + ' · ') + 'Truyện ' + num + ' / ' + S.length + (s.kind === 'real' ? ' · Chuyện có thật' : '') + '</p>' +
       '<h1 class="h-story">' + s.title + '</h1>' +
       listenBar(s.id) +
       '<div class="prose">' + s.paras.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' +
@@ -457,7 +472,7 @@
     n = Math.max(0, Math.min(LAST, n));
     dir = dir || (n >= i ? 'next' : 'prev');
     i = n; view = 'book'; put('tkk-page', String(i));
-    if (n >= FIRST && n < LAST) put('tkk-last', String(n));
+    if (n >= FIRST && n < LAST) put('tkk-last-id', S[n - FIRST].id);
     var s = (i >= FIRST && i < LAST) ? S[i - FIRST] : null;
     curStory = s;
     mount(pageHtml(i), {
@@ -472,6 +487,12 @@
   }
 
   /* ---------- nhớ chỗ đang đọc trong truyện ---------- */
+  function lastPage() {
+    var id = get('tkk-last-id');
+    if (!id) { try { id = JSON.parse(get('tkk-pos') || 'null').id; } catch (e) {} }
+    for (var k = 0; k < S.length; k++) if (S[k].id === id) return k + FIRST;
+    return -1;
+  }
   var posTimer = 0;
   function savePos() {
     posTimer = 0;
@@ -841,7 +862,7 @@
     if (!b) return;
     var a = b.getAttribute('data-act');
     if (a === 'open') go(1);
-    else if (a === 'resume') openWhereLeft(parseInt(get('tkk-last'), 10) || 1);
+    else if (a === 'resume') openWhereLeft(lastPage());
     else if (a === 'goto') { view = 'book'; go(parseInt(b.getAttribute('data-n'), 10)); }
     else if (a === 'next') { if (navNext) navNext(); }
     else if (a === 'prev') { if (navPrev) navPrev(); }
@@ -944,6 +965,7 @@
       });
       S.forEach(function (x) { if (!seenStoryIds[x.id]) next.push(x); });
     }
+    next = arrange(next);
     if (JSON.stringify(next) === JSON.stringify(S)) return;
     put('tkk-stories', JSON.stringify({ version: STORY_VERSION, stories: next }));
     /* đang đọc dở thì để bản mới cho lần mở sau, kẻo trang đang đọc bị lệch */
