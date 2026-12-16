@@ -953,10 +953,10 @@
   loadJson('api/stories', function (d) {
     if (!d || !goodStories(d.stories)) return;
     var remoteVersion = Number(d.version);
-    if (remoteVersion !== STORY_VERSION && remoteVersion !== STORY_VERSION - 1) return;
+    if (!remoteVersion || remoteVersion > STORY_VERSION) return;
     var next = d.stories.slice();
-    /* Chuyển v6 -> v7: thay nội dung truyện theo ID, giữ truyện bổ sung do admin tạo. */
-    if (remoteVersion === STORY_VERSION - 1) {
+    /* Nâng dữ liệu KV cũ lên phiên bản hiện tại: cập nhật truyện gốc theo ID, giữ truyện admin bổ sung. */
+    if (remoteVersion < STORY_VERSION) {
       var revisedById = {};
       S.forEach(function (x) { revisedById[x.id] = x; });
       var seenStoryIds = {};
