@@ -529,7 +529,7 @@
     var paras = $('stText').value.split(/\n\s*\n/).map(function (p) { return p.replace(/\s*\n\s*/g, ' ').trim(); }).filter(Boolean);
     if (!title || !paras.length || !prov) { note('Cần có tiêu đề, nội dung và phương ngôn'); return; }
     if (!lenInfo($('stText'), $('stCount'))) { note('Nội dung quá dài, xem dòng đếm ký tự bên dưới ô nhập'); return; }
-    var o = { id: stEditing !== null ? S[stEditing].id : nextStoryId(), title: title };
+    var o = { id: stEditing !== null ? S[stEditing].id : nextStoryId(), title: title, topic: $('stTopic').value };
     var kind = $('stKind').value;
     if (kind) {
       var url = $('stSrcUrl').value.trim(), name = $('stSrcName').value.trim();
@@ -552,7 +552,7 @@
     var k = parseInt(b.getAttribute('data-k'), 10), a = b.getAttribute('data-a'), before = S.slice(), was = stRemote, gone = null;
     if (a === 'sedit') {
       var s = S[k]; stEditing = k;
-      $('stTitle').value = s.title; $('stText').value = s.paras.join('\n\n'); lenInfo($('stText'), $('stCount'));
+      $('stTitle').value = s.title; $('stTopic').value = s.topic || ''; $('stText').value = s.paras.join('\n\n'); lenInfo($('stText'), $('stCount'));
       $('stProv').value = s.proverb.text; $('stBy').value = s.proverb.by || ''; $('stTask').value = s.task || '';
       $('stKind').value = s.kind || ''; $('stSrc').hidden = !s.kind;
       $('stSrcName').value = s.source ? s.source.name : ''; $('stSrcUrl').value = s.source ? s.source.url : ''; $('stSrcIdea').value = s.source && s.source.idea || '';
@@ -623,14 +623,17 @@
         var currentVersion = Number(window.BOOK.storyVersion) || 1, remoteVersion = Number(d.version);
         if (Array.isArray(d.stories) && d.stories.length && remoteVersion === currentVersion) {
           S = d.stories; stRemote = true;
-        } else if (Array.isArray(d.stories) && d.stories.length && remoteVersion === currentVersion - 1) {
-          /* Chuyển v6 -> v7: cập nhật truyện theo ID, giữ truyện admin bổ sung. */
-          S = d.stories.map(function (x) {
-            var revised = BASE_S.find(function (b) { return b.id === x.id; });
-            return revised || x;
+        } else if (Array.isArray(d.stories) && d.stories.length && remoteVersion < currentVersion) {
+          /* Nâng dữ liệu KV cũ lên phiên bản hiện tại, giữ truyện admin bổ sung. */
+          var remoteById = {};
+          d.stories.forEach(function (x) { remoteById[x.id] = x; });
+          S = BASE_S.map(function (base) {
+            var old = remoteById[base.id];
+            return old ? Object.assign({}, base, { topic: old.topic || base.topic }) : base;
           });
-          var ids = {}; S.forEach(function (x) { ids[x.id] = true; });
-          BASE_S.forEach(function (x) { if (!ids[x.id]) S.push(x); });
+          d.stories.forEach(function (x) {
+            if (!BASE_S.some(function (base) { return base.id === x.id; })) S.push(x);
+          });
           stRemote = true;
         }
         renderSt(); renderRec();
