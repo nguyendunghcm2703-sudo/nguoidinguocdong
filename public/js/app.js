@@ -78,7 +78,7 @@
   if (SKINS.indexOf(skin) < 0) skin = 'co';
   var i = 0, curStory = null, navPrev = null, navNext = null;
   var timers = [], deferred = null;
-  var waitingWorker = null, reloadAfterUpdate = false, swReloading = false;
+  var waitingWorker = null, reloadAfterUpdate = false, swReloading = false, updateDismissedUntilResume = false;
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -910,7 +910,7 @@
     else if (a === 'shSave') saveCard();
     else if (a === 'shClose') document.getElementById('sheet').hidden = true;
     else if (a === 'updateNow') { if (waitingWorker) { reloadAfterUpdate = true; b.disabled = true; b.textContent = 'Đang cập nhật…'; waitingWorker.postMessage({ type: 'SKIP_WAITING' }); } }
-    else if (a === 'updateLater') document.getElementById('upd').hidden = true;
+    else if (a === 'updateLater') { updateDismissedUntilResume = true; document.getElementById('upd').hidden = true; }
     else if (a === 'reload') location.reload();
     else if (a === 'install' && deferred) {
       deferred.prompt();
@@ -983,7 +983,7 @@
   });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     var updateBanner = document.getElementById('upd');
-    function showWaiting(worker) { if (!worker) return; waitingWorker = worker; updateBanner.hidden = false; }
+    function showWaiting(worker) { if (!worker || updateDismissedUntilResume) return; waitingWorker = worker; updateBanner.hidden = false; }
     function watchRegistration(reg) {
       if (reg.waiting && navigator.serviceWorker.controller) showWaiting(reg.waiting);
       reg.addEventListener('updatefound', function () {
@@ -995,6 +995,7 @@
       });
       function checkForUpdate() {
         if (document.visibilityState !== 'visible') return;
+        updateDismissedUntilResume = false;
         if (reg.waiting && navigator.serviceWorker.controller) showWaiting(reg.waiting);
         reg.update().catch(function () {});
       }
