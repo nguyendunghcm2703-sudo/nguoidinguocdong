@@ -502,7 +502,9 @@
     var html = '';
     S.forEach(function (s, k) {
       var same = k > 0, sameN = k < S.length - 1;
-      html += '<div class="adm-cn"><b>' + (k + 1) + '. ' + esc(s.title) + (s.kind === 'real' ? ' · có thật' : '') + '</b><p>' + esc(s.paras[0]).slice(0, 120) + '…</p>' +
+      var baseStory = BASE_S.find(function (x) { return x.id === s.id; });
+      var topicLabel = s.topic || (baseStory && baseStory.topic) || 'Truyện khác';
+      html += '<div class="adm-cn"><b>' + (k + 1) + '. ' + esc(s.title) + '</b><p class="src">' + esc(topicLabel) + (s.kind === 'real' ? ' · có thật' : '') + '</p><p>' + esc(s.paras[0]).slice(0, 120) + '…</p>' +
         '<span class="ops"><button class="mini" data-a="sedit" data-k="' + k + '">Sửa</button>' +
         (same ? '<button class="mini" data-a="stop" data-k="' + k + '">Đầu</button><button class="mini" data-a="sup" data-k="' + k + '">Lên</button>' : '') +
         (sameN ? '<button class="mini" data-a="sdown" data-k="' + k + '">Xuống</button><button class="mini" data-a="sbot" data-k="' + k + '">Cuối</button>' : '') +
