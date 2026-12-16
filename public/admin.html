@@ -49,6 +49,13 @@
       <form id="stForm" class="tam-form">
         <label class="h2" for="stTitle">Tiêu đề</label>
         <input id="stTitle" class="adm-in" maxlength="200" required>
+        <label class="h2" for="stTopic">Danh mục</label>
+        <select id="stTopic" class="adm-in" required>
+          <option value="">Chọn danh mục</option>
+          <option value="Hạnh phúc quanh đây">Hạnh phúc quanh đây</option>
+          <option value="Hiểu để thương">Hiểu để thương</option>
+          <option value="Ngộ">Ngộ</option>
+        </select>
         <label class="h2" for="stText">Nội dung (cách nhau một dòng trống là sang đoạn mới)</label>
         <textarea id="stText" rows="10" required></textarea>
         <p class="src" id="stCount" role="status"></p>
