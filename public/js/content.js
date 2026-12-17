@@ -3,7 +3,7 @@
    kind: 'real' = chuyện có thật kể lại từ báo (cần source), kind: 'idea' = truyện sáng tác lấy ý từ một bài báo.
    Các điều chiêm nghiệm nằm ở file riêng: js/chiem-nghiem.js */
 window.BOOK = {
-  "storyVersion": 14,
+  "storyVersion": 15,
   "stories": [
     {
       "id": "s01",
@@ -68,23 +68,58 @@ window.BOOK = {
     },
     {
       "id": "s03",
-      "topic": "Hạnh phúc quanh đây",
-      "title": "Người luôn trả lại tiền thừa",
+      "topic": "Hiểu để thương",
+      "title": "Quán cơm không chiều khách",
       "paras": [
-        "Cô Hạnh bán cơm ở đầu phố và có một nguyên tắc hơi lạ: tiền thừa dù chỉ một nghìn cũng phải trả đủ. Khách đưa thiếu, cô nhắc. Khách đưa dư, cô gọi lại. Có người bảo cô tính kỹ quá, cô chỉ cười rằng tiền của ai thì trả người đó.",
-        "Một trưa nọ, cậu thanh niên ghé quán, ăn xong đưa tờ năm trăm nghìn. Cô Hạnh thối tiền, nhưng lỡ tay đưa dư một tờ. Cậu vừa ra đến cửa đã được gọi lại. Cậu trả tiền, còn đùa rằng may cô phát hiện, chứ cậu cũng không biết mình được lời.",
-        "Vài hôm sau, cậu quay lại. Lần này ăn xong, cậu mải xem điện thoại nên quên trả tiền. Cô Hạnh gọi với theo. Cậu cười, bảo cô nhớ chuyện tiền nong dai thật. Cô đáp rằng mặt khách đông quá, có khi không nhớ, chứ tiền thì không thể nhầm.",
-        "Thế mà chẳng bao lâu, cô nhớ cả món cậu thường gọi: cơm sườn, không hành, thêm chút nước mắm. Hôm cậu đến muộn, nồi canh gần hết, cô vẫn múc riêng một chén. Cậu bắt đầu nhận ra mình không còn là một người khách vô danh.",
-        "Rồi cậu chuyển chỗ làm sang quận khác. Quán cơm không còn nằm trên đường đi hằng ngày, những bữa trưa cũng đổi theo. Gần hai tháng sau, có việc đi ngang, cậu ghé lại. Cô Hạnh đang xếp chén, vừa thấy cậu đã lấy đĩa cơm sườn và dặn bếp đừng cho hành.",
-        "Cậu ngạc nhiên. Cô chỉ nói món ăn thì dễ nhớ, người gặp đủ lâu cũng thành quen. Câu nói nhẹ tênh, như thể đó là chuyện bình thường nhất trong ngày.",
-        "Cậu ăn chậm hơn mọi khi. Lúc tính tiền, cô vẫn đếm lại từng tờ rồi trả đúng tiền thừa. Cậu nhìn mấy đồng tiền nằm ngay ngắn trên khay, chợt nhớ lần đầu mình đến đây, cô đã gọi cậu quay lại chỉ vì một tờ tiền.",
-        "Ra khỏi quán, cậu nhận ra mình nhớ nơi này không phải vì món cơm đặc biệt. Có những chỗ khiến người ta muốn quay lại đơn giản vì ở đó, sự có mặt của mình không bị xem là chuyện tình cờ."
+        "Tôi từng nghĩ cô Hạnh chủ quán cơm đầu hẻm không biết làm kinh doanh.",
+        "Quán nhỏ, khách đông, nhưng cô có một nguyên tắc kỳ lạ: không phải khách gọi gì cô cũng bán.",
+        "Có lần tôi gọi thêm một phần sườn. Cô nhìn đĩa cơm rồi hỏi:",
+        "“Ăn hết nổi không?”",
+        "“Tất nhiên!”",
+        "Cô gật đầu, nhưng vẫn không ghi món.",
+        "“Vậy ăn hết phần này đã. Đừng gọi bằng lòng nhiệt tình, rồi bỏ lại bằng cái bụng no.”",
+        "Tôi hơi tự ái. Đi ăn cơm mà cứ như đăng ký vay ngân hàng, phải qua vòng thẩm định.",
+        "Quán bên cạnh thì khác. Khách gọi gì cũng có, thêm cơm, thêm canh, thêm món, chủ quán luôn miệng “dạ, được”. Tôi từng nghĩ cô Hạnh nên sang đó học một khóa chăm sóc khách hàng.",
+        "Một hôm, tôi dẫn anh đồng nghiệp đến ăn. Anh gọi ba món mặn, hai món canh cho hai người. Cô Hạnh nhìn anh:",
+        "“Hai anh ăn hay đang tổ chức hội nghị?”",
+        "Anh đồng nghiệp cười, bảo cứ mang ra. Cô vẫn khuyên bớt một món. Anh không nghe. Cuối cùng, hai người ăn không hết gần nửa đĩa thức ăn.",
+        "Tôi ngượng đến mức chỉ muốn xin cô một cái túi để mang cả sự tự tin về nhà.",
+        "Trên đường về, tôi nói với đồng nghiệp rằng cô chủ quán hơi khó tính. Anh gật gù, bảo lần sau sẽ chọn quán khác.",
+        "Nhưng vài ngày sau, tôi bắt đầu để ý những chuyện nhỏ.",
+        "Cô Hạnh nhớ bác xe ôm đầu hẻm ăn nhạt. Thấy một chú thợ hồ gọi thêm cơm, cô tự tay xới đầy hơn mà chẳng tính thêm. Hôm trời mưa, cô còn để sẵn vài chiếc ghế khô cho mấy người giao hàng ghé trú.",
+        "Có lần một khách quen hỏi sao hôm nay món cá không ngon như mọi hôm. Cô nếm thử, nhăn mặt rồi bảo:",
+        "“Chắc hôm nay người nấu bị phân tâm. Chị đổi món khác nhé.”",
+        "Người khách ngạc nhiên:",
+        "“Thế không tính tiền à?”",
+        "“Chị ăn không ngon thì tôi tính tiền làm gì? Để lần sau chị khỏi quay lại luôn à?”",
+        "Nói xong, cô quay vào bếp, gọi người nấu ra nếm thử. Người nấu chính là cô.",
+        "Tôi bắt đầu thấy quán này có gì đó không giống những nơi khác.",
+        "Một buổi trưa, quán rất đông. Một khách gọi món cá kho, nhưng nồi cá đã nấu từ sáng, cô Hạnh nhất quyết không bán.",
+        "Khách tỏ vẻ khó chịu:",
+        "“Tôi ăn được mà. Có sao đâu!”",
+        "Cô đáp:",
+        "“Anh ăn được là chuyện của anh. Tôi bán được hay không là chuyện của tôi.”",
+        "Khách bỏ đi. Tôi ngồi gần đó, nghĩ bụng: làm ăn mà cứng như cô thì khó giàu thật.",
+        "Cô Hạnh nghe nhân viên hỏi sao không bán nốt, chỉ nói:",
+        "“Người ta không biết món này đã để từ lúc nào. Mình biết là được rồi. Đừng lấy cái bụng của khách làm chỗ tiết kiệm.”",
+        "Tôi im lặng. Câu nói ấy nghe chẳng giống khẩu hiệu kinh doanh, nhưng lại khiến tôi nhớ mãi.",
+        "Hôm sau, tôi ghé quán như thường lệ.",
+        "Cô Hạnh hỏi:",
+        "“Hôm nay ăn gì?”",
+        "Tôi đáp:",
+        "“Chị chọn giúp em. Miễn là món chị thấy còn ngon.”",
+        "Cô nhìn tôi một lúc rồi nói:",
+        "“Thế thì dễ. Nhưng món nào dở chị vẫn tính tiền đấy nhé!”",
+        "Tôi bật cười.",
+        "Hóa ra cô Hạnh không giỏi chiều khách. Cô chỉ muốn khách ăn ở quán mình mà không phải lo những điều họ không nhìn thấy.",
+        "Còn tôi, từ ngày ấy, mỗi lần gọi thêm món đều nhìn xuống bụng trước.",
+        "Quán cơm này có lẽ không chiều khách thật. Nhưng ít nhất, nó không bắt khách phải trả tiền cho những thứ mà ngay cả người bán cũng không muốn ăn."
       ],
       "proverb": {
-        "text": "Sự tử tế không nằm ở những điều lớn lao; đôi khi, nó bắt đầu từ việc nhỏ nhất và được giữ vững mỗi ngày.",
+        "text": "Giữ lửa trong bếp, giữ lòng trong nghề.",
         "by": "Từng Khoảnh Khắc"
       },
-      "task": "Hãy làm một việc tử tế nhỏ mà không cần ai nhắc nhở hay ghi nhận. Đôi khi, chính những điều bình thường ấy tạo nên sự tin cậy lâu dài."
+      "task": "Hãy để ý một người đang làm việc phục vụ mình hôm nay. Trân trọng không chỉ sự niềm nở, mà cả những nguyên tắc tử tế họ âm thầm giữ gìn."
     },
     {
       "id": "s04",
