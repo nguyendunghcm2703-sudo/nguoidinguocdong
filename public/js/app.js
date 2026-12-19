@@ -197,7 +197,8 @@
 
   /* Viết trực tiếp trên nội dung gốc: chỉ áp mask, không thay text hoặc dựng lại DOM chữ. */
   function applyFeatherInk(element) {
-    var raf = 0, observer = null, resizeTimer = 0, ended = false, startedAt = 0;
+    var raf = 0, observer = null, resizeTimer = 0, fontWaitTimer = 0;
+    var ended = false, startedAt = 0, started = false, firstResizeEntry = true;
     var lines = [], total = 0, nib = null, resolveFinished;
     var finished = new Promise(function (resolve) { resolveFinished = resolve; });
     var stageRect = stage.getBoundingClientRect();
@@ -205,6 +206,7 @@
     var feather = Math.max(5, PEN_CONFIG.featherBlur * 3);
     var reduce = REDUCED || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     var hadQuillClass = element.classList.contains('quill-ink');
+    var lastWidth = element.getBoundingClientRect().width;
     var original = {
       webkitMaskImage: element.style.webkitMaskImage,
       maskImage: element.style.maskImage,
@@ -217,6 +219,7 @@
     };
 
     function measure() {
+      stageRect = stage.getBoundingClientRect();
       var er = element.getBoundingClientRect(), grouped = [];
       var walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       var node;
@@ -246,7 +249,7 @@
       }
       grouped.sort(function (a, b) { return a.top - b.top || a.left - b.left; });
       var offsetX = er.left - stageRect.left, offsetY = er.top - stageRect.top;
-      lines = grouped.map(function (line, index) {
+      lines = grouped.map(function (line) {
         return {
           x: line.left, y: line.top, width: Math.max(1, line.right - line.left),
           height: line.height, stageX: offsetX + line.left,
@@ -258,13 +261,15 @@
       lines.forEach(function (line, index) {
         if (index) {
           var prev = lines[index - 1];
-          line.gap = Math.max(100, Math.abs(line.stageY - prev.stageY) / speed * 1000);
+          line.gap = Math.max(100, Math.abs(line.stageY - prev.stageY) / speed * 1000) +
+            Math.max(0, Number(PEN_CONFIG.staggerDelay) || 0);
           total += line.gap;
         }
         line.start = total;
         line.duration = line.width / speed * 1000;
         total += line.duration;
       });
+      lastWidth = er.width;
       return er;
     }
 
@@ -321,8 +326,8 @@
     function cleanup() {
       cancelAnimationFrame(raf);
       clearTimeout(resizeTimer);
+      clearTimeout(fontWaitTimer);
       if (observer) observer.disconnect();
-      window.removeEventListener('resize', onResize);
       element.removeEventListener('click', skip);
       if (nib && nib.parentNode) {
         nib.classList.add('quill-nib-fade');
@@ -338,30 +343,32 @@
       resolveFinished();
     }
     function skip() { finish(); }
-    function onResize() {
+
+    function onResize(entries) {
+      if (ended || !started) return;
+      var width = element.getBoundingClientRect().width;
+      if (firstResizeEntry) {
+        firstResizeEntry = false;
+        lastWidth = width;
+        return;
+      }
+      if (Math.abs(width - lastWidth) <= 1) return;
+      lastWidth = width;
       clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(function () {
-        /* Nếu bố cục đổi giữa chừng, hoàn tất an toàn để ngòi không lệch khỏi nét mực. */
-        finish();
+        if (ended) return;
+        var now = performance.now();
+        var elapsed = Math.max(0, now - startedAt);
+        var progressRatio = total > 0 ? Math.max(0, Math.min(1, elapsed / total)) : 0;
+        measure();
+        if (!lines.length || total <= 0) { finish(); return; }
+        startedAt = now - progressRatio * total;
+        setMask(progressRatio * total);
       }, 100);
     }
 
-    element.classList.remove('pen-pending');
-    element.classList.add('quill-ink');
-    measure();
-    if (reduce || !lines.length) { finish(); return { stop: finish, finished: finished }; }
-
-    makeNib();
-    element.addEventListener('click', skip);
-    if (window.ResizeObserver) {
-      observer = new ResizeObserver(onResize);
-      observer.observe(element);
-    }
-    window.addEventListener('resize', onResize, { passive: true });
-    setMask(0);
-
     function frame(now) {
-      if (ended) return;
+      if (ended || !started) return;
       if (!startedAt) startedAt = now;
       var elapsed = now - startedAt;
       if (elapsed >= total) { finish(); return; }
@@ -392,7 +399,34 @@
       }
       raf = requestAnimationFrame(frame);
     }
-    raf = requestAnimationFrame(frame);
+
+    function beginWriting() {
+      if (ended || started) return;
+      started = true;
+      measure();
+      if (reduce || !lines.length || total <= 0) { finish(); return; }
+      makeNib();
+      element.addEventListener('click', skip);
+      setMask(0);
+      if (window.ResizeObserver) {
+        observer = new ResizeObserver(onResize);
+        observer.observe(element);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    element.classList.remove('pen-pending');
+    element.classList.add('quill-ink');
+    element.addEventListener('click', skip);
+    if (reduce) { finish(); return { stop: finish, finished: finished }; }
+
+    var fontsReady = document.fonts && document.fonts.ready;
+    if (fontsReady && typeof fontsReady.then === 'function') {
+      fontWaitTimer = window.setTimeout(beginWriting, 1500);
+      fontsReady.then(beginWriting, beginWriting);
+    } else {
+      beginWriting();
+    }
     return { stop: finish, finished: finished };
   }
 
