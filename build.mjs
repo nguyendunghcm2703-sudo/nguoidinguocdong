@@ -44,6 +44,21 @@ checkSources();
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, { recursive: true });
 
+// Metadata gọn cho Worker tạo Open Graph; đọc content.js bằng vm như checkSources().
+const metaSandbox = { window: {} };
+new vm.Script(fs.readFileSync(path.join(SRC, 'js/content.js'), 'utf8'), { filename: path.join(SRC, 'js/content.js') })
+  .runInNewContext(metaSandbox);
+const metaBook = metaSandbox.window.BOOK;
+const storiesMeta = {
+  version: Number(metaBook.storyVersion) || 1,
+  stories: metaBook.stories.map((story) => ({
+    id: story.id,
+    title: story.title,
+    description: String((story.paras || [])[0] || '').replace(/\s+/g, ' ').trim()
+  }))
+};
+fs.writeFileSync(path.join(OUT, 'stories-meta.json'), JSON.stringify(storiesMeta));
+
 // Danh sách nhạc nền: quét public/audio rồi ghi audio/music-list.json để trang admin chọn bài nhạc.
 const AUDIO_EXT = /\.(mp3|m4a|wav|ogg)$/i;
 const audioDir = path.join(OUT, 'audio');

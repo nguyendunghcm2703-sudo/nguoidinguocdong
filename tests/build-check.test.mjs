@@ -31,3 +31,17 @@ test('build stops when a story lacks its proverb', (t) => {
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /proverb/);
 });
+
+
+test('plain build emits compact metadata for every bundled story', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tkk-meta-test-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.cpSync('public', path.join(dir, 'public'), { recursive: true });
+  fs.copyFileSync('build.mjs', path.join(dir, 'build.mjs'));
+  const result = spawnSync(process.execPath, ['build.mjs', '--plain'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const meta = JSON.parse(fs.readFileSync(path.join(dir, 'dist/stories-meta.json'), 'utf8'));
+  assert.equal(meta.version, 15);
+  assert.ok(meta.stories.some((story) => story.id === 's01' && story.title === 'Hẹn ngày mai' && story.description.startsWith('Bố tôi có một nghề phụ')));
+  assert.ok(meta.stories.every((story) => story.id && story.title && story.description));
+});

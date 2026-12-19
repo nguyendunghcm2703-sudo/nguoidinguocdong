@@ -80,7 +80,7 @@ test('service worker waits for explicit SKIP_WAITING and keeps its offline shell
 
 test('app checks for updates periodically and on foreground return, without automatic reload', () => {
   const app = fs.readFileSync('public/js/app.js', 'utf8');
-  assert.match(app, /register\('sw\.js', \{ updateViaCache: 'none' \}\)/);
+  assert.match(app, /register\('\/sw\.js', \{ scope: '\/', updateViaCache: 'none' \}\)/);
   assert.match(app, /5 \* 60 \* 1000/);
   assert.match(app, /addEventListener\('visibilitychange'/);
   assert.match(app, /addEventListener\('pageshow'/);

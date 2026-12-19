@@ -13,5 +13,23 @@ jobs:
           node-version: 22
       - name: Run tests (includes two consecutive builds)
         run: npm test
-      - name: Verify production build pipeline
-        run: npm run build:plain
+      - name: Install project tools for local Worker smoke test
+        run: npm install --no-save --package-lock=false
+      - name: Build and verify crawler metadata on wrangler dev
+        run: |
+          npm run build:plain
+          npx wrangler dev --port 8787 --ip 127.0.0.1 > /tmp/tkk-wrangler.log 2>&1 &
+          WRANGLER_PID=$!
+          trap 'kill "$WRANGLER_PID" 2>/dev/null || true' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --retry-max-time 30 -fsS \
+            -A "facebookexternalhit/1.1" \
+            http://127.0.0.1:8787/truyen/s01/hen-ngay-mai \
+            | tee /tmp/tkk-share-preview.html
+          grep -q 'property="og:title" content="Hẹn ngày mai"' /tmp/tkk-share-preview.html
+          grep -q 'property="og:image" content="https://127.0.0.1:8787/og.png"' /tmp/tkk-share-preview.html
+          echo "Crawler smoke test passed: facebookexternalhit received story-specific metadata."
+          cat /tmp/tkk-wrangler.log
+      - name: Verify obfuscated production build and Wrangler bundle
+        run: |
+          npm run build
+          npx wrangler deploy --dry-run
