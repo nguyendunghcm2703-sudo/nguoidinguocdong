@@ -630,7 +630,7 @@ html[data-novol="1"] .rvol { display: none; }
 
 
 /* Giữ chữ và hiệu ứng bút gọn trong khổ trang, không tràn ở màn hình hẹp. */
-.stage { min-width: 0; overflow: hidden; }
+.stage { min-width: 0; }
 .page { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .proverb, .proverb blockquote { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .proverb blockquote { overflow-wrap: anywhere; word-break: normal; }
