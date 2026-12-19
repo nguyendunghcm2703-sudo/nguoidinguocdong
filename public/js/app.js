@@ -466,41 +466,24 @@
     stripEl.innerHTML = '<li><span class="bar"><i style="width:' + pct + '%"></i></span></li>';
   }
 
-  /* Thử nghiệm nét mực SVG: đầu ngòi đi theo chính đường nét đang được vẽ. */
+  /* Thử nghiệm: chữ thật được hé lộ theo đường đi của ngòi bút. */
   function animateInkDemo() {
     var svg = stage.querySelector('.ink-demo');
     if (!svg || !penOn()) return;
-    var paths = [].slice.call(svg.querySelectorAll('.ink-stroke'));
+    var reveal = svg.querySelector('.ink-reveal');
     var tip = svg.querySelector('.ink-tip');
-    var total = paths.reduce(function (n, p) { return n + p.getTotalLength(); }, 0);
-    var elapsed = 0, raf = 0, start = 0, active = true;
-    paths.forEach(function (p) {
-      var len = p.getTotalLength();
-      p.style.strokeDasharray = len;
-      p.style.strokeDashoffset = len;
-    });
+    if (!reveal || !tip) return;
+    var width = 270, raf = 0, start = 0, active = true;
+    reveal.setAttribute('width', '0');
+    tip.style.opacity = '1';
     function frame(now) {
       if (!active) return;
       if (!start) start = now;
-      var progress = Math.max(0, (now - start) / 1550);
-      var distance = Math.min(total, progress * total);
-      var walked = 0, current = null, local = 0;
-      for (var i = 0; i < paths.length; i++) {
-        var len = paths[i].getTotalLength();
-        if (distance <= walked + len || i === paths.length - 1) {
-          current = paths[i]; local = Math.min(len, Math.max(0, distance - walked)); break;
-        }
-        paths[i].style.strokeDashoffset = 0;
-        walked += len;
-      }
-      if (current) {
-        var lenNow = current.getTotalLength();
-        current.style.strokeDashoffset = String(lenNow - local);
-        var pt = current.getPointAtLength(local);
-        tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y);
-        tip.style.opacity = progress < 1 ? '1' : '0';
-      }
-      if (progress < 1) raf = requestAnimationFrame(frame);
+      var p = Math.min(1, (now - start) / 2100);
+      var eased = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      reveal.setAttribute('width', String(width * eased));
+      tip.setAttribute('cx', String(18 + width * eased));
+      if (p < 1) raf = requestAnimationFrame(frame);
       else tip.style.opacity = '0';
     }
     raf = requestAnimationFrame(frame);
@@ -636,18 +619,12 @@
       '<p class="kick">Chiêm nghiệm · ' + (k + 1) + ' trong ' + R.length + '</p>' +
       '<h1 class="h-story">' + esc(s.title) + '</h1>' +
       listenBar('r-' + rid(s, k)) +
-      '<svg class="ink-demo" viewBox="0 0 310 76" role="img" aria-label="Nét mực đang viết An nhiên">' +
-        '<g fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path class="ink-stroke" d="M8 53 C16 39 24 19 31 13 C35 24 40 39 47 53 M17 39 C26 35 35 35 43 37"/>' +
-        '<path class="ink-stroke" d="M49 43 C55 34 61 31 65 34 C69 37 64 47 62 53 C68 43 75 32 81 34 C87 36 79 48 79 53"/>' +
-        '<path class="ink-stroke" d="M101 43 C107 34 113 31 117 34 C121 37 116 47 114 53 C120 43 127 32 133 34 C139 36 131 48 131 53"/>' +
-        '<path class="ink-stroke" d="M139 34 C147 29 153 34 151 42 C149 50 140 54 136 48 C132 41 139 32 147 33 C154 34 155 44 151 51"/>' +
-        '<path class="ink-stroke" d="M159 43 C165 34 171 31 175 34 C179 37 174 47 172 53 C178 43 185 32 191 34 C197 36 189 48 189 53"/>' +
-        '<path class="ink-stroke" d="M199 25 C204 18 211 19 214 25 C217 32 210 43 204 47 C198 51 195 45 199 39 C204 33 214 32 220 37 C225 42 220 51 214 53"/>' +
-        '<path class="ink-stroke" d="M226 43 C232 34 238 31 242 34 C246 37 241 47 239 53 C245 43 252 32 258 34 C264 36 256 48 256 53"/>' +
-        '</g><circle class="ink-tip" cx="8" cy="53" r="2.6" fill="currentColor"/>' +
+      '<svg class="ink-demo" viewBox="0 0 310 76" role="img" aria-label="Chữ An nhiên đang được viết">' +
+        '<defs><clipPath id="inkDemoClip"><rect class="ink-reveal" x="18" y="0" width="0" height="76"/></clipPath></defs>' +
+        '<text x="18" y="54" clip-path="url(#inkDemoClip)" fill="currentColor" font-family="Georgia, serif" font-size="43" font-style="italic" letter-spacing="1">An nhiên</text>' +
+        '<circle class="ink-tip" cx="18" cy="51" r="2.4" fill="currentColor"/>' +
         '</svg>' +
-      '<div class="refl-body">' + s.paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>'
+      '<div class="refl-body">' + s.paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
       '<div class="acts"><button class="chip" data-act="save" data-ref="' + ref + '" aria-pressed="' + on + '">' + ICO.heart + '<span>' + (on ? 'Đã ghi tâm' : 'Ghi tâm') + '</span></button></div>' +
       '</article>';
     mount(html, {
