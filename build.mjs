@@ -51,11 +51,16 @@ new vm.Script(fs.readFileSync(path.join(SRC, 'js/content.js'), 'utf8'), { filena
 const metaBook = metaSandbox.window.BOOK;
 const storiesMeta = {
   version: Number(metaBook.storyVersion) || 1,
-  stories: metaBook.stories.map((story) => ({
-    id: story.id,
-    title: story.title,
-    description: String((story.paras || [])[0] || '').replace(/\s+/g, ' ').trim()
-  }))
+  stories: metaBook.stories.map((story) => {
+    const paragraphs = (story.paras || []).map((part) => String(part || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    let description = paragraphs[0] || '';
+    if (description.length < 80) {
+      for (let i = 1; i < paragraphs.length && description.length < 160; i++) {
+        description += (description ? ' ' : '') + paragraphs[i];
+      }
+    }
+    return { id: story.id, title: story.title, description };
+  })
 };
 fs.writeFileSync(path.join(OUT, 'stories-meta.json'), JSON.stringify(storiesMeta));
 

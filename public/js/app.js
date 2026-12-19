@@ -81,7 +81,7 @@
   if (skin === 'hien') skin = 'sang';
   if (SKINS.indexOf(skin) < 0) skin = 'co';
   var i = 0, curStory = null, navPrev = null, navNext = null;
-  var preserveEntryPosition = false, shareEntryActive = false, shareEntryNavigated = false;
+  var preserveEntryPosition = false, shareEntryActive = false, shareEntryNavigated = false, shareEntryState = 'idle';
   var timers = [], deferred = null;
   var waitingWorker = null, reloadAfterUpdate = false, swReloading = false, updateDismissedUntilResume = false;
 
@@ -1104,14 +1104,46 @@
     if (!story) { showStoryNotFound(true); return false; }
     preserveEntryPosition = true;
     shareEntryNavigated = false;
+    shareEntryState = 'story';
     go(S.indexOf(story) + FIRST, 'next');
     preserveEntryPosition = false;
     return true;
   }
+  function showStoryLoading() {
+    shareEntryState = 'loading';
+    mount('<article class="page" role="status" aria-live="polite"><p class="kick">Từng Khoảnh Khắc</p><h1 class="h-story">Đang mở truyện…</h1><p class="lead">Xin chờ một chút.</p></article>', {
+      cur: -1, cover: false, dir: 'next', pos: '', prev: null, next: null, keepPath: true
+    });
+  }
   function showStoryNotFound(keepPath) {
+    shareEntryState = 'missing';
     mount('<article class="page"><p class="kick">Từng Khoảnh Khắc</p><h1 class="h-story">Không tìm thấy truyện này</h1><p class="lead">Có thể liên kết đã cũ hoặc truyện không còn trong tuyển tập.</p><div class="btns"><button class="btn" data-act="home">Về trang chủ</button></div></article>', {
       cur: -1, cover: false, dir: 'next', pos: '', prev: null, next: null, keepPath: !!keepPath
     });
+  }
+  function showStoryLoadError() {
+    shareEntryState = 'error';
+    mount('<article class="page" role="alert"><p class="kick">Từng Khoảnh Khắc</p><h1 class="h-story">Không tải được truyện</h1><p class="lead">Kiểm tra mạng rồi thử lại.</p><div class="btns"><button class="btn" data-act="retryStories">Thử lại</button><button class="btn" data-act="home">Về trang chủ</button></div></article>', {
+      cur: -1, cover: false, dir: 'next', pos: '', prev: null, next: null, keepPath: true
+    });
+  }
+  function updateSharedStoryNavigation(story) {
+    var index = S.indexOf(story);
+    if (index < 0) return false;
+    i = FIRST + index;
+    curStory = story;
+    view = 'book';
+    posEl.textContent = 'Trang ' + (i + 1) + ' / ' + TOTAL;
+    drawStrip(index);
+    stripEl.hidden = false;
+    navPrev = i > 0 ? function () { go(i - 1, 'prev'); } : null;
+    navNext = i < LAST ? function () { go(i + 1, 'next'); } : null;
+    prevB.style.visibility = navPrev ? 'visible' : 'hidden';
+    nextB.style.visibility = navNext ? 'visible' : 'hidden';
+    syncListen();
+    history.replaceState(null, '', storyUrl(story));
+    document.title = story.title + ' · Từng Khoảnh Khắc';
+    return true;
   }
   async function shareStory(story) {
     if (!story) return;
@@ -1145,6 +1177,7 @@
     if (!b) return;
     var a = b.getAttribute('data-act');
     if (a === 'shareStory') shareStory(curStory);
+    else if (a === 'retryStories') loadStories();
     else if (a === 'open') go(1);
     else if (a === 'resume') openWhereLeft(lastPage());
     else if (a === 'goto') { view = 'book'; go(parseInt(b.getAttribute('data-n'), 10)); }
@@ -1224,8 +1257,14 @@
 
   /* ---------- khởi động ---------- */
   buildScene();
-  function loadJson(u, cb) {
-    fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) cb(d); }).catch(function () {});
+  function loadJson(u, cb, onError) {
+    fetch(u, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) { if (onError) throw new Error('HTTP ' + r.status); return null; }
+      return r.json();
+    }).then(function (d) {
+      if (d) cb(d);
+      else if (onError) onError(new Error('Empty response'));
+    }).catch(function (error) { if (onError) onError(error); });
   }
   try { var c1 = JSON.parse(get('tkk-aud') || 'null'); if (c1 && typeof c1 === 'object') AUD = c1; } catch (e) {}
   try { var c2 = JSON.parse(get('tkk-cn') || 'null'); if (c2) setRemote(c2.sections, c2.order); } catch (e) {}
@@ -1233,43 +1272,64 @@
   var shareMatch = location.pathname.match(/^\/truyen\/([^/]+)(?:\/[^/]*)?\/?$/);
   var shareId = '';
   try { shareId = shareMatch ? decodeURIComponent(shareMatch[1]) : ''; } catch (e) {}
-  if (sharePath && /^[a-z0-9][a-z0-9-]{0,63}$/.test(shareId)) openSharedStory(shareId);
-  else if (sharePath) showStoryNotFound(true);
+  if (sharePath && /^[a-z0-9][a-z0-9-]{0,63}$/.test(shareId)) {
+    if (byId(shareId)) openSharedStory(shareId);
+    else showStoryLoading();
+  } else if (sharePath) showStoryNotFound(true);
   else go(0, 'next');
   loadJson('/api/audio-list', function (d) {
     if (d.items) { AUD = d.items; put('tkk-aud', JSON.stringify(AUD)); syncListen(); }
   });
-  loadJson('/api/stories', function (d) {
-    if (!d || !goodStories(d.stories)) { if (sharePath && !shareEntryNavigated && !byId(shareId)) showStoryNotFound(true); return; }
-    var remoteVersion = Number(d.version);
-    if (!remoteVersion || remoteVersion > STORY_VERSION) return;
-    var next = d.stories.slice();
-    /* Nâng dữ liệu KV cũ lên phiên bản hiện tại: cập nhật truyện gốc theo ID, giữ truyện admin bổ sung. */
-    if (remoteVersion < STORY_VERSION) {
-      var revisedById = {};
-      S.forEach(function (x) { revisedById[x.id] = x; });
-      var seenStoryIds = {};
-      next = next.map(function (x) {
-        if (revisedById[x.id]) { seenStoryIds[x.id] = true; return revisedById[x.id]; }
-        return x;
-      });
-      S.forEach(function (x) { if (!seenStoryIds[x.id]) next.push(x); });
-    }
-    next = arrange(next);
-    if (JSON.stringify(next) === JSON.stringify(S)) { if (sharePath && !shareEntryNavigated && shareId) openSharedStory(shareId); return; }
-    put('tkk-stories', JSON.stringify({ version: STORY_VERSION, stories: next }));
-    if (sharePath && !shareEntryNavigated && shareId) {
-      S.length = 0; next.forEach(function (x) { S.push(x); });
-      LAST = FIRST + S.length; TOTAL = LAST + 1;
-      openSharedStory(shareId); return;
-    }
-    /* đang đọc dở thì để bản mới cho lần mở sau, kẻo trang đang đọc bị lệch */
-    if (view === 'book' && i <= 1 && !play.playing) {
-      S.length = 0; next.forEach(function (x) { S.push(x); });
-      LAST = FIRST + S.length; TOTAL = LAST + 1;
-      go(i, 'next');
-    }
-  });
+  function loadStories() {
+    loadJson('/api/stories', function (d) {
+      if (!goodStories(d.stories)) { if (sharePath && !shareEntryNavigated && shareEntryState === 'loading') showStoryLoadError(); return; }
+      var remoteVersion = Number(d.version);
+      if (!remoteVersion || remoteVersion > STORY_VERSION) { if (sharePath && !shareEntryNavigated && shareEntryState === 'loading') showStoryLoadError(); return; }
+      var next = d.stories.slice();
+      /* Nâng dữ liệu KV cũ lên phiên bản hiện tại: cập nhật truyện gốc theo ID, giữ truyện admin bổ sung. */
+      if (remoteVersion < STORY_VERSION) {
+        var revisedById = {};
+        S.forEach(function (x) { revisedById[x.id] = x; });
+        var seenStoryIds = {};
+        next = next.map(function (x) {
+          if (revisedById[x.id]) { seenStoryIds[x.id] = true; return revisedById[x.id]; }
+          return x;
+        });
+        S.forEach(function (x) { if (!seenStoryIds[x.id]) next.push(x); });
+      }
+      next = arrange(next);
+      var changed = JSON.stringify(next) !== JSON.stringify(S);
+      if (changed) put('tkk-stories', JSON.stringify({ version: STORY_VERSION, stories: next }));
+
+      if (sharePath && !shareEntryNavigated) {
+        if (changed) {
+          S.length = 0; next.forEach(function (x) { S.push(x); });
+          LAST = FIRST + S.length; TOTAL = LAST + 1;
+        }
+        var linkedStory = byId(shareId);
+        if (!linkedStory) { showStoryNotFound(true); return; }
+        if (curStory && curStory.id === shareId && shareEntryState === 'story') {
+          updateSharedStoryNavigation(linkedStory);
+          return;
+        }
+        if (shareEntryState === 'loading' || shareEntryState === 'missing' || shareEntryState === 'error' || !curStory || curStory.id !== shareId) {
+          openSharedStory(shareId);
+        }
+        return;
+      }
+
+      if (!changed) return;
+      /* giữ nguyên hành vi cũ với đường dẫn không phải link chia sẻ */
+      if (view === 'book' && i <= 1 && !play.playing) {
+        S.length = 0; next.forEach(function (x) { S.push(x); });
+        LAST = FIRST + S.length; TOTAL = LAST + 1;
+        go(i, 'next');
+      }
+    }, function () {
+      if (sharePath && !shareEntryNavigated && shareEntryState === 'loading') showStoryLoadError();
+    });
+  }
+  loadStories();
   loadJson('/api/chiem-nghiem', function (d) {
     if (!Array.isArray(d.sections)) return;
     put('tkk-cn', JSON.stringify(d)); setRemote(d.sections, d.order);

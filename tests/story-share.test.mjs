@@ -61,8 +61,8 @@ function makeEnv(kv = fakeKV(), options = {}) {
     ...options
   };
 }
-async function request(path, env, method = 'GET') {
-  return worker.fetch(new Request('https://ddkit.id.vn' + path, { method }), env, {});
+async function request(path, env, method = 'GET', headers = {}) {
+  return worker.fetch(new Request('https://ddkit.id.vn' + path, { method, headers }), env, {});
 }
 test('static story route returns its own Open Graph and Twitter metadata', async () => {
   const response = await request('/truyen/s01/hen-ngay-mai', makeEnv());
@@ -124,6 +124,60 @@ test('long opening paragraphs are shortened near 150 characters at a word bounda
   assert.ok(!match[1].slice(0, -1).endsWith('Từ'));
 });
 
+test('conditional and range headers never reach ASSETS and story HTML has no shell validators', async () => {
+  const received = {};
+  const assets = {
+    async fetch(req) {
+      const url = new URL(req.url);
+      if (url.pathname === '/stories-meta.json') return new Response(JSON.stringify(staticMeta), { headers: { 'content-type': 'application/json' } });
+      Object.assign(received, Object.fromEntries(req.headers.entries()));
+      return new Response(htmlShell, { headers: {
+        'content-type': 'text/html; charset=utf-8',
+        etag: '"shell-etag"',
+        'last-modified': 'Wed, 01 Jan 2025 00:00:00 GMT',
+        'content-length': String(htmlShell.length),
+        'content-encoding': 'identity'
+      } });
+    }
+  };
+  const conditional = {
+    'if-none-match': '"story-s01"',
+    'if-modified-since': 'Wed, 01 Jan 2025 00:00:00 GMT',
+    'if-match': '"match-me"',
+    'if-unmodified-since': 'Tue, 31 Dec 2024 00:00:00 GMT',
+    'if-range': '"range-tag"',
+    range: 'bytes=0-20'
+  };
+  for (const method of ['GET', 'HEAD']) {
+    Object.keys(received).forEach((key) => delete received[key]);
+    const response = await request('/truyen/s01', makeEnv(fakeKV(), { ASSETS: assets }), method, conditional);
+    assert.equal(response.status, 200);
+    for (const name of Object.keys(conditional)) assert.equal(received[name], undefined, name + ' was forwarded to ASSETS');
+    for (const name of ['etag', 'last-modified', 'content-length', 'content-encoding']) assert.equal(response.headers.get(name), null, name);
+    assert.match(response.headers.get('content-type'), new RegExp('text/html'));
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  }
+});
+
+test('short KV opening joins following paragraphs while long opening stays unchanged', async () => {
+  const kv = fakeKV();
+  const short = 'Mở đầu ngắn.';
+  const continuation = 'Đoạn thứ hai bổ sung thêm ngữ cảnh để phần xem trước đủ thông tin cho người nhận liên kết.';
+  const long = 'Đây là đoạn mở đầu đã đủ dài hơn tám mươi ký tự nên phần xem trước phải giữ nguyên đoạn này.';
+  await kv.put('data:stories', JSON.stringify({ version: 15, stories: [
+    { id: 'short-story', title: 'Truyện ngắn', paras: [short, continuation, 'Đoạn thứ ba không cần thiết.'] },
+    { id: 'long-story', title: 'Truyện dài', paras: [long, 'Không được nối đoạn này.'] }
+  ] }));
+  const shortHtml = await (await request('/truyen/short-story', makeEnv(kv))).text();
+  const shortDescription = shortHtml.match(/property="og:description" content="([^"]+)"/)[1];
+  assert.ok(shortDescription.startsWith(short));
+  assert.ok(shortDescription.includes(continuation));
+  const longHtml = await (await request('/truyen/long-story', makeEnv(kv))).text();
+  const longDescription = longHtml.match(/property="og:description" content="([^"]+)"/)[1];
+  assert.equal(longDescription, long);
+});
+
 test('old slug remains valid after admin title changes', async () => {
   const kv = fakeKV();
   await kv.put('data:stories', JSON.stringify({ version: 15, stories: [{ id: 's01', title: 'Tiêu đề mới', paras: ['Đoạn mở đầu mới.'] }] }));
@@ -164,6 +218,21 @@ test('HEAD returns metadata headers without a body; API and admin paths remain u
   assert.equal(await (await request('/admin', env)).text(), 'asset:/admin');
 });
 
+test('shared-entry loading and refresh update navigation without remounting the reader', () => {
+  const app = fs.readFileSync('public/js/app.js', 'utf8');
+  assert.ok(app.includes('function showStoryLoading()'));
+  assert.ok(app.includes('role="status"'));
+  assert.ok(app.includes('Đang mở truyện…'));
+  assert.ok(app.includes('function showStoryLoadError()'));
+  assert.ok(app.includes('Không tải được truyện'));
+  assert.ok(app.includes('data-act="retryStories"'));
+  assert.ok(app.includes('function updateSharedStoryNavigation(story)'));
+  assert.ok(app.includes('drawStrip(index)'));
+  assert.ok(app.includes("curStory && curStory.id === shareId && shareEntryState === 'story'"));
+  assert.ok(app.includes('function loadJson(u, cb, onError)'));
+  assert.ok(app.includes("else if (a === 'retryStories') loadStories()"));
+});
+
 test('deep links use root-relative app resources and Worker routing is scoped', () => {
   const index = fs.readFileSync('public/index.html', 'utf8');
   const manifest = fs.readFileSync('public/manifest.webmanifest', 'utf8');
@@ -174,6 +243,8 @@ test('deep links use root-relative app resources and Worker routing is scoped', 
   assert.match(index, /href="\/manifest\.webmanifest"/);
   assert.match(manifest, /"start_url": "\/"/);
   assert.match(manifest, /"scope": "\/"/);
+  assert.ok(manifest.includes('"src": "/icons/icon-512.png"'));
+  assert.ok(manifest.includes('"src": "/icons/icon-maskable-512.png"'));
   assert.match(app, /register\('\/sw\.js', \{ scope: '\/', updateViaCache: 'none' \}\)/);
   assert.ok(app.includes("loadJson('/api/"));
   assert.ok(app.includes('navigator.share'));

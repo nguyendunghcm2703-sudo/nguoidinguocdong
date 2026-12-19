@@ -27,6 +27,18 @@ function excerpt(value) {
   if (at > 0) cut = cut.slice(0, at);
   return cut.replace(/[.,;:!?…\s]+$/, '') + '…';
 }
+function storyDescription(story) {
+  var paragraphs = Array.isArray(story.paras) ? story.paras : [];
+  if (!paragraphs.length) return excerpt(story.description);
+  var first = plainText(paragraphs[0]);
+  if (first.length >= 80) return excerpt(first);
+  var combined = first;
+  for (var i = 1; i < paragraphs.length && combined.length < 160; i++) {
+    var part = plainText(paragraphs[i]);
+    if (part) combined += (combined ? ' ' : '') + part;
+  }
+  return excerpt(combined || story.description);
+}
 async function staticStories(env, request) {
   try {
     var url = new URL('/stories-meta.json', request.url);
@@ -81,7 +93,7 @@ async function storyResponse(request, env) {
   var image = 'https://' + url.host + '/og.png';
   var meta = exists ? {
     title: titleText(story.title) || SITE_TITLE,
-    description: excerpt((story.paras || [])[0] || story.description),
+    description: storyDescription(story),
     url: canonical, image: image, type: 'article'
   } : {
     title: SITE_TITLE,
@@ -91,7 +103,10 @@ async function storyResponse(request, env) {
 
   /* Lấy shell ở / để tránh trường hợp ASSETS chuyển /index.html về /. */
   var shellUrl = new URL('/', request.url);
-  var shell = await env.ASSETS.fetch(new Request(shellUrl, { method: 'GET', headers: request.headers }));
+  var shellRequestHeaders = new Headers(request.headers);
+  ['if-none-match', 'if-modified-since', 'if-match', 'if-unmodified-since', 'if-range', 'range']
+    .forEach(function (name) { shellRequestHeaders.delete(name); });
+  var shell = await env.ASSETS.fetch(new Request(shellUrl, { method: 'GET', headers: shellRequestHeaders }));
   if (!shell.ok) return shell;
   var markup = metaMarkup(meta);
   var transformed = await new HTMLRewriter()
@@ -104,6 +119,8 @@ async function storyResponse(request, env) {
     .on('head', { element: function (el) { el.append(markup, { html: true }); } })
     .transform(shell);
   var headers = new Headers(transformed.headers);
+  ['etag', 'last-modified', 'content-length', 'content-encoding']
+    .forEach(function (name) { headers.delete(name); });
   headers.set('content-type', 'text/html; charset=utf-8');
   headers.set('cache-control', 'public, max-age=0, must-revalidate');
   headers.set('x-content-type-options', 'nosniff');

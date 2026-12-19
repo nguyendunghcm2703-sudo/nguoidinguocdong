@@ -27,7 +27,18 @@ jobs:
             | tee /tmp/tkk-share-preview.html
           grep -q 'property="og:title" content="Hẹn ngày mai"' /tmp/tkk-share-preview.html
           grep -q 'property="og:image" content="https://127.0.0.1:8787/og.png"' /tmp/tkk-share-preview.html
-          echo "Crawler smoke test passed: facebookexternalhit received story-specific metadata."
+          curl --retry 10 --retry-connrefused --retry-delay 1 --retry-max-time 15 -fsS \
+            -A "facebookexternalhit/1.1" \
+            http://127.0.0.1:8787/truyen/s01/slug-sai \
+            | grep -q 'property="og:title" content="Hẹn ngày mai"'
+          STATUS=$(curl --retry 10 --retry-connrefused --retry-delay 1 --retry-max-time 15 -sS -o /tmp/tkk-share-404.html -w '%{http_code}' \
+            -A "facebookexternalhit/1.1" http://127.0.0.1:8787/truyen/khong-co)
+          test "$STATUS" = "404"
+          grep -q 'name="robots" content="noindex, nofollow"' /tmp/tkk-share-404.html
+          curl --retry 10 --retry-connrefused --retry-delay 1 --retry-max-time 15 -sSI \
+            -A "facebookexternalhit/1.1" http://127.0.0.1:8787/truyen/s01 \
+            | grep -Eq '^HTTP/[0-9.]+ 200'
+          echo "Crawler smoke tests passed: correct slug fallback, 404/noindex and HEAD."
           cat /tmp/tkk-wrangler.log
       - name: Verify obfuscated production build and Wrangler bundle
         run: |
