@@ -215,7 +215,7 @@
     });
     var total = t;
     nib.className = 'nib'; nib.setAttribute('aria-hidden', 'true');
-    nib.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M15 31 L12.4 25 L13.6 25.2 L13 19.6 L14.4 20 L15.6 14.8 L16.8 15.4 L20.4 10.6 L20.8 11.8 L22.6 14.2 L24 9 L25 9.8 L29 6.2 L29.3 7.4 L34 4.4 L34 5.6 L38.6 3 L44 2 C38 8.5 30 16.5 22 24 C19 27 17 29.2 15 31Z" fill="#f6eedb" stroke="#6b5230" stroke-width=".9"/><path d="M18 29.5 L20.6 33.2 L21 32.2 L25 34.6 L25 33.4 L30 33 L29.6 31.8 L34 28.6 L33.4 27.6 L37.6 22.4 L36.8 21.6 L40.4 14.6 L39.5 14 L43 6.4 L44 2 C38 10 28 20 18 29.5Z" fill="#e9dcbd" stroke="#6b5230" stroke-width=".9"/><path d="M20 27 L14.5 23 M23.4 23.4 L17 17.6 M26.8 19.6 L21.6 12.6 M30 16.2 L26.2 9 M33.4 12.6 L31 6.4 M22 28 L24.6 32.6 M26 24.4 L31.5 29.5 M29.6 20.6 L35 25 M33 16.6 L38 19.6 M37 12 L40.6 12.6" stroke="#b39a6c" stroke-width=".6" fill="none"/><path d="M4 42 C12 34 24 20 44 2" stroke="#5a4326" stroke-width="1.6" fill="none"/><path d="M2.2 44.4 L5 40.4 L7.2 42.6Z" fill="#2c1d0c" stroke="none"/></g></svg>';
+    nib.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M5 43 L10 35 L29 8 Q32 4 39 2 Q38 10 34 15 L14 38 Z" fill="#49351f" stroke="#24190e" stroke-width="1.1"/><path d="M10 35 L29 8 Q32 4 39 2 Q38 10 34 15 L14 38 Z" fill="#b7a27b" stroke="#6b5230" stroke-width="1"/><path d="M10 35 Q17 25 29 8 Q32 4 39 2 Q35 13 14 38 L5 43 Z" fill="#e9dfc8" stroke="#806a47" stroke-width=".8"/><path d="M10 35 Q22 22 39 2" stroke="#fff8e7" stroke-width=".8" fill="none"/><path d="M10 35 L5 43 L14 38" fill="#282016" stroke="#24190e" stroke-width=".8"/><circle cx="23.5" cy="22.2" r="1.35" fill="#6b5230"/><path d="M10 35 L5 43" stroke="#17110b" stroke-width="1.5"/></g></svg>';
     stage.appendChild(nib);
     var MASK = 'linear-gradient(103deg, #000 0, #000 58%, transparent 100%)';
     anims = [];
@@ -229,7 +229,7 @@
       anims.push(it.sp.animate(
         [{ webkitMaskPosition: '100% 0', maskPosition: '100% 0' }, { webkitMaskPosition: '0% 0', maskPosition: '0% 0' }], eff));
       anims.push(it.sp.animate(   /* mực còn ướt, đậm rồi nhạt dần */
-        [{ textShadow: '0 0 1.4px currentColor' }, { textShadow: '0 0 1.4px currentColor', offset: .4 }, { textShadow: '0 0 0 transparent' }],
+        [{ textShadow: '0 0 2px currentColor, 0 0 4px rgba(125,75,28,.22)' }, { textShadow: '0 0 1.5px currentColor, 0 0 2px rgba(125,75,28,.14)', offset: .38 }, { textShadow: '0 0 0 transparent' }],
         { duration: it.dur + 650, delay: it.start, easing: 'linear', fill: 'both' }));
     });
     } catch (err) {
@@ -318,7 +318,7 @@
   }
   function rewrite() {
     var el = stage.querySelector('[data-pen]');
-    if (!el || !document.body.animate) return;
+    if (!el || !document.body.animate || REDUCED) return;
     penStop();
     penWrite([el], 46);
   }
