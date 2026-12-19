@@ -506,7 +506,8 @@
   function setupPen(key, always) {
     var els = [].slice.call(stage.querySelectorAll('[data-pen], .quill-ink'));
     if (!els.length || !penOn()) return;
-    if (!always && key && penSeen(key)) return;
+    /* Danh sách Chiêm nghiệm cần viết lại mỗi lần mở để chờ người đọc cuộn tới; các trang khác vẫn chỉ viết lần đầu. */
+    if (!always && key && key !== 'refl-list' && penSeen(key)) return;
     els.forEach(function (el) { el.classList.add('pen-pending'); });
     if (always) {
       var tm = setTimeout(function () { penWrite(els, PEN_CONFIG.speed); }, 700);
