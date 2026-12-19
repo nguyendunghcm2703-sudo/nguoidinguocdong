@@ -234,14 +234,6 @@
     });
 
     var sg = stage.getBoundingClientRect();
-    var pageEl = els[0] && els[0].closest('.page');
-    var pageRect = pageEl ? pageEl.getBoundingClientRect() : sg;
-    var penBounds = {
-      left: Math.max(0, pageRect.left - sg.left + 3),
-      top: Math.max(0, pageRect.top - sg.top + 3),
-      right: Math.min(sg.width, pageRect.right - sg.left - 61),
-      bottom: Math.min(sg.height, pageRect.bottom - sg.top - 61)
-    };
     items.forEach(function (it) {
       var rc = it.sp.getBoundingClientRect();
       it.x = rc.left - sg.left + rc.width * 0.52;
@@ -293,11 +285,8 @@
         var p = Math.max(0, Math.min(1, (elapsed - a.start) / span));
         p = p * p * (3 - 2 * p);
         var x = a.x + (b.x - a.x) * p;
-        var y = a.y + (b.y - a.y) * p + Math.sin(elapsed / 360) * .22;
-        /* Giữ trọn thân bút trong trang giấy, kể cả ở mép phải và cuối dòng. */
-        var nx = Math.max(penBounds.left, Math.min(penBounds.right, x - 3.8));
-        var ny = Math.max(penBounds.top, Math.min(penBounds.bottom, y - 54));
-        nib.style.transform = 'translate3d(' + nx + 'px,' + ny + 'px,0) rotate(' + (-5 + Math.sin(elapsed / 620) * .55) + 'deg)';
+        var y = a.y + (b.y - a.y) * p + Math.sin(elapsed / 230) * .45;
+        nib.style.transform = 'translate3d(' + (x - 3.8) + 'px,' + (y - 54) + 'px,0) rotate(' + (-5 + Math.sin(elapsed / 420) * 1.1) + 'deg)';
         nib.style.opacity = '1';
       } else {
         nib.style.opacity = '0';
