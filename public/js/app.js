@@ -204,6 +204,7 @@
     var speed = PEN_CONFIG.speed;
     var feather = Math.max(5, PEN_CONFIG.featherBlur * 3);
     var reduce = REDUCED || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var hadQuillClass = element.classList.contains('quill-ink');
     var original = {
       webkitMaskImage: element.style.webkitMaskImage,
       maskImage: element.style.maskImage,
@@ -313,7 +314,8 @@
       element.style.maskPosition = original.maskPosition;
       element.style.webkitMaskRepeat = original.webkitMaskRepeat;
       element.style.maskRepeat = original.maskRepeat;
-      element.classList.remove('quill-ink', 'pen-pending');
+      if (!hadQuillClass) element.classList.remove('quill-ink');
+      element.classList.remove('pen-pending');
     }
 
     function cleanup() {
@@ -370,8 +372,22 @@
         nib.style.transform = 'translate3d(' + (x - 2) + 'px,' + (y - 44) + 'px,0) rotate(-5deg)';
         nib.style.opacity = '1';
       } else if (lines.length) {
-        var first = lines[0];
-        nib.style.transform = 'translate3d(' + (first.stageX - 2) + 'px,' + (first.stageY - 44) + 'px,0) rotate(-5deg)';
+        var nextIndex = 0;
+        while (nextIndex < lines.length && elapsed >= lines[nextIndex].start) nextIndex++;
+        if (nextIndex > 0 && nextIndex < lines.length) {
+          var prevLine = lines[nextIndex - 1], nextLine = lines[nextIndex];
+          var gapStart = prevLine.start + prevLine.duration;
+          var gapSpan = Math.max(1, nextLine.start - gapStart);
+          var glide = Math.max(0, Math.min(1, (elapsed - gapStart) / gapSpan));
+          var fromX = prevLine.stageX + prevLine.width;
+          var fromY = prevLine.stageY;
+          var toX = nextLine.stageX, toY = nextLine.stageY;
+          var lift = Math.sin(glide * Math.PI) * 5;
+          nib.style.transform = 'translate3d(' + (fromX + (toX - fromX) * glide - 2) + 'px,' + (fromY + (toY - fromY) * glide - lift - 44) + 'px,0) rotate(-5deg)';
+        } else {
+          var first = lines[0];
+          nib.style.transform = 'translate3d(' + (first.stageX - 2) + 'px,' + (first.stageY - 44) + 'px,0) rotate(-5deg)';
+        }
         nib.style.opacity = '1';
       }
       raf = requestAnimationFrame(frame);
@@ -405,7 +421,7 @@
   }
   /* always = true: viết lại mỗi lần trang hiện ra (trang bìa). Ngược lại chỉ viết lần đầu. */
   function setupPen(key, always) {
-    var els = [].slice.call(stage.querySelectorAll('[data-pen]'));
+    var els = [].slice.call(stage.querySelectorAll('[data-pen], .quill-ink'));
     if (!els.length || !penOn()) return;
     if (!always && key && penSeen(key)) return;
     els.forEach(function (el) { el.classList.add('pen-pending'); });
@@ -464,7 +480,7 @@
     els.forEach(function (el) { penIO.observe(el); });
   }
   function rewrite() {
-    var el = stage.querySelector('[data-pen]');
+    var el = stage.querySelector('[data-pen], .quill-ink');
     if (!el || !penOn()) return;
     penStop();
     penWrite([el], PEN_CONFIG.speed);
