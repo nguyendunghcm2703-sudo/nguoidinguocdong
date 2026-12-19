@@ -286,7 +286,7 @@
         p = p * p * (3 - 2 * p);
         var x = a.x + (b.x - a.x) * p;
         var y = a.y + (b.y - a.y) * p + Math.sin(elapsed / 230) * .45;
-        nib.style.transform = 'translate3d(' + (x - 3.8) + 'px,' + (y - 54) + 'px,0) rotate(' + (-5 + Math.sin(elapsed / 420) * 1.1) + 'deg)';
+        nib.style.transform = 'translate3d(' + (x - 3.8) + 'px,' + (y - 54) + 'px,0) rotate(' + (-7 + Math.sin(elapsed / 360) * 5.5) + 'deg)';
         nib.style.opacity = '1';
       } else {
         nib.style.opacity = '0';
