@@ -232,7 +232,7 @@
         span.style.setProperty('--pen-progress', '0px');
         span.style.setProperty('--pen-feather', PEN_CONFIG.featherBlur + 'px');
         word.appendChild(span);
-        items.push({ sp: span, word: word, start: 0, dur: 0, pause: 0, x: 0, y: 0, endX: 0, endY: 0, gapDur: 0, wordBreak: false, lineBreak: false });
+        items.push({ sp: span, word: word, start: 0, dur: 0, pause: 0, width: 0, x: 0, y: 0, endX: 0, endY: 0, gapDur: 0, wordBreak: false, lineBreak: false });
       });
     });
 
@@ -245,6 +245,7 @@
       it.endX = rc.right - stageRect.left;
       it.endY = it.y;
       var width = Math.max(1, rc.width), travel = 0, wordBreak = false, lineBreak = false;
+      it.width = width;
       if (previousRect) {
         lineBreak = Math.abs(rc.top - previousRect.top) > Math.max(3, rc.height * 0.35);
         wordBreak = it.word !== items[index - 1].word;
@@ -344,8 +345,7 @@
         if (local < it.dur) {
           if (!it.sp.classList.contains('pen-active')) it.sp.classList.add('pen-active');
           var p = Math.max(0, Math.min(1, local / Math.max(1, it.dur)));
-          var width = it.sp.getBoundingClientRect().width;
-          var px = Math.min(width, p * width);
+          var px = Math.min(it.width, p * it.width);
           it.sp.style.setProperty('--pen-progress', px + 'px');
           positionNib(it.x + px, it.y, 0, elapsed);
         } else {
