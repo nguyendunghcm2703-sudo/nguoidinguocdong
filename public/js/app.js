@@ -415,7 +415,7 @@
       raf = requestAnimationFrame(frame);
     }
 
-    element.classList.add('quill-ink');
+    element.classList.add('quill-ink', 'pen-pending');
     element.addEventListener('click', skip);
     if (reduce) { finish(); return { stop: finish, finished: finished }; }
 
