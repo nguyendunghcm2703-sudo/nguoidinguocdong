@@ -468,7 +468,7 @@
 
   /* Quill Writing: hé lộ nội dung thật bằng CSS mask, dùng lại cho mọi .quill-reveal. */
   function initQuillEffect(element) {
-    if (!element || !penOn()) return;
+    if (!element || penPref === 'off' || REDUCED) return;
     var el = element, rect = el.getBoundingClientRect();
     if (!el.textContent || !rect.width || !rect.height) return;
     var old = el.__quillRun;
@@ -515,6 +515,10 @@
     var rootNode = rootEl || stage;
     [].forEach.call(rootNode.querySelectorAll('.quill-reveal'), function (el) { initQuillEffect(el); });
   }
+
+  /* API công khai để nội dung động có thể khởi chạy lại hiệu ứng sau khi render. */
+  window.initQuillEffect = initQuillEffect;
+  window.initQuillEffects = initQuillEffects;
 
   /* hiện một trang vào khung đọc, dùng chung cho sách, Chiêm nghiệm và Ghi tâm */
   function mount(html, o) {
