@@ -535,12 +535,9 @@
     }
     penIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        /* Chỉ bắt đầu khi phần tử thực sự đi vào vùng đọc, không chạy trước lúc người đọc cuộn tới. */
-        var vh = window.innerHeight || 700;
-        var visible = entry.intersectionRect ? entry.intersectionRect.height : 0;
-        var triggerHeight = Math.min(Math.max(24, entry.boundingClientRect.height * .12), vh * .18);
-        if (visible >= triggerHeight) begin(entry.target);
+        /* Bắt đầu ngay khi phần tử chạm vùng đọc; threshold 0 chỉ phát hiện lúc vừa giao nhau,
+           nên không đặt thêm ngưỡng chiều cao ở đây (có thể khiến callback không chạy lại). */
+        if (entry.isIntersecting) begin(entry.target);
       });
     }, { root: null, rootMargin: '0px 0px -18% 0px', threshold: 0 });
     penRuns.push({ stop: function () {
