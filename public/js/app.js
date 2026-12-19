@@ -195,14 +195,14 @@
   }
 
   function penWrite(els, speed, done) {
-    var items = [], t = 0, over = false, raf = 0, t0 = 0, anims = [], run, seed = 19;
+    var items = [], t = 0, over = false, raf = 0, t0 = 0, timers = [], run, seed = 19;
     function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
     function splitChars(value) {
       if (window.Intl && Intl.Segmenter) {
         var seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
         return Array.from(seg.segment(value), function (x) { return x.segment; });
       }
-      return Array.from(value);
+      return Array.from(value.normalize ? value.normalize('NFC') : value);
     }
 
     var nib = document.createElement('i');
@@ -212,9 +212,9 @@
       el.classList.remove('pen-pending');
       el.textContent = '';
       splitChars(value).forEach(function (ch) {
-        if (/^\s+$/.test(ch)) {
+        if (/^\\s+$/.test(ch)) {
           el.appendChild(document.createTextNode(ch));
-          t += 48 + rand() * 25;
+          t += 42 + rand() * 20;
           return;
         }
         var span = document.createElement('span');
@@ -223,14 +223,21 @@
         span.textContent = ch;
         span.style.opacity = '0';
         el.appendChild(span);
-        var dur = 54 + rand() * 24;
-        items.push({ sp: span, start: t, dur: dur });
-        t += Math.max(25, speed * (0.78 + rand() * 0.42));
-        if (/[,;:，；：、]$/.test(ch)) t += 210;
-        else if (/[.!?…。！？]$/.test(ch)) t += 390;
-        else if (rand() < 0.018) t += 125;
+        var dur = 64 + rand() * 20;
+        items.push({ sp: span, start: t, dur: dur, x: 0, y: 0 });
+        t += Math.max(34, speed * (0.9 + rand() * 0.22));
+        if (/[,;:，；：、]$/.test(ch)) t += 230;
+        else if (/[.!?…。！？]$/.test(ch)) t += 430;
+        else if (rand() < 0.012) t += 150;
       });
-      t += 300;
+      t += 320;
+    });
+
+    var sg = stage.getBoundingClientRect();
+    items.forEach(function (it) {
+      var rc = it.sp.getBoundingClientRect();
+      it.x = rc.left - sg.left + rc.width * 0.52;
+      it.y = rc.top - sg.top + rc.height * 0.78;
     });
 
     var total = t;
@@ -239,26 +246,17 @@
     nib.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M15 31 L12.4 25 L13.6 25.2 L13 19.6 L14.4 20 L15.6 14.8 L16.8 15.4 L20.4 10.6 L20.8 11.8 L22.6 14.2 L24 9 L25 9.8 L29 6.2 L29.3 7.4 L34 4.4 L34 5.6 L38.6 3 L44 2 C38 8.5 30 16.5 22 24 C19 27 17 29.2 15 31Z" fill="#f6eedb" stroke="#6b5230" stroke-width=".9"/><path d="M18 29.5 L20.6 33.2 L21 32.2 L25 34.6 L25 33.4 L30 33 L29.6 31.8 L34 28.6 L33.4 27.6 L37.6 22.4 L36.8 21.6 L40.4 14.6 L39.5 14 L43 6.4 L44 2 C38 10 28 20 18 29.5Z" fill="#e9dcbd" stroke="#6b5230" stroke-width=".9"/><path d="M20 27 L14.5 23 M23.4 23.4 L17 17.6 M26.8 19.6 L21.6 12.6 M30 16.2 L26.2 9 M33.4 12.6 L31 6.4 M22 28 L24.6 32.6 M26 24.4 L31.5 29.5 M29.6 20.6 L35 25 M33 16.6 L38 19.6 M37 12 L40.6 12.6" stroke="#b39a6c" stroke-width=".6" fill="none"/><path d="M4 42 C12 34 24 20 44 2" stroke="#5a4326" stroke-width="1.6" fill="none"/><path d="M2.2 44.4 L5 40.4 L7.2 42.6Z" fill="#2c1d0c" stroke="none"/></g></svg>';
     stage.appendChild(nib);
 
-    try {
-      items.forEach(function (it) {
-        anims.push(it.sp.animate(
-          [{ opacity: 0, filter: 'blur(.55px)' }, { opacity: 1, filter: 'blur(0)' }],
-          { duration: it.dur, delay: it.start, easing: 'cubic-bezier(.2,.65,.3,1)', fill: 'both' }
-        ));
-      });
-    } catch (err) {
-      anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
-      items.forEach(function (it) { it.sp.style.opacity = '1'; });
-      if (nib.parentNode) nib.parentNode.removeChild(nib);
-      if (done) done();
-      return;
-    }
+    items.forEach(function (it) {
+      timers.push(setTimeout(function () {
+        if (!over) it.sp.style.opacity = '1';
+      }, it.start));
+    });
 
     function finish() {
       if (over) return;
       over = true;
       cancelAnimationFrame(raf);
-      anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      timers.forEach(function (id) { clearTimeout(id); });
       items.forEach(function (it) { it.sp.style.opacity = '1'; it.sp.style.filter = 'none'; });
       if (nib.parentNode) nib.parentNode.removeChild(nib);
       var k = penRuns.indexOf(run); if (k >= 0) penRuns.splice(k, 1);
@@ -274,17 +272,21 @@
       if (!t0) t0 = now;
       var elapsed = now - t0;
       if (elapsed >= total) { finish(); if (done) done(); return; }
-      var cur = null;
-      for (var k = 0; k < items.length; k++) {
-        if (elapsed >= items[k].start && elapsed <= items[k].start + items[k].dur) { cur = items[k]; break; }
+
+      var lo = 0, hi = items.length - 1, idx = -1;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        if (items[mid].start <= elapsed) { idx = mid; lo = mid + 1; }
+        else hi = mid - 1;
       }
-      if (cur) {
-        var rc = cur.sp.getBoundingClientRect(), sg = stage.getBoundingClientRect();
-        var p = Math.max(0, Math.min(1, (elapsed - cur.start) / cur.dur));
-        var sway = Math.sin(elapsed / 170) * 1.5;
-        var x = rc.left - sg.left + rc.width * p;
-        var y = rc.top - sg.top + rc.height * .78 + sway;
-        nib.style.transform = 'translate(' + (x - 3.8) + 'px,' + (y - 54) + 'px) rotate(' + (-5 + Math.sin(elapsed / 260) * 2.2) + 'deg)';
+      if (idx >= 0) {
+        var a = items[idx], b = items[Math.min(idx + 1, items.length - 1)];
+        var span = Math.max(1, b.start - a.start);
+        var p = Math.max(0, Math.min(1, (elapsed - a.start) / span));
+        p = p * p * (3 - 2 * p);
+        var x = a.x + (b.x - a.x) * p;
+        var y = a.y + (b.y - a.y) * p + Math.sin(elapsed / 230) * .45;
+        nib.style.transform = 'translate3d(' + (x - 3.8) + 'px,' + (y - 54) + 'px,0) rotate(' + (-5 + Math.sin(elapsed / 420) * 1.1) + 'deg)';
         nib.style.opacity = '1';
       } else {
         nib.style.opacity = '0';
