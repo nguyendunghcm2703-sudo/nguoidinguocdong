@@ -469,7 +469,7 @@
   /* Thử nghiệm nét mực SVG: đầu ngòi đi theo chính đường nét đang được vẽ. */
   function animateInkDemo() {
     var svg = stage.querySelector('.ink-demo');
-    if (!svg || REDUCED) return;
+    if (!svg || !penOn()) return;
     var paths = [].slice.call(svg.querySelectorAll('.ink-stroke'));
     var tip = svg.querySelector('.ink-tip');
     var total = paths.reduce(function (n, p) { return n + p.getTotalLength(); }, 0);
