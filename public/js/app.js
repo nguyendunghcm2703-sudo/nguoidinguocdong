@@ -472,8 +472,9 @@
     if (!svg || !penOn()) return;
     var reveal = svg.querySelector('.ink-reveal');
     var tip = svg.querySelector('.ink-tip');
-    if (!reveal || !tip) return;
-    var width = 270, raf = 0, start = 0, active = true;
+    var lettering = svg.querySelector('text');
+    if (!reveal || !tip || !lettering) return;
+    var width = lettering.getComputedTextLength(), raf = 0, start = 0, active = true;
     reveal.setAttribute('width', '0');
     tip.style.opacity = '1';
     function frame(now) {
