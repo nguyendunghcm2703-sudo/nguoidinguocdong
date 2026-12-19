@@ -285,9 +285,9 @@
         var p = Math.max(0, Math.min(1, (elapsed - a.start) / span));
         p = p * p * (3 - 2 * p);
         var x = a.x + (b.x - a.x) * p;
-        var y = a.y + (b.y - a.y) * p + Math.sin(elapsed / 190) * 1.35;
-        var wag = Math.sin(elapsed / 175);
-        nib.style.transform = 'translate3d(' + (x - 3.8 + Math.sin(elapsed / 260) * .7) + 'px,' + (y - 54) + 'px,0) rotate(' + (-9 + wag * 13) + 'deg)';
+        var y = a.y + (b.y - a.y) * p + Math.sin(elapsed / 175) * 2.8;
+        var wag = Math.sin(elapsed / 155);
+        nib.style.transform = 'translate3d(' + (x - 3.8 + Math.sin(elapsed / 225) * 1.5) + 'px,' + (y - 54) + 'px,0) rotate(' + (-9 + wag * 24) + 'deg)';
         nib.style.opacity = '1';
       } else {
         nib.style.opacity = '0';
