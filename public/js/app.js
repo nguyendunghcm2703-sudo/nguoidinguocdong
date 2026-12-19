@@ -327,8 +327,9 @@
           p = Math.min(line.width, (elapsed - line.start) / Math.max(1, line.duration) * line.width);
           if (!active) { active = line; activeProgress = p; }
         }
-        images.push('linear-gradient(90deg, #000 0%, #000 88%, transparent 100%)');
-        sizes.push((p > 0 ? (p / .88 + feather) : 0) + 'px ' + line.height + 'px');
+        /* Mép mực chỉ mềm rất nhẹ; không kéo vùng trong suốt vượt xa đầu ngòi. */
+        images.push('linear-gradient(90deg, #000 0%, #000 96%, transparent 100%)');
+        sizes.push((p > 0 ? (p / .96 + 1.5) : 0) + 'px ' + line.height + 'px');
         positions.push(line.x + 'px ' + line.y + 'px');
       }
       if (images.length) {
