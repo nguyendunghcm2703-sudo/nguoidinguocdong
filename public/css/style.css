@@ -678,3 +678,24 @@ html[data-novol="1"] .rvol { display: none; }
   max-width: 100%;
   box-sizing: border-box;
 }
+
+
+/* Chữ viết từng ký tự vẫn phải được phép xuống dòng trong khung */
+.page,
+.page > *,
+.page.refl,
+.page.refl > *,
+.page.refl .proverb,
+.page.refl .refl-list,
+.page.refl .spirit {
+  min-width: 0;
+  max-width: 100%;
+}
+.page.refl .proverb blockquote.hand,
+.page.refl .lead,
+.page.refl .spirit li,
+.page.refl .refl-list em {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.pen-char { white-space: normal; }
