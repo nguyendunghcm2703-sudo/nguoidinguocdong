@@ -406,8 +406,8 @@
       measure();
       if (reduce || !lines.length || total <= 0) { finish(); return; }
       makeNib();
-      element.addEventListener('click', skip);
       setMask(0);
+      element.classList.remove('pen-pending');
       if (window.ResizeObserver) {
         observer = new ResizeObserver(onResize);
         observer.observe(element);
@@ -415,7 +415,6 @@
       raf = requestAnimationFrame(frame);
     }
 
-    element.classList.remove('pen-pending');
     element.classList.add('quill-ink');
     element.addEventListener('click', skip);
     if (reduce) { finish(); return { stop: finish, finished: finished }; }
