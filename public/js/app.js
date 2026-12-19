@@ -253,7 +253,7 @@
         return {
           x: line.left, y: line.top, width: Math.max(1, line.right - line.left),
           height: line.height, stageX: offsetX + line.left,
-          stageY: offsetY + line.top + line.height * .82,
+          stageY: offsetY + line.top + line.height * .58,
           start: 0, duration: 0, gap: 0
         };
       });
