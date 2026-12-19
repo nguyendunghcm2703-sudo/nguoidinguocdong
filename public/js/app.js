@@ -484,6 +484,7 @@
       var eased = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       reveal.setAttribute('width', String(width * eased));
       tip.setAttribute('cx', String(18 + width * eased));
+      svg.querySelector('.ink-quill').setAttribute('transform', 'translate(' + (18 + width * eased) + ' 51)');
       if (p < 1) raf = requestAnimationFrame(frame);
       else tip.style.opacity = '0';
     }
@@ -623,7 +624,12 @@
       '<svg class="ink-demo" viewBox="0 0 310 76" role="img" aria-label="Chữ An nhiên đang được viết">' +
         '<defs><clipPath id="inkDemoClip"><rect class="ink-reveal" x="18" y="0" width="0" height="76"/></clipPath></defs>' +
         '<text x="18" y="54" clip-path="url(#inkDemoClip)" fill="currentColor" font-family="Georgia, serif" font-size="43" font-style="italic" letter-spacing="1">An nhiên</text>' +
-        '<circle class="ink-tip" cx="18" cy="51" r="2.4" fill="currentColor"/>' +
+        '<g class="ink-quill" transform="translate(18 51)">' +
+          '<path class="quill-feather" d="M-3 -2 C-13 -15 -34 -39 -52 -43 C-49 -24 -29 -7 -3 1 Z"/>' +
+          '<path class="quill-vein" d="M-2 0 Q-28 -23 -51 -43 M-20 -17 L-39 -15 M-28 -24 L-43 -28 M-13 -11 L-24 -3 M-36 -31 L-32 -42"/>' +
+          '<path class="quill-nib" d="M-5 -3 L0 0 L-3 5 Z"/>' +
+        '</g>' +
+        '<circle class="ink-tip" cx="18" cy="51" r="1.8" fill="currentColor"/>' +
         '</svg>' +
       '<div class="refl-body">' + s.paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
       '<div class="acts"><button class="chip" data-act="save" data-ref="' + ref + '" aria-pressed="' + on + '">' + ICO.heart + '<span>' + (on ? 'Đã ghi tâm' : 'Ghi tâm') + '</span></button></div>' +
