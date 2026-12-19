@@ -331,6 +331,15 @@
         var first = items[0];
         positionNib(first.x, first.y, 0, elapsed);
       } else {
+        /* Chốt ký tự trước khi chuyển sang ký tự kế tiếp, kể cả khi không có quãng nghỉ. */
+        if (idx > 0) {
+          var previous = items[idx - 1];
+          if (!previous.sp.classList.contains('pen-written')) {
+            previous.sp.classList.remove('pen-active');
+            previous.sp.classList.add('pen-written');
+            previous.sp.style.setProperty('--pen-progress', '100%');
+          }
+        }
         var it = items[idx], local = elapsed - it.start;
         if (local < it.dur) {
           if (!it.sp.classList.contains('pen-active')) it.sp.classList.add('pen-active');
