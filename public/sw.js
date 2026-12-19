@@ -1,7 +1,7 @@
 /* Service worker cho Từng Khoảnh Khắc. Bản mới chỉ kích hoạt sau khi người đọc xác nhận. */
 var VERSION = 'tkk-dev';
 var FONTS = 'tkk-fonts-v1';
-var SHELL = ['./','index.html','css/style.css','js/content.js','js/chiem-nghiem.js','js/app.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+var SHELL = ['/','/index.html','/css/style.css','/js/content.js','/js/chiem-nghiem.js','/js/app.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
 
 function shellKey(input) {
   var url = new URL(typeof input === 'string' ? input : input.url, self.registration.scope);
