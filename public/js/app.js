@@ -1,6 +1,9 @@
 (function () {
   'use strict';
 
+  /* Cấu hình hiệu ứng bút lông vũ: px/giây, độ mềm mép mực (px), nghỉ giữa từ (ms). */
+  const PEN_CONFIG = Object.freeze({ speed: 190, featherBlur: 2.2, staggerDelay: 115 });
+
   var B = window.BOOK;
   var STORY_VERSION = Number(B.storyVersion) || 1;
 
@@ -173,8 +176,6 @@
   var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var penPref = get('tkk-pen');
   if (['auto', 'on', 'off'].indexOf(penPref) < 0) penPref = 'auto';
-  /* Tốc độ ngòi tính bằng px/giây; mép mực và nhịp nghỉ giữa từ. */
-  var PEN_CONFIG = { speed: 190, featherBlur: 2.2, staggerDelay: 115 };
   var penRuns = [], penIO = null;
 
   function penOn() {
