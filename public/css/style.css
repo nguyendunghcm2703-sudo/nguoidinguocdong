@@ -639,3 +639,42 @@ html[data-novol="1"] .rvol { display: none; }
   overflow-wrap: anywhere;
 }
 .cover .epi [data-pen] .pen-char { white-space: normal; }
+
+/* Chiêm nghiệm: giữ toàn bộ nội dung trong khổ trang trên màn hình hẹp.
+   Dùng width:auto để không cộng thêm lề của trang vào 100% chiều rộng. */
+.page.refl {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.page.refl > *,
+.page.refl .refl-body,
+.page.refl .refl-list,
+.page.refl .spirit,
+.page.refl .tam-form,
+.page.refl .entries,
+.page.refl .acts {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.page.refl .refl-body,
+.page.refl .refl-list,
+.page.refl .spirit,
+.page.refl .tam-form,
+.page.refl .entries {
+  width: 100%;
+}
+.page.refl .refl-body p,
+.page.refl .refl-list em,
+.page.refl .spirit li,
+.page.refl .entry p {
+  overflow-wrap: anywhere;
+}
+.page.refl .tam-form textarea {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
