@@ -705,3 +705,8 @@ html[data-novol="1"] .rvol { display: none; }
 .ink-demo { display:block; width:min(100%,310px); height:auto; margin:.15rem auto .25rem; color:var(--ac); overflow:visible; }
 .ink-demo text { paint-order:stroke fill; }
 .ink-demo .ink-tip { filter:drop-shadow(0 1px 1px rgba(0,0,0,.28)); }
+
+.ink-demo .quill-feather { fill:var(--ac); fill-opacity:.16; stroke:currentColor; stroke-width:1.15; stroke-linejoin:round; }
+.ink-demo .quill-vein { fill:none; stroke:currentColor; stroke-width:.85; stroke-linecap:round; opacity:.8; }
+.ink-demo .quill-nib { fill:currentColor; stroke:currentColor; stroke-width:.7; stroke-linejoin:round; }
+.ink-demo .ink-quill { pointer-events:none; }
