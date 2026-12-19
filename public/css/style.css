@@ -627,3 +627,15 @@ html[data-novol="1"] .rvol { display: none; }
   .page { padding-top: 1rem; gap: .9rem; }
   :root .page .h-story { font-size: 1.6rem; }
 }
+
+/* Bìa sách: chữ viết tay phải tự xuống dòng trong khổ giấy trên màn hình hẹp.
+   Chỉ bỏ white-space:pre ở từng ký tự của câu bìa; không tác động trang truyện
+   hay phép tính vị trí của bút lông. */
+.cover .epi { width: 100%; min-width: 0; }
+.cover .epi [data-pen] {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cover .epi [data-pen] .pen-char { white-space: normal; }
