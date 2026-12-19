@@ -307,22 +307,20 @@ body.reading .hero-kick { opacity: 0; visibility: hidden; }
 .epi.hand { font: 500 clamp(1.4rem, 5.6vw, 1.7rem)/1.5 var(--f-hand); }
 .proverb blockquote.hand { font: 600 clamp(1.75rem, 6.8vw, 2.3rem)/1.3 var(--f-hand); }
 .lead.hand { font: 600 clamp(1.5rem, 6vw, 1.9rem)/1.35 var(--f-hand); color: var(--ac); }
-/* Chỉ ký tự đang viết được hé mờ; từ luôn xuống dòng nguyên vẹn. */
+/* Ẩn phần chữ chờ viết; khi chạy, mask được đo theo từng dòng thực tế. */
 .pen-pending { visibility: hidden; }
-.pen-word { display: inline-block; white-space: nowrap; }
-.pen-char {
-  display: inline-block; white-space: pre; opacity: 0;
-  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--pen-progress, 0px) - var(--pen-feather, 2px)), rgba(0,0,0,.82) var(--pen-progress, 0px), transparent calc(var(--pen-progress, 0px) + var(--pen-feather, 2px)), transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--pen-progress, 0px) - var(--pen-feather, 2px)), rgba(0,0,0,.82) var(--pen-progress, 0px), transparent calc(var(--pen-progress, 0px) + var(--pen-feather, 2px)), transparent 100%);
-  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+.quill-ink {
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-origin: border-box; mask-origin: border-box;
+  -webkit-mask-clip: border-box; mask-clip: border-box;
 }
-.pen-char.pen-active { opacity: 1; }
-.pen-char.pen-written { -webkit-mask-image: none; mask-image: none; opacity: 1; }
 .nib {
   position: absolute; left: 0; top: 0; width: 58px; height: 58px; z-index: 6;
   transform-origin: 3px 55px; pointer-events: none; opacity: 0;
   filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)); will-change: transform, opacity;
+  transition: opacity .45s ease;
 }
+.nib.quill-nib-fade { opacity: 0 !important; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
