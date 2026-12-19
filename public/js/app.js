@@ -249,7 +249,7 @@
     items.forEach(function (it) {
       timers.push(setTimeout(function () {
         if (!over) it.sp.style.opacity = '1';
-      }, it.start));
+      }, it.start + 24));
     });
 
     function finish() {
@@ -285,11 +285,9 @@
         var p = Math.max(0, Math.min(1, (elapsed - a.start) / span));
         p = p * p * (3 - 2 * p);
         var x = a.x + (b.x - a.x) * p;
-        var liftPhase = Math.max(0, Math.min(1, (p - 0.62) / 0.38));
-        var lift = Math.sin(liftPhase * Math.PI) * 8;
-        var y = a.y + (b.y - a.y) * p - lift;
-        var wag = Math.sin(elapsed / 155);
-        nib.style.transform = 'translate3d(' + (x - 3.8) + 'px,' + (y - 44) + 'px,0) rotate(' + (-7 + wag * 9) + 'deg)';
+        var y = a.y + (b.y - a.y) * p;
+        /* Thân bút giữ góc cố định; đầu ngòi bám theo vị trí chữ. */
+        nib.style.transform = 'translate3d(' + (x - 3.8) + 'px,' + (y - 44) + 'px,0) rotate(-7deg)';
         nib.style.opacity = '1';
       } else {
         nib.style.opacity = '0';
