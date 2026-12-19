@@ -11,7 +11,7 @@
   /* trả về lỗi có kèm lời giải thích của máy chủ (nếu có) để hiện cho người dùng */
   function chk(r) {
     if (r.ok) return r;
-    return r.json().catch(function () { return {}; }).then(function (d) { var e = new Error(String(r.status)); e.detail = d && d.detail; e.status = r.status; throw e; });
+    return r.json().catch(function () { return {}; }).then(function (d) { var e = new Error(String(r.status)); e.detail = d && d.detail; e.status = r.status; e.code = d && d.error; if (e.code === 'version-mismatch') e.detail = 'Phiên bản dữ liệu truyện chưa đồng bộ với máy chủ. Hãy tải lại trang quản trị rồi thử lưu lại.'; throw e; });
   }
   function lenInfo(textEl, outEl) {
     var raw = textEl.value;
