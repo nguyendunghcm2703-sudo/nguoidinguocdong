@@ -636,9 +636,7 @@ html[data-novol="1"] .rvol { display: none; }
   :root .page .h-story { font-size: 1.6rem; }
 }
 
-/* Bìa sách: chữ viết tay phải tự xuống dòng trong khổ giấy trên màn hình hẹp.
-   Chỉ bỏ white-space:pre ở từng ký tự của câu bìa; không tác động trang truyện
-   hay phép tính vị trí của bút lông. */
+/* Bìa sách: nội dung viết tay giữ nguyên khả năng tự xuống dòng. */
 .cover .epi { width: 100%; min-width: 0; }
 .cover .epi [data-pen] {
   min-width: 0;
@@ -647,7 +645,6 @@ html[data-novol="1"] .rvol { display: none; }
   overflow-wrap: normal;
   word-break: normal;
 }
-.cover .epi [data-pen] .pen-word { white-space: nowrap; }
 
 /* Chiêm nghiệm: giữ toàn bộ nội dung trong khổ trang trên màn hình hẹp.
    Dùng width:auto để không cộng thêm lề của trang vào 100% chiều rộng. */
@@ -689,7 +686,7 @@ html[data-novol="1"] .rvol { display: none; }
 }
 
 
-/* Chữ viết từng ký tự vẫn phải được phép xuống dòng trong khung */
+/* Nội dung nhiều dòng luôn nằm gọn trong khung trang. */
 .page,
 .page > *,
 .page.refl,
@@ -707,5 +704,4 @@ html[data-novol="1"] .rvol { display: none; }
   overflow-wrap: anywhere;
   word-break: normal;
 }
-.pen-char { white-space: normal; }
 
