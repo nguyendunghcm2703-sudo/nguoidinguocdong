@@ -701,18 +701,7 @@ html[data-novol="1"] .rvol { display: none; }
 .pen-char { white-space: normal; }
 
 
-/* Thử nghiệm nét mực viết tay trong Chiêm nghiệm */
-.ink-demo {
-  display: block;
-  width: min(100%, 310px);
-  height: auto;
-  margin: .15rem auto .25rem;
-  color: var(--ac);
-  overflow: visible;
-  opacity: .94;
-}
-.ink-demo .ink-tip { filter: drop-shadow(0 1px 1px rgba(0,0,0,.28)); }
-@media (prefers-reduced-motion: reduce) {
-  .ink-demo .ink-stroke { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
-  .ink-demo .ink-tip { display: none; }
-}
+/* Chữ mẫu An nhiên: nét chữ rõ, ngòi bút chạy theo phần chữ đang lộ. */
+.ink-demo { display:block; width:min(100%,310px); height:auto; margin:.15rem auto .25rem; color:var(--ac); overflow:visible; }
+.ink-demo text { paint-order:stroke fill; }
+.ink-demo .ink-tip { filter:drop-shadow(0 1px 1px rgba(0,0,0,.28)); }
