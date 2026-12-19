@@ -517,49 +517,33 @@
       els.forEach(function (el) { el.classList.remove('pen-pending'); });
       return;
     }
-    var left = els.length, started = [], queue = [], active = false;
-    function pump() {
-      if (active || !queue.length) return;
-      active = true;
-      var el = queue.shift();
-      try {
-        penWrite([el], PEN_CONFIG.speed, function () {
-          active = false;
-          if (--left === 0 && key) penDone(key);
-          pump();
-        });
-      } catch (err) {
-        active = false;
-        el.classList.remove('pen-pending');
-        if (--left === 0 && key) penDone(key);
-        pump();
-      }
-    }
+    var left = els.length, started = [];
     function begin(el) {
       if (started.indexOf(el) >= 0) return;
       started.push(el);
       try { penIO.unobserve(el); } catch (e) {}
-      queue.push(el);
-      pump();
+      try {
+        penWrite([el], PEN_CONFIG.speed, function () {
+          if (--left === 0 && key) penDone(key);
+        });
+      } catch (err) {
+        el.classList.remove('pen-pending');
+        if (--left === 0 && key) penDone(key);
+      }
     }
     penIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        var vh = window.innerHeight || 700, hh = entry.boundingClientRect.height;
-        if (entry.intersectionRatio >= 0.6 || entry.intersectionRect.height >= Math.min(hh * 0.6, vh * 0.45)) begin(entry.target);
+        /* Chỉ bắt đầu khi phần tử thực sự đi vào vùng đọc, không chạy trước lúc người đọc cuộn tới. */
+        var vh = window.innerHeight || 700;
+        var visible = entry.intersectionRect ? entry.intersectionRect.height : 0;
+        var triggerHeight = Math.min(Math.max(24, entry.boundingClientRect.height * .12), vh * .18);
+        if (visible >= triggerHeight) begin(entry.target);
       });
-    }, { threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1] });
-    var safe = setTimeout(function () {
-      els.forEach(function (el) {
-        if (started.indexOf(el) >= 0 || !el.classList.contains('pen-pending')) return;
-        var rc = el.getBoundingClientRect();
-        if (rc.bottom > 0 && rc.top < (window.innerHeight || 700)) begin(el);
-      });
-      setTimeout(function () {
-        els.forEach(function (el) { if (started.indexOf(el) < 0) el.classList.remove('pen-pending'); });
-      }, 8000);
-    }, 2500);
-    penRuns.push({ stop: function () { clearTimeout(safe); } });
+    }, { root: null, rootMargin: '0px 0px -18% 0px', threshold: 0 });
+    penRuns.push({ stop: function () {
+      if (penIO) { penIO.disconnect(); penIO = null; }
+    } });
     els.forEach(function (el) { penIO.observe(el); });
   }
   function rewrite() {
