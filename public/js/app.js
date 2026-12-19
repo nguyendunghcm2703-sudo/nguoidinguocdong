@@ -195,184 +195,213 @@
     if (penIO) { penIO.disconnect(); penIO = null; }
   }
 
-  function penWrite(els, speed, done) {
-    var items = [], cursor = 0, over = false, raf = 0, t0 = 0, run;
-    var resizeObserver = null, resizeTimer = 0, nib;
-    speed = Number(speed) > 0 ? Number(speed) : PEN_CONFIG.speed;
-    function splitChars(value) {
-      if (window.Intl && Intl.Segmenter) {
-        var seg = new Intl.Segmenter('vi', { granularity: 'grapheme' });
-        return Array.from(seg.segment(value), function (x) { return x.segment; });
-      }
-      return Array.from(value.normalize ? value.normalize('NFC') : value);
-    }
-    function isSpace(ch) { return /^\s+$/u.test(ch); }
+  /* Viết trực tiếp trên nội dung gốc: chỉ áp mask, không thay text hoặc dựng lại DOM chữ. */
+  function applyFeatherInk(element) {
+    var raf = 0, observer = null, resizeTimer = 0, ended = false, startedAt = 0;
+    var lines = [], total = 0, nib = null, resolveFinished;
+    var finished = new Promise(function (resolve) { resolveFinished = resolve; });
+    var stageRect = stage.getBoundingClientRect();
+    var speed = PEN_CONFIG.speed;
+    var feather = Math.max(5, PEN_CONFIG.featherBlur * 3);
+    var reduce = REDUCED || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var original = {
+      webkitMaskImage: element.style.webkitMaskImage,
+      maskImage: element.style.maskImage,
+      webkitMaskSize: element.style.webkitMaskSize,
+      maskSize: element.style.maskSize,
+      webkitMaskPosition: element.style.webkitMaskPosition,
+      maskPosition: element.style.maskPosition,
+      webkitMaskRepeat: element.style.webkitMaskRepeat,
+      maskRepeat: element.style.maskRepeat
+    };
 
-    /* Gom ký tự thành từ để trình duyệt chỉ ngắt dòng ở khoảng trắng. */
-    els.forEach(function (el) {
-      var value = el.textContent || '';
-      el.setAttribute('aria-label', value);
-      el.classList.remove('pen-pending');
-      el.textContent = '';
-      var word = null;
-      splitChars(value).forEach(function (ch) {
-        if (isSpace(ch)) {
-          word = null;
-          el.appendChild(document.createTextNode(ch));
-          return;
+    function measure() {
+      var er = element.getBoundingClientRect(), grouped = [];
+      var walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !node.nodeValue.length) continue;
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var rects = range.getClientRects();
+        for (var r = 0; r < rects.length; r++) {
+          var rc = rects[r];
+          if (rc.width < 0.1 || rc.height < 0.1) continue;
+          var top = rc.top - er.top;
+          var found = null;
+          for (var q = 0; q < grouped.length; q++) {
+            if (Math.abs(grouped[q].top - top) < 2) { found = grouped[q]; break; }
+          }
+          if (!found) {
+            found = { top: top, left: rc.left - er.left, right: rc.right - er.left, height: rc.height };
+            grouped.push(found);
+          } else {
+            found.left = Math.min(found.left, rc.left - er.left);
+            found.right = Math.max(found.right, rc.right - er.left);
+            found.height = Math.max(found.height, rc.height);
+          }
         }
-        if (!word) {
-          word = document.createElement('span');
-          word.className = 'pen-word';
-          el.appendChild(word);
-        }
-        var span = document.createElement('span');
-        span.className = 'pen-char';
-        span.setAttribute('aria-hidden', 'true');
-        span.textContent = ch;
-        span.style.setProperty('--pen-progress', '0px');
-        span.style.setProperty('--pen-feather', PEN_CONFIG.featherBlur + 'px');
-        word.appendChild(span);
-        items.push({ sp: span, word: word, start: 0, dur: 0, pause: 0, width: 0, x: 0, y: 0, endX: 0, endY: 0, gapDur: 0, wordBreak: false, lineBreak: false });
-      });
-    });
-
-    /* Đo theo tọa độ của stage để đầu ngòi luôn khớp mép chữ đang hiện. */
-    var stageRect = stage.getBoundingClientRect(), previousRect = null;
-    items.forEach(function (it, index) {
-      var rc = it.sp.getBoundingClientRect();
-      it.x = rc.left - stageRect.left;
-      it.y = rc.bottom - stageRect.top - Math.max(2, rc.height * 0.13);
-      it.endX = rc.right - stageRect.left;
-      it.endY = it.y;
-      var width = Math.max(1, rc.width), travel = 0, wordBreak = false, lineBreak = false;
-      it.width = width;
-      if (previousRect) {
-        lineBreak = Math.abs(rc.top - previousRect.top) > Math.max(3, rc.height * 0.35);
-        wordBreak = it.word !== items[index - 1].word;
-        if (lineBreak) travel = Math.min(280, 90 + Math.abs(rc.top - previousRect.top) / speed * 1000);
-        else if (wordBreak) travel = PEN_CONFIG.staggerDelay;
-        else travel = Math.max(0, rc.left - previousRect.right) / speed * 1000;
-        it.gapDur = travel;
+        range.detach && range.detach();
       }
-      it.wordBreak = wordBreak;
-      it.lineBreak = lineBreak;
-      it.start = cursor + travel;
-      it.dur = width / speed * 1000;
-      var ch = it.sp.textContent;
-      if (/[,;:，；：、]$/.test(ch)) it.pause = 260;
-      else if (/[.!?…。！？]$/.test(ch)) it.pause = 480;
-      cursor = it.start + it.dur + it.pause;
-      previousRect = rc;
-    });
-
-    nib = document.createElement('i');
-    nib.className = 'nib';
-    nib.setAttribute('aria-hidden', 'true');
-    /* Giữ SVG lông vũ hiện có; đầu ngòi nằm ở góc trái-dưới của hình. */
-    nib.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M15 31 L12.4 25 L13.6 25.2 L13 19.6 L14.4 20 L15.6 14.8 L16.8 15.4 L20.4 10.6 L20.8 11.8 L22.6 14.2 L24 9 L25 9.8 L29 6.2 L29.3 7.4 L34 4.4 L34 5.6 L38.6 3 L44 2 C38 8.5 30 16.5 22 24 C19 27 17 29.2 15 31Z" fill="#f6eedb" stroke="#6b5230" stroke-width=".9"/><path d="M18 29.5 L20.6 33.2 L21 32.2 L25 34.6 L25 33.4 L30 33 L29.6 31.8 L34 28.6 L33.4 27.6 L37.6 22.4 L36.8 21.6 L40.4 14.6 L39.5 14 L43 6.4 L44 2 C38 10 28 20 18 29.5Z" fill="#e9dcbd" stroke="#6b5230" stroke-width=".9"/><path d="M20 27 L14.5 23 M23.4 23.4 L17 17.6 M26.8 19.6 L21.6 12.6 M30 16.2 L26.2 9 M33.4 12.6 L31 6.4 M22 28 L24.6 32.6 M26 24.4 L31.5 29.5 M29.6 20.6 L35 25 M33 16.6 L38 19.6 M37 12 L40.6 12.6" stroke="#b39a6c" stroke-width=".6" fill="none"/><path d="M4 42 C12 34 24 20 44 2" stroke="#5a4326" stroke-width="1.6" fill="none"/><path d="M2.2 44.4 L5 40.4 L7.2 42.6Z" fill="#2c1d0c" stroke="none"/></g></svg>';
-    stage.appendChild(nib);
-
-    function revealAll() {
-      items.forEach(function (it) {
-        it.sp.classList.add('pen-written');
-        it.sp.style.setProperty('--pen-progress', '100%');
+      grouped.sort(function (a, b) { return a.top - b.top || a.left - b.left; });
+      var offsetX = er.left - stageRect.left, offsetY = er.top - stageRect.top;
+      lines = grouped.map(function (line, index) {
+        return {
+          x: line.left, y: line.top, width: Math.max(1, line.right - line.left),
+          height: line.height, stageX: offsetX + line.left,
+          stageY: offsetY + line.top + line.height * .82,
+          start: 0, duration: 0, gap: 0
+        };
       });
+      total = 0;
+      lines.forEach(function (line, index) {
+        if (index) {
+          var prev = lines[index - 1];
+          line.gap = Math.max(100, Math.abs(line.stageY - prev.stageY) / speed * 1000);
+          total += line.gap;
+        }
+        line.start = total;
+        line.duration = line.width / speed * 1000;
+        total += line.duration;
+      });
+      return er;
     }
+
+    function makeNib() {
+      nib = document.createElement('i');
+      nib.className = 'nib quill-nib';
+      nib.setAttribute('aria-hidden', 'true');
+      nib.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M15 31 L12.4 25 L13.6 25.2 L13 19.6 L14.4 20 L15.6 14.8 L16.8 15.4 L20.4 10.6 L20.8 11.8 L22.6 14.2 L24 9 L25 9.8 L29 6.2 L29.3 7.4 L34 4.4 L34 5.6 L38.6 3 L44 2 C38 8.5 30 16.5 22 24 C19 27 17 29.2 15 31Z" fill="#f6eedb" stroke="#6b5230" stroke-width=".9"/><path d="M18 29.5 L20.6 33.2 L21 32.2 L25 34.6 L25 33.4 L30 33 L29.6 31.8 L34 28.6 L33.4 27.6 L37.6 22.4 L36.8 21.6 L40.4 14.6 L39.5 14 L43 6.4 L44 2 C38 10 28 20 18 29.5Z" fill="#e9dcbd" stroke="#6b5230" stroke-width=".9"/><path d="M20 27 L14.5 23 M23.4 23.4 L17 17.6 M26.8 19.6 L21.6 12.6 M30 16.2 L26.2 9 M33.4 12.6 L31 6.4 M22 28 L24.6 32.6 M26 24.4 L31.5 29.5 M29.6 20.6 L35 25 M33 16.6 L38 19.6 M37 12 L40.6 12.6" stroke="#b39a6c" stroke-width=".6" fill="none"/><path d="M4 42 C12 34 24 20 44 2" stroke="#5a4326" stroke-width="1.6" fill="none"/><path d="M2.2 44.4 L5 40.4 L7.2 42.6Z" fill="#2c1d0c" stroke="none"/></g></svg>';
+      stage.appendChild(nib);
+    }
+
+    function setMask(elapsed) {
+      var images = [], sizes = [], positions = [], active = null, activeProgress = 0;
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i], p = 0;
+        if (elapsed >= line.start + line.duration) p = line.width;
+        else if (elapsed > line.start) {
+          p = Math.min(line.width, (elapsed - line.start) / Math.max(1, line.duration) * line.width);
+          if (!active) { active = line; activeProgress = p; }
+        }
+        images.push('linear-gradient(90deg, #000 0%, #000 88%, transparent 100%)');
+        sizes.push((p > 0 ? (p / .88 + feather) : 0) + 'px ' + line.height + 'px');
+        positions.push(line.x + 'px ' + line.y + 'px');
+      }
+      if (images.length) {
+        var image = images.join(', ');
+        var size = sizes.join(', ');
+        var position = positions.join(', ');
+        element.style.webkitMaskImage = image;
+        element.style.maskImage = image;
+        element.style.webkitMaskSize = size;
+        element.style.maskSize = size;
+        element.style.webkitMaskPosition = position;
+        element.style.maskPosition = position;
+        element.style.webkitMaskRepeat = 'no-repeat';
+        element.style.maskRepeat = 'no-repeat';
+      }
+      return { line: active, progress: activeProgress };
+    }
+
+    function restoreMask() {
+      element.style.webkitMaskImage = original.webkitMaskImage;
+      element.style.maskImage = original.maskImage;
+      element.style.webkitMaskSize = original.webkitMaskSize;
+      element.style.maskSize = original.maskSize;
+      element.style.webkitMaskPosition = original.webkitMaskPosition;
+      element.style.maskPosition = original.maskPosition;
+      element.style.webkitMaskRepeat = original.webkitMaskRepeat;
+      element.style.maskRepeat = original.maskRepeat;
+      element.classList.remove('quill-ink', 'pen-pending');
+    }
+
     function cleanup() {
       cancelAnimationFrame(raf);
       clearTimeout(resizeTimer);
-      if (resizeObserver) resizeObserver.disconnect();
+      if (observer) observer.disconnect();
       window.removeEventListener('resize', onResize);
-      els.forEach(function (el) { el.removeEventListener('click', skip); });
-      if (nib && nib.parentNode) nib.parentNode.removeChild(nib);
+      element.removeEventListener('click', skip);
+      if (nib && nib.parentNode) {
+        nib.classList.add('quill-nib-fade');
+        window.setTimeout(function () { if (nib && nib.parentNode) nib.parentNode.removeChild(nib); }, 520);
+      }
     }
-    function finish(callDone) {
-      if (over) return;
-      over = true;
-      revealAll();
+
+    function finish() {
+      if (ended) return;
+      ended = true;
+      restoreMask();
       cleanup();
-      var k = penRuns.indexOf(run);
-      if (k >= 0) penRuns.splice(k, 1);
-      if (callDone && done) done();
+      resolveFinished();
     }
-    function skip() { finish(true); }
+    function skip() { finish(); }
     function onResize() {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () {
-        /* Đổi cỡ hoặc xoay máy khi đang viết: hiện trọn câu, không để bút lệch. */
-        finish(true);
-      }, 120);
+      resizeTimer = window.setTimeout(function () {
+        /* Nếu bố cục đổi giữa chừng, hoàn tất an toàn để ngòi không lệch khỏi nét mực. */
+        finish();
+      }, 100);
     }
-    run = { stop: function () { finish(false); } };
-    penRuns.push(run);
-    els.forEach(function (el) { el.addEventListener('click', skip); });
+
+    element.classList.remove('pen-pending');
+    element.classList.add('quill-ink');
+    measure();
+    if (reduce || !lines.length) { finish(); return { stop: finish, finished: finished }; }
+
+    makeNib();
+    element.addEventListener('click', skip);
     if (window.ResizeObserver) {
-      resizeObserver = new ResizeObserver(onResize);
-      els.forEach(function (el) { resizeObserver.observe(el); });
+      observer = new ResizeObserver(onResize);
+      observer.observe(element);
     }
     window.addEventListener('resize', onResize, { passive: true });
+    setMask(0);
 
-    function positionNib(x, y, lift, elapsed) {
-      var bob = Math.sin(elapsed * 0.0054) * 1.35;
-      nib.style.transform = 'translate3d(' + (x - 2.8) + 'px,' + (y - 56 + bob - lift) + 'px,0) rotate(-5deg)';
-      nib.style.opacity = '1';
-    }
     function frame(now) {
-      if (over) return;
-      if (!t0) t0 = now;
-      var elapsed = now - t0;
-      if (!items.length || elapsed >= cursor) { finish(true); return; }
-      var lo = 0, hi = items.length - 1, idx = -1;
-      while (lo <= hi) {
-        var mid = (lo + hi) >> 1;
-        if (items[mid].start <= elapsed) { idx = mid; lo = mid + 1; }
-        else hi = mid - 1;
-      }
-      if (idx < 0) {
-        var first = items[0];
-        positionNib(first.x, first.y, 0, elapsed);
-      } else {
-        /* Chốt ký tự trước khi chuyển sang ký tự kế tiếp, kể cả khi không có quãng nghỉ. */
-        if (idx > 0) {
-          var previous = items[idx - 1];
-          if (!previous.sp.classList.contains('pen-written')) {
-            previous.sp.classList.remove('pen-active');
-            previous.sp.classList.add('pen-written');
-            previous.sp.style.setProperty('--pen-progress', '100%');
-          }
-        }
-        var it = items[idx], local = elapsed - it.start;
-        if (local < it.dur) {
-          if (!it.sp.classList.contains('pen-active')) it.sp.classList.add('pen-active');
-          var p = Math.max(0, Math.min(1, local / Math.max(1, it.dur)));
-          var px = Math.min(it.width, p * it.width);
-          it.sp.style.setProperty('--pen-progress', px + 'px');
-          positionNib(it.x + px, it.y, 0, elapsed);
-        } else {
-          if (!it.sp.classList.contains('pen-written')) {
-            it.sp.classList.remove('pen-active');
-            it.sp.classList.add('pen-written');
-            it.sp.style.setProperty('--pen-progress', '100%');
-          }
-          var next = items[idx + 1];
-          if (next) {
-            var afterChar = elapsed - (it.start + it.dur);
-            if (afterChar <= it.pause) {
-              positionNib(it.endX, it.endY, 0, elapsed);
-            } else {
-              var gp = next.gapDur ? Math.max(0, Math.min(1, (afterChar - it.pause) / next.gapDur)) : 1;
-              var lift = next.wordBreak && !next.lineBreak ? Math.sin(gp * Math.PI) * 5 : 0;
-              positionNib(it.endX + (next.x - it.endX) * gp, it.endY + (next.y - it.endY) * gp, lift, elapsed);
-            }
-          } else {
-            positionNib(it.endX, it.endY, 0, elapsed);
-          }
-        }
+      if (ended) return;
+      if (!startedAt) startedAt = now;
+      var elapsed = now - startedAt;
+      if (elapsed >= total) { finish(); return; }
+      var state = setMask(elapsed), line = state.line;
+      if (line) {
+        var x = line.stageX + state.progress;
+        var y = line.stageY;
+        nib.style.transform = 'translate3d(' + (x - 2) + 'px,' + (y - 44) + 'px,0) rotate(-5deg)';
+        nib.style.opacity = '1';
+      } else if (lines.length) {
+        var first = lines[0];
+        nib.style.transform = 'translate3d(' + (first.stageX - 2) + 'px,' + (first.stageY - 44) + 'px,0) rotate(-5deg)';
+        nib.style.opacity = '1';
       }
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
+    return { stop: finish, finished: finished };
+  }
+
+  /* Điều phối lần lượt các phần tử, mỗi phần tử chỉ có một requestAnimationFrame. */
+  function penWrite(els, speed, done) {
+    var index = 0, current = null, stopped = false, run;
+    function next() {
+      if (stopped) return;
+      if (index >= els.length) {
+        var at = penRuns.indexOf(run);
+        if (at >= 0) penRuns.splice(at, 1);
+        if (done) done();
+        return;
+      }
+      current = applyFeatherInk(els[index++]);
+      current.finished.then(next);
+    }
+    run = { stop: function () {
+      stopped = true;
+      if (current) current.stop();
+      var at = penRuns.indexOf(run);
+      if (at >= 0) penRuns.splice(at, 1);
+    } };
+    penRuns.push(run);
+    next();
   }
   /* always = true: viết lại mỗi lần trang hiện ra (trang bìa). Ngược lại chỉ viết lần đầu. */
   function setupPen(key, always) {
