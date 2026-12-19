@@ -169,7 +169,7 @@
     if (near) near.innerHTML = crowd(7, 200, .78, 3);
   }
 
-  /* ---------- chữ hiện ra như cây bút đang viết ---------- */
+  /* ---------- chữ được viết tuần tự bằng bút lông vũ ---------- */
   var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var penPref = get('tkk-pen');
   if (['auto', 'on', 'off'].indexOf(penPref) < 0) penPref = 'auto';
@@ -195,56 +195,71 @@
   }
 
   function penWrite(els, speed, done) {
-    var items = [], t = 0, over = false, raf = 0, t0 = 0, anims, run, seed = 11;
-    function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var items = [], t = 0, over = false, raf = 0, t0 = 0, anims = [], run, seed = 19;
+    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function splitChars(value) {
+      if (window.Intl && Intl.Segmenter) {
+        var seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+        return Array.from(seg.segment(value), function (x) { return x.segment; });
+      }
+      return Array.from(value);
+    }
+
     var nib = document.createElement('i');
     els.forEach(function (el) {
-      var text = el.textContent;
-      el.setAttribute('aria-label', text);
+      var value = el.textContent || '';
+      el.setAttribute('aria-label', value);
       el.classList.remove('pen-pending');
-      el.innerHTML = text.split(' ').map(function (w) { return '<span class="w" aria-hidden="true">' + w + '</span>'; }).join(' ');
-      [].forEach.call(el.querySelectorAll('.w'), function (sp) {
-        var w = sp.textContent, d = Math.max(170, w.length * speed * (0.8 + r() * 0.5));
-        items.push({ sp: sp, start: t, dur: d });
-        t += d + 40 + r() * 90;                     /* nhấc bút giữa các từ */
-        if (/[,;:]$/.test(w)) t += 220;             /* dừng ở dấu phẩy */
-        else if (/[.!?…]$/.test(w)) t += 420;       /* dừng ở dấu chấm */
-        else if (r() < .08) t += 180;               /* thỉnh thoảng nghĩ một nhịp */
+      el.textContent = '';
+      splitChars(value).forEach(function (ch) {
+        if (/^\s+$/.test(ch)) {
+          el.appendChild(document.createTextNode(ch));
+          t += 48 + rand() * 25;
+          return;
+        }
+        var span = document.createElement('span');
+        span.className = 'pen-char';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = ch;
+        span.style.opacity = '0';
+        el.appendChild(span);
+        var dur = 54 + rand() * 24;
+        items.push({ sp: span, start: t, dur: dur });
+        t += Math.max(25, speed * (0.78 + rand() * 0.42));
+        if (/[,;:，；：、]$/.test(ch)) t += 210;
+        else if (/[.!?…。！？]$/.test(ch)) t += 390;
+        else if (rand() < 0.018) t += 125;
       });
-      t += 380;
+      t += 300;
     });
+
     var total = t;
-    nib.className = 'nib'; nib.setAttribute('aria-hidden', 'true');
-    nib.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46" overflow="visible"><g stroke-linecap="round" stroke-linejoin="round"><path d="M17 29 L33 4 Q35 1 39 2 L40 5 L23 32 Z" fill="#79502c" stroke="#4b301b" stroke-width="1"/><path d="M20 27 L35 3 L38 3 L23 30 Z" fill="#a87945"/><path d="M14 27 Q20 24 25 29 L20 36 Q14 39 7 44 Q9 36 14 27Z" fill="#b7a078" stroke="#745536" stroke-width=".8"/><path d="M14 28 Q18 30 21 34 Q14 39 7 44 Q10 35 14 28Z" fill="#e1d0ad"/><path d="M14 27 L20 23 L27 29 L23 34 L17 32Z" fill="#4a3525" stroke="#342316" stroke-width=".8"/><path d="M14 28 L19 31 M12 31 L18 34 M10 35 L16 37 M8 39 L13 40 M16 28 L21 32 M18 26 L23 30" fill="none" stroke="#806344" stroke-width=".65"/><path d="M7 44 Q10 38 14 34 Q11 41 7 44Z" fill="#282016"/><path d="M17 27 L33 4" stroke="#d4ad77" stroke-width=".8"/><path d="M20 25 L25 28" stroke="#d7bd91" stroke-width="1.1"/><path d="M7 44 Q10 41 13 38" stroke="#3b291b" stroke-width="1.1"/></g></svg>';
+    nib.className = 'nib';
+    nib.setAttribute('aria-hidden', 'true');
+    nib.innerHTML = '<svg viewBox="0 0 46 46" width="46" height="46" overflow="visible"><g stroke-linejoin="round" stroke-linecap="round"><path d="M15 31 L12.4 25 L13.6 25.2 L13 19.6 L14.4 20 L15.6 14.8 L16.8 15.4 L20.4 10.6 L20.8 11.8 L22.6 14.2 L24 9 L25 9.8 L29 6.2 L29.3 7.4 L34 4.4 L34 5.6 L38.6 3 L44 2 C38 8.5 30 16.5 22 24 C19 27 17 29.2 15 31Z" fill="#f6eedb" stroke="#6b5230" stroke-width=".9"/><path d="M18 29.5 L20.6 33.2 L21 32.2 L25 34.6 L25 33.4 L30 33 L29.6 31.8 L34 28.6 L33.4 27.6 L37.6 22.4 L36.8 21.6 L40.4 14.6 L39.5 14 L43 6.4 L44 2 C38 10 28 20 18 29.5Z" fill="#e9dcbd" stroke="#6b5230" stroke-width=".9"/><path d="M20 27 L14.5 23 M23.4 23.4 L17 17.6 M26.8 19.6 L21.6 12.6 M30 16.2 L26.2 9 M33.4 12.6 L31 6.4 M22 28 L24.6 32.6 M26 24.4 L31.5 29.5 M29.6 20.6 L35 25 M33 16.6 L38 19.6 M37 12 L40.6 12.6" stroke="#b39a6c" stroke-width=".6" fill="none"/><path d="M4 42 C12 34 24 20 44 2" stroke="#5a4326" stroke-width="1.6" fill="none"/><path d="M2.2 44.4 L5 40.4 L7.2 42.6Z" fill="#2c1d0c" stroke="none"/></g></svg>';
     stage.appendChild(nib);
-    var MASK = 'linear-gradient(103deg, #000 0, #000 58%, transparent 100%)';
-    anims = [];
+
     try {
-    items.forEach(function (it) {
-      var st = it.sp.style;
-      st.webkitMaskImage = st.maskImage = MASK;
-      st.webkitMaskSize = st.maskSize = '300% 100%';
-      st.webkitMaskRepeat = st.maskRepeat = 'no-repeat';
-      var eff = { duration: it.dur, delay: it.start, easing: 'cubic-bezier(.35,.1,.5,1)', fill: 'both' };
-      anims.push(it.sp.animate(
-        [{ webkitMaskPosition: '100% 0', maskPosition: '100% 0' }, { webkitMaskPosition: '0% 0', maskPosition: '0% 0' }], eff));
-      anims.push(it.sp.animate(   /* mực còn ướt, đậm rồi nhạt dần */
-        [{ textShadow: '0 0 2px currentColor, 0 0 4px rgba(125,75,28,.22)' }, { textShadow: '0 0 1.5px currentColor, 0 0 2px rgba(125,75,28,.14)', offset: .38 }, { textShadow: '0 0 0 transparent' }],
-        { duration: it.dur + 650, delay: it.start, easing: 'linear', fill: 'both' }));
-    });
+      items.forEach(function (it) {
+        anims.push(it.sp.animate(
+          [{ opacity: 0, filter: 'blur(.55px)' }, { opacity: 1, filter: 'blur(0)' }],
+          { duration: it.dur, delay: it.start, easing: 'cubic-bezier(.2,.65,.3,1)', fill: 'both' }
+        ));
+      });
     } catch (err) {
       anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
-      items.forEach(function (it) { it.sp.style.webkitMaskImage = it.sp.style.maskImage = ''; });
+      items.forEach(function (it) { it.sp.style.opacity = '1'; });
       if (nib.parentNode) nib.parentNode.removeChild(nib);
       if (done) done();
       return;
     }
+
     function finish() {
       if (over) return;
       over = true;
       cancelAnimationFrame(raf);
       anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
-      items.forEach(function (it) { it.sp.style.webkitMaskImage = it.sp.style.maskImage = ''; });
+      items.forEach(function (it) { it.sp.style.opacity = '1'; it.sp.style.filter = 'none'; });
       if (nib.parentNode) nib.parentNode.removeChild(nib);
       var k = penRuns.indexOf(run); if (k >= 0) penRuns.splice(k, 1);
       els.forEach(function (el) { el.removeEventListener('click', skip); });
@@ -253,21 +268,27 @@
     run = { stop: finish };
     penRuns.push(run);
     els.forEach(function (el) { el.addEventListener('click', skip); });
+
     function frame(now) {
       if (over) return;
       if (!t0) t0 = now;
-      var e = now - t0;
-      if (e >= total) { finish(); if (done) done(); return; }
+      var elapsed = now - t0;
+      if (elapsed >= total) { finish(); if (done) done(); return; }
       var cur = null;
       for (var k = 0; k < items.length; k++) {
-        if (e >= items[k].start && e <= items[k].start + items[k].dur) { cur = items[k]; break; }
+        if (elapsed >= items[k].start && elapsed <= items[k].start + items[k].dur) { cur = items[k]; break; }
       }
       if (cur) {
-        var rc = cur.sp.getBoundingClientRect(), sg = stage.getBoundingClientRect(), p = (e - cur.start) / cur.dur;
-        var wob = Math.sin(e / 55) * rc.height * .07 + Math.sin(e / 23) * 1.2;
-        nib.style.transform = 'translate(' + (rc.left - sg.left + rc.width * p - 3.8) + 'px,' + (rc.top - sg.top + rc.height * .74 + wob - 54) + 'px) rotate(' + (Math.sin(e / 90) * 3 + Math.sin(e / 210) * 2 - 4) + 'deg)';
+        var rc = cur.sp.getBoundingClientRect(), sg = stage.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, (elapsed - cur.start) / cur.dur));
+        var sway = Math.sin(elapsed / 170) * 1.5;
+        var x = rc.left - sg.left + rc.width * p;
+        var y = rc.top - sg.top + rc.height * .78 + sway;
+        nib.style.transform = 'translate(' + (x - 3.8) + 'px,' + (y - 54) + 'px) rotate(' + (-5 + Math.sin(elapsed / 260) * 2.2) + 'deg)';
         nib.style.opacity = '1';
-      } else nib.style.opacity = '0';
+      } else {
+        nib.style.opacity = '0';
+      }
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
@@ -280,7 +301,7 @@
     if (!always && key && penSeen(key)) return;
     els.forEach(function (el) { el.classList.add('pen-pending'); });
     if (always) {
-      var tm = setTimeout(function () { penWrite(els, 26); }, 700);
+      var tm = setTimeout(function () { penWrite(els, 29); }, 700);
       penRuns.push({ stop: function () { clearTimeout(tm); } });
       return;
     }
@@ -289,29 +310,29 @@
       return;
     }
     var left = els.length, started = [];
-    function begin(t) {
-      if (started.indexOf(t) >= 0) return;
-      started.push(t);
-      try { penIO.unobserve(t); } catch (e) {}
-      try { penWrite([t], 46, function () { if (--left === 0 && key) penDone(key); }); }
-      catch (err) { t.classList.remove('pen-pending'); if (--left === 0 && key) penDone(key); }
+    function begin(el) {
+      if (started.indexOf(el) >= 0) return;
+      started.push(el);
+      try { penIO.unobserve(el); } catch (e) {}
+      try { penWrite([el], 29, function () { if (--left === 0 && key) penDone(key); }); }
+      catch (err) { el.classList.remove('pen-pending'); if (--left === 0 && key) penDone(key); }
     }
-    penIO = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var vh = window.innerHeight || 700, hh = en.boundingClientRect.height;
-        /* đoạn dài hơn màn hình thì không bao giờ đủ 60%: cho viết khi đã thấy phần lớn màn hình */
-        if (en.intersectionRatio >= 0.6 || en.intersectionRect.height >= Math.min(hh * 0.6, vh * 0.45)) begin(en.target);
+    penIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var vh = window.innerHeight || 700, hh = entry.boundingClientRect.height;
+        if (entry.intersectionRatio >= 0.6 || entry.intersectionRect.height >= Math.min(hh * 0.6, vh * 0.45)) begin(entry.target);
       });
     }, { threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1] });
-    /* chốt an toàn: chữ không bao giờ bị ẩn mãi */
     var safe = setTimeout(function () {
       els.forEach(function (el) {
         if (started.indexOf(el) >= 0 || !el.classList.contains('pen-pending')) return;
         var rc = el.getBoundingClientRect();
         if (rc.bottom > 0 && rc.top < (window.innerHeight || 700)) begin(el);
       });
-      setTimeout(function () { els.forEach(function (el) { if (started.indexOf(el) < 0) el.classList.remove('pen-pending'); }); }, 8000);
+      setTimeout(function () {
+        els.forEach(function (el) { if (started.indexOf(el) < 0) el.classList.remove('pen-pending'); });
+      }, 8000);
     }, 2500);
     penRuns.push({ stop: function () { clearTimeout(safe); } });
     els.forEach(function (el) { penIO.observe(el); });
@@ -320,7 +341,7 @@
     var el = stage.querySelector('[data-pen]');
     if (!el || !document.body.animate || REDUCED) return;
     penStop();
-    penWrite([el], 46);
+    penWrite([el], 29);
   }
 
   /* ---------- các trang ---------- */
