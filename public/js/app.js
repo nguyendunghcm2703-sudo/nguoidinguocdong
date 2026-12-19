@@ -220,40 +220,77 @@
 
     function measure() {
       stageRect = stage.getBoundingClientRect();
-      var er = element.getBoundingClientRect(), grouped = [];
+      var er = element.getBoundingClientRect(), grouped = [], canvas = document.createElement('canvas');
+      var ctx = canvas.getContext('2d');
       var walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       var node;
       while ((node = walker.nextNode())) {
         if (!node.nodeValue || !node.nodeValue.length) continue;
-        var range = document.createRange();
-        range.selectNodeContents(node);
-        var rects = range.getClientRects();
-        for (var r = 0; r < rects.length; r++) {
-          var rc = rects[r];
-          if (rc.width < 0.1 || rc.height < 0.1) continue;
-          var top = rc.top - er.top;
-          var found = null;
-          for (var q = 0; q < grouped.length; q++) {
-            if (Math.abs(grouped[q].top - top) < 2) { found = grouped[q]; break; }
-          }
-          if (!found) {
-            found = { top: top, left: rc.left - er.left, right: rc.right - er.left, height: rc.height };
-            grouped.push(found);
-          } else {
-            found.left = Math.min(found.left, rc.left - er.left);
-            found.right = Math.max(found.right, rc.right - er.left);
-            found.height = Math.max(found.height, rc.height);
-          }
+        var style = window.getComputedStyle(node.parentElement || element);
+        ctx.font = style.font || (style.fontSize + ' ' + style.fontFamily);
+        var fontSize = parseFloat(style.fontSize) || 16;
+        var segments = [];
+        if (window.Intl && Intl.Segmenter) {
+          var segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+          segments = Array.from(segmenter.segment(node.nodeValue), function (part) {
+            return { text: part.segment, index: part.index, end: part.index + part.segment.length };
+          });
+        } else {
+          var offset = 0;
+          Array.from(node.nodeValue).forEach(function (part) {
+            segments.push({ text: part, index: offset, end: offset + part.length });
+            offset += part.length;
+          });
         }
-        range.detach && range.detach();
+        for (var g = 0; g < segments.length; g++) {
+          var part = segments[g], range = document.createRange();
+          range.setStart(node, part.index);
+          range.setEnd(node, part.end);
+          var rects = range.getClientRects();
+          for (var r = 0; r < rects.length; r++) {
+            var rc = rects[r];
+            if (rc.width < 0.1 || rc.height < 0.1) continue;
+            var top = rc.top - er.top, found = null;
+            for (var q = 0; q < grouped.length; q++) {
+              if (Math.abs(grouped[q].top - top) < 2) { found = grouped[q]; break; }
+            }
+            if (!found) {
+              found = { top: top, left: rc.left - er.left, right: rc.right - er.left, height: rc.height, glyphs: [] };
+              grouped.push(found);
+            } else {
+              found.left = Math.min(found.left, rc.left - er.left);
+              found.right = Math.max(found.right, rc.right - er.left);
+              found.height = Math.max(found.height, rc.height);
+            }
+            var metrics = ctx.measureText(part.text);
+            var ascent = metrics.actualBoundingBoxAscent || fontSize * .72;
+            var descent = metrics.actualBoundingBoxDescent || fontSize * .18;
+            var lineHeight = parseFloat(style.lineHeight);
+            if (!isFinite(lineHeight)) lineHeight = rc.height;
+            var baseline = rc.top + (rc.height - fontSize) / 2 + fontSize * .8;
+            var glyphY = baseline + (descent - ascent) / 2;
+            found.glyphs.push({
+              x: (rc.left + rc.right) / 2 - er.left,
+              y: glyphY - er.top,
+              width: Math.max(1, rc.width),
+              top: top,
+              height: rc.height
+            });
+          }
+          range.detach && range.detach();
+        }
       }
       grouped.sort(function (a, b) { return a.top - b.top || a.left - b.left; });
       var offsetX = er.left - stageRect.left, offsetY = er.top - stageRect.top;
       lines = grouped.map(function (line) {
+        line.glyphs.sort(function (a, b) { return a.x - b.x; });
         return {
           x: line.left, y: line.top, width: Math.max(1, line.right - line.left),
           height: line.height, stageX: offsetX + line.left,
           stageY: offsetY + line.top + line.height * .58,
+          glyphs: line.glyphs.map(function (glyph) {
+            return { x: glyph.x, y: offsetY + glyph.y };
+          }),
           start: 0, duration: 0, gap: 0
         };
       });
@@ -308,6 +345,21 @@
         element.style.maskRepeat = 'no-repeat';
       }
       return { line: active, progress: activeProgress };
+    }
+
+    function glyphPosition(line, x) {
+      var points = line.glyphs;
+      if (!points || !points.length) return line.stageY;
+      if (x <= points[0].x) return points[0].y;
+      for (var i = 1; i < points.length; i++) {
+        if (x <= points[i].x) {
+          var left = points[i - 1], right = points[i];
+          var span = Math.max(1, right.x - left.x);
+          var t = Math.max(0, Math.min(1, (x - left.x) / span));
+          return left.y + (right.y - left.y) * t;
+        }
+      }
+      return points[points.length - 1].y;
     }
 
     function restoreMask() {
@@ -375,7 +427,7 @@
       var state = setMask(elapsed), line = state.line;
       if (line) {
         var x = line.stageX + state.progress;
-        var y = line.stageY;
+        var y = glyphPosition(line, state.progress);
         nib.style.transform = 'translate3d(' + (x - 2) + 'px,' + (y - 44) + 'px,0) rotate(-5deg)';
         nib.style.opacity = '1';
       } else if (lines.length) {
@@ -387,13 +439,13 @@
           var gapSpan = Math.max(1, nextLine.start - gapStart);
           var glide = Math.max(0, Math.min(1, (elapsed - gapStart) / gapSpan));
           var fromX = prevLine.stageX + prevLine.width;
-          var fromY = prevLine.stageY;
-          var toX = nextLine.stageX, toY = nextLine.stageY;
+          var fromY = glyphPosition(prevLine, prevLine.width);
+          var toX = nextLine.stageX, toY = glyphPosition(nextLine, 0);
           var lift = Math.sin(glide * Math.PI) * 5;
           nib.style.transform = 'translate3d(' + (fromX + (toX - fromX) * glide - 2) + 'px,' + (fromY + (toY - fromY) * glide - lift - 44) + 'px,0) rotate(-5deg)';
         } else {
           var first = lines[0];
-          nib.style.transform = 'translate3d(' + (first.stageX - 2) + 'px,' + (first.stageY - 44) + 'px,0) rotate(-5deg)';
+          nib.style.transform = 'translate3d(' + (first.stageX - 2) + 'px,' + (glyphPosition(first, 0) - 44) + 'px,0) rotate(-5deg)';
         }
         nib.style.opacity = '1';
       }
@@ -428,8 +480,6 @@
     }
     return { stop: finish, finished: finished };
   }
-
-  /* Điều phối lần lượt các phần tử, mỗi phần tử chỉ có một requestAnimationFrame. */
   function penWrite(els, speed, done) {
     var index = 0, current = null, stopped = false, run;
     function next() {
