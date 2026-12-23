@@ -135,6 +135,7 @@ function cleanStories(list) {
     var topic = txt(s.topic, 80);
     if (['Hạnh phúc quanh đây', 'Hiểu để thương', 'Ngộ'].indexOf(topic) >= 0) o.topic = topic;
     if (s.kind === 'real' || s.kind === 'idea') o.kind = s.kind;
+    if (s.hidden === true) o.hidden = true;
     o.paras = paras;
     o.proverb = { text: ptext };
     var by = txt(pv.by, 200); if (by) o.proverb.by = by;
