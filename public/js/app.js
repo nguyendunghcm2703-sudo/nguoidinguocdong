@@ -72,7 +72,6 @@
   var stripEl = document.getElementById('strip');
   var posEl = document.getElementById('pos');
   var prevB = document.getElementById('prev');
-  var tocB = document.getElementById('tocB');
   var nextB = document.getElementById('next');
   var noteEl = document.getElementById('note');
   var SKINS = ['co', 'den', 'sang', 'toi'];
@@ -177,14 +176,10 @@
 
   /* ---------- chữ được viết tuần tự bằng bút lông vũ ---------- */
   var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var penPref = get('tkk-pen');
-  if (['auto', 'on', 'off'].indexOf(penPref) < 0) penPref = 'auto';
   var penRuns = [], penIO = null;
 
-  function penOn() {
-    if (REDUCED || penPref === 'off') return false;
-    return true;
-  }
+  /* Hiệu ứng mặc định bật; chỉ tôn trọng thiết lập giảm chuyển động của hệ điều hành. */
+  function penOn() { return !REDUCED; }
   function penSeen(key) { try { return JSON.parse(get('tkk-penned') || '[]').indexOf(key) >= 0; } catch (e) { return false; } }
   function penDone(key) {
     try {
@@ -588,15 +583,6 @@
       '</article>';
   }
 
-  function penPrefHtml() {
-    var o = [['auto', 'Theo thiết bị'], ['on', 'Bật'], ['off', 'Tắt']];
-    return '<section class="settings"><h2 class="h2">Cài đặt</h2>' +
-      '<div class="set-row"><span>Hiệu ứng cây bút</span><div class="chips" role="group" aria-label="Hiệu ứng cây bút">' +
-      o.map(function (x) { return '<button class="chip" data-act="penpref" data-v="' + x[0] + '" aria-pressed="' + (penPref === x[0]) + '">' + x[1] + '</button>'; }).join('') +
-      '</div></div>' +
-      '<p class="src">Nếu bạn không thấy chữ được viết ra, hãy chọn “Bật”. Máy của bạn có thể đang tắt hiệu ứng chuyển động.</p></section>';
-  }
-
   function toc() {
     var d = S[dayPick()], lr = lastPage();
     var list = TOPICS.concat(OTHER).map(function (t) {
@@ -619,12 +605,13 @@
       '</div>' +
       resume +
       '<details class="kept"><summary>' + ICO.heart + '<span>Đã ghi tâm</span></summary>' + savedHtml(false) + '</details>' +
-      list + penPrefHtml() + '</article>';
+      list + '</article>';
   }
 
   function story(s) {
     var on = isSaved('s:' + s.id), num = S.indexOf(s) + 1;
     return '<article class="page story">' +
+      '<button class="story-back" data-act="toc">← Mục lục</button>' +
       '<p class="kick">' + (topicOf(s) === OTHER ? '' : topicOf(s) + ' · ') + 'Truyện ' + num + ' / ' + S.length + (s.kind === 'real' ? ' · Chuyện có thật' : '') + '</p>' +
       '<h1 class="h-story">' + s.title + '</h1>' +
       listenBar(s.id) +
@@ -688,7 +675,6 @@
     setupPen(o.penKey, !!o.penAlways);
     drawStrip(o.cur);
     stripEl.hidden = o.menu === 'refl' || !(o.cur >= 0);
-    tocB.hidden = o.menu === 'refl' || !(o.cur >= 0);
     posEl.textContent = o.pos;
     navPrev = o.prev || null; navNext = o.next || null;
     prevB.style.visibility = navPrev ? 'visible' : 'hidden';
@@ -1138,7 +1124,6 @@
     posEl.textContent = 'Trang ' + (i + 1) + ' / ' + TOTAL;
     drawStrip(index);
     stripEl.hidden = false;
-    tocB.hidden = false;
     navPrev = i > 0 ? function () { go(i - 1, 'prev'); } : null;
     navNext = i < LAST ? function () { go(i + 1, 'next'); } : null;
     prevB.style.visibility = navPrev ? 'visible' : 'hidden';
@@ -1219,11 +1204,6 @@
     else if (a === 'skin') { skin = b.getAttribute('data-v'); put('tkk-skin', skin); applySkin(); closeSkin(); note('Giao diện: ' + SKIN_NAME[skin]); }
     else if (a === 'skinMenu') { var pp = document.getElementById('skinpop'); pp.hidden = !pp.hidden; b.setAttribute('aria-expanded', String(!pp.hidden)); }
     else if (a === 'rewrite') rewrite();
-    else if (a === 'penpref') {
-      penPref = b.getAttribute('data-v'); put('tkk-pen', penPref);
-      [].forEach.call(document.querySelectorAll('[data-act="penpref"]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      note('Hiệu ứng cây bút: ' + ({ auto: 'theo thiết bị', on: 'bật', off: 'tắt' })[penPref]);
-    }
     else if (a === 'card') openCard();
     else if (a === 'shShare') shareCard();
     else if (a === 'shSave') saveCard();
