@@ -28,7 +28,7 @@
     if (cs && cs.version === STORY_VERSION && goodStories(cs.stories)) B.stories = cs.stories;
     else if (cs) localStorage.removeItem('tkk-stories');
   } catch (e) {}
-  var S = arrange(B.stories);
+  var S = arrange(B.stories).filter(function (s) { return s.hidden !== true; });
   var X = window.CHIEM_NGHIEM || { sections: [] };
   var RBASE = X.sections || [], R = RBASE.slice();
   /* điều lưu trên máy chủ: cùng id (hoặc cùng tiêu đề) với một mục có sẵn thì thay đúng mục đó, còn lại thì thêm vào cuối */
