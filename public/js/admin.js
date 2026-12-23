@@ -504,8 +504,9 @@
       var same = k > 0, sameN = k < S.length - 1;
       var baseStory = BASE_S.find(function (x) { return x.id === s.id; });
       var topicLabel = s.topic || (baseStory && baseStory.topic) || 'Truyện khác';
-      html += '<div class="adm-cn"><b>' + (k + 1) + '. ' + esc(s.title) + '</b><p class="src">' + esc(topicLabel) + (s.kind === 'real' ? ' · có thật' : '') + '</p><p>' + esc(s.paras[0]).slice(0, 120) + '…</p>' +
+      html += '<div class="adm-cn"><b>' + (k + 1) + '. ' + esc(s.title) + '</b><p class="src">' + esc(topicLabel) + (s.kind === 'real' ? ' · có thật' : '') + (s.hidden ? ' · <strong>ĐANG ẨN</strong>' : ' · Đang hiển thị') + '</p><p>' + esc(s.paras[0]).slice(0, 120) + '…</p>' +
         '<span class="ops"><button class="mini" data-a="sedit" data-k="' + k + '">Sửa</button>' +
+        '<button class="mini" data-a="stoggle" data-k="' + k + '">' + (s.hidden ? 'Hiện truyện' : 'Ẩn truyện') + '</button>' +
         (same ? '<button class="mini" data-a="stop" data-k="' + k + '">Đầu</button><button class="mini" data-a="sup" data-k="' + k + '">Lên</button>' : '') +
         (sameN ? '<button class="mini" data-a="sdown" data-k="' + k + '">Xuống</button><button class="mini" data-a="sbot" data-k="' + k + '">Cuối</button>' : '') +
         '<button class="mini" data-a="sdel" data-k="' + k + '">Xóa</button></span></div>';
@@ -538,6 +539,7 @@
       if (!/^https?:\/\/\S+$/i.test(url) || !name) { note('Truyện lấy từ báo cần tên nguồn và đường dẫn bắt đầu bằng https://'); return; }
       o.kind = kind;
     }
+    if (stEditing !== null && S[stEditing].hidden === true) o.hidden = true;
     o.paras = paras; o.proverb = { text: prov };
     if ($('stBy').value.trim()) o.proverb.by = $('stBy').value.trim();
     o.task = $('stTask').value.trim();
@@ -552,6 +554,13 @@
   $('stList').addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return;
     var k = parseInt(b.getAttribute('data-k'), 10), a = b.getAttribute('data-a'), before = S.slice(), was = stRemote, gone = null;
+    if (a === 'stoggle') {
+      if (!S[k]) return;
+      S[k].hidden = S[k].hidden !== true;
+      saveStories().then(function () { renderSt(); renderRec(); note(S[k] && S[k].hidden ? 'Đã ẩn truyện' : 'Đã hiện truyện'); })
+        .catch(function (e) { S = before; stRemote = was; renderSt(); note(e && e.detail ? e.detail : 'Không lưu được.'); });
+      return;
+    }
     if (a === 'sedit') {
       var s = S[k]; stEditing = k;
       $('stTitle').value = s.title; $('stTopic').value = s.topic || ''; $('stText').value = s.paras.join('\n\n'); lenInfo($('stText'), $('stCount'));
