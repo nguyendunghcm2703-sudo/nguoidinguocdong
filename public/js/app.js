@@ -72,6 +72,7 @@
   var stripEl = document.getElementById('strip');
   var posEl = document.getElementById('pos');
   var prevB = document.getElementById('prev');
+  var tocB = document.getElementById('tocB');
   var nextB = document.getElementById('next');
   var noteEl = document.getElementById('note');
   var SKINS = ['co', 'den', 'sang', 'toi'];
@@ -615,10 +616,6 @@
       '<div class="btns"><button class="chip" data-act="goto" data-n="' + (dayPick() + FIRST) + '">Đọc truyện “' + d.title + '”</button></div></section>' +
       '<div class="dual">' +
       '<button class="dcard" data-act="bookListen"><b>Nghe</b><em data-bl>Nghe cả sách</em><small>Phát liên tục từ truyện đầu đến truyện cuối, tự sang trang</small></button>' +
-      '<button class="dcard" data-act="refl"><b>Chiêm nghiệm</b>' +
-        '<span class="dq">Khi những điều ta từng tin không còn đứng vững trước thực tế.</span>' +
-        '<span class="dv">Trải qua một cuộc bể dâu,<br>Những điều trông thấy mà đau đớn lòng.</span>' +
-        '<em>Những điều chiêm nghiệm về cuộc đời</em><small>' + R.length + ' điều chung, và chỗ để bạn tự viết</small></button>' +
       '</div>' +
       resume +
       '<details class="kept"><summary>' + ICO.heart + '<span>Đã ghi tâm</span></summary>' + savedHtml(false) + '</details>' +
@@ -691,6 +688,7 @@
     setupPen(o.penKey, !!o.penAlways);
     drawStrip(o.cur);
     stripEl.hidden = o.menu === 'refl' || !(o.cur >= 0);
+    tocB.hidden = o.menu === 'refl' || !(o.cur >= 0);
     posEl.textContent = o.pos;
     navPrev = o.prev || null; navNext = o.next || null;
     prevB.style.visibility = navPrev ? 'visible' : 'hidden';
@@ -785,6 +783,10 @@
       '<p class="kick">Chiêm nghiệm</p>' +
       '<h1 class="h-story">Những điều chiêm nghiệm về cuộc đời</h1>' +
       '<p class="lead">Khi ta nhận ra những điều mình từng ngộ nhận</p>' +
+      '<section class="today refl-intro"><span class="t-lab">Một chút để suy ngẫm</span>' +
+        '<q>Khi những điều ta từng tin không còn đứng vững trước thực tế.</q>' +
+        '<p class="dv">Trải qua một cuộc bể dâu,<br>Những điều trông thấy mà đau đớn lòng.</p>' +
+        '<small>' + R.length + ' điều chung, và chỗ để bạn tự viết</small></section>' +
       (reflTab === 'common' && R.length ? '<div class="btns refl-all"><button class="btn ghost" data-act="reflListen">' + ICO.speak + '<span data-bl data-lab="Nghe tất cả">Nghe tất cả</span></button></div>' : '') +
       '<div class="pills" role="tablist" aria-label="Loại chiêm nghiệm">' +
       '<button class="pill" role="tab" data-act="reflTab" data-tab="common" aria-selected="' + (reflTab === 'common') + '">Chung</button>' +
@@ -1136,6 +1138,7 @@
     posEl.textContent = 'Trang ' + (i + 1) + ' / ' + TOTAL;
     drawStrip(index);
     stripEl.hidden = false;
+    tocB.hidden = false;
     navPrev = i > 0 ? function () { go(i - 1, 'prev'); } : null;
     navNext = i < LAST ? function () { go(i + 1, 'next'); } : null;
     prevB.style.visibility = navPrev ? 'visible' : 'hidden';
