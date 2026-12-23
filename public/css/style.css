@@ -705,3 +705,7 @@ html[data-novol="1"] .rvol { display: none; }
   word-break: normal;
 }
 
+
+/* Nút quay lại mục lục nằm ở đầu truyện, tách khỏi điều hướng lật trang. */
+.story-back { justify-self: start; min-height: 40px; padding: .35rem .15rem; border: 0; background: none; color: var(--ac); font: 500 .9rem/1.3 var(--f-ui); cursor: pointer; }
+.story-back:hover { text-decoration: underline; }
