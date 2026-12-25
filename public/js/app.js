@@ -738,6 +738,7 @@
 
   /* ---------- khu Chiêm nghiệm: Chung (admin thêm) và Của bạn (tự viết) ---------- */
   var reflTab = 'common';
+  var reflListScrollY = 0;
   function commonHtml() {
     var c = X.closing, sp = X.spirit || [];
     /* danh sách đứng trước lời dặn, để mở ra là thấy ngay điều để chọn */
@@ -762,9 +763,10 @@
       (tam.own.length ? '<div class="btns"><button class="btn ghost" data-act="tamCopy">Sao chép tất cả</button></div>' : '') +
       '<p class="src">Những điều bạn tự viết chỉ lưu trên thiết bị này. Xóa dữ liệu trình duyệt hoặc đổi máy thì sẽ mất, nên hãy sao chép một bản để giữ.</p>';
   }
-  function showReflList(dir, tab, keep) {
+  function showReflList(dir, tab, keep, historyMode) {
     curStory = null; view = 'refl';
     if (tab) reflTab = tab;
+    if (historyMode !== 'pop') history.replaceState(Object.assign({}, history.state || {}, { tkkRefl: 'list', tab: reflTab }), '', '/');
     var html = '<article class="page refl refl-home">' +
       '<p class="kick">Chiêm nghiệm</p>' +
       '<h1 class="h-story">Những điều chiêm nghiệm về cuộc đời</h1>' +
@@ -785,13 +787,22 @@
       next: (reflTab === 'common' && R.length) ? function () { showRefl(0, 'next'); } : null,
       penKey: 'refl-list'
     });
+    if (historyMode === 'pop') window.requestAnimationFrame(function () { window.scrollTo(0, reflListScrollY); });
   }
 
-  function showRefl(k, dir) {
+  function showRefl(k, dir, historyMode) {
     var s = R[k]; if (!s) { showReflList(dir, 'common'); return; }
     var ref = 'r:' + rid(s, k), on = isSaved(ref);
     curStory = null; view = 'refl';
+    if (historyMode !== 'pop') {
+      var nextState = Object.assign({}, history.state || {}, { tkkRefl: 'detail', id: s.id });
+      if (history.state && history.state.tkkRefl === 'list') {
+        reflListScrollY = window.scrollY;
+        history.pushState(nextState, '', '/?chiem-nghiem=' + encodeURIComponent(s.id));
+      } else history.replaceState(nextState, '', '/?chiem-nghiem=' + encodeURIComponent(s.id));
+    }
     var html = '<article class="page refl">' +
+      '<button class="refl-back" type="button" data-act="reflBack">← Tất cả chiêm nghiệm</button>' +
       '<p class="kick">Chiêm nghiệm · ' + (k + 1) + ' trong ' + R.length + '</p>' +
       '<h1 class="h-story">' + esc(s.title) + '</h1>' +
       listenBar('r-' + rid(s, k)) +
@@ -799,7 +810,7 @@
       '<div class="acts"><button class="chip" data-act="save" data-ref="' + ref + '" aria-pressed="' + on + '">' + ICO.heart + '<span>' + (on ? 'Đã ghi tâm' : 'Ghi tâm') + '</span></button></div>' +
       '</article>';
     mount(html, {
-      menu: 'refl', refl: true, cur: -1, dir: dir || 'next', pos: 'Chiêm nghiệm ' + (k + 1) + ' / ' + R.length,
+      menu: 'refl', refl: true, cur: -1, dir: dir || 'next', pos: 'Chiêm nghiệm ' + (k + 1) + ' / ' + R.length, keepPath: true,
       prev: function () { if (k > 0) showRefl(k - 1, 'prev'); else showReflList('prev', 'common'); },
       next: function () { if (k < R.length - 1) showRefl(k + 1, 'next'); else showReflList('next', 'common'); }
     });
@@ -1157,6 +1168,15 @@
     window.prompt('Sao chép liên kết này:', url);
   }
 
+  window.addEventListener('popstate', function (event) {
+    var state = event.state || {};
+    if (state.tkkRefl === 'list') showReflList('prev', state.tab || 'common', true, 'pop');
+    else if (state.tkkRefl === 'detail') {
+      var index = R.findIndex(function (item) { return item.id === state.id; });
+      if (index >= 0) showRefl(index, 'next', 'pop');
+    }
+  });
+
   /* ---------- sự kiện ---------- */
   var view = 'book';
   document.addEventListener('click', function (e) {
@@ -1177,6 +1197,7 @@
     else if (a === 'menuRead') { if (i >= FIRST && i < LAST) openWhereLeft(i, 'prev'); else { view = 'book'; go(i, 'prev'); } }
     else if (a === 'reflTab') showReflList(null, b.getAttribute('data-tab'), true);
     else if (a === 'reflOpen') showRefl(parseInt(b.getAttribute('data-k'), 10));
+    else if (a === 'reflBack') { if (history.state && history.state.tkkRefl === 'detail') history.back(); else showReflList('prev', 'common'); }
     else if (a === 'tamAdd') tamAdd();
     else if (a === 'tamCopy') tamCopy();
     else if (a === 'tamDel') {
