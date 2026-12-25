@@ -11,6 +11,7 @@ test('Chiêm nghiệm detail has an accessible return path and browser history r
   assert.match(app, /reflListScrollY = window\.scrollY/);
   assert.match(app, /window\.scrollTo\(0, reflListScrollY\)/);
   assert.match(app, /penKey: 'refl-list', keepPath: true/);
+  assert.doesNotMatch(app, /\?chiem-nghiem=/);
   assert.match(css, /\.page\.refl > \.refl-back/);
   assert.match(css, /@media \(max-width: 480px\)/);
 });

@@ -798,8 +798,8 @@
       var nextState = Object.assign({}, history.state || {}, { tkkRefl: 'detail', id: s.id });
       if (history.state && history.state.tkkRefl === 'list') {
         reflListScrollY = window.scrollY;
-        history.pushState(nextState, '', '/?chiem-nghiem=' + encodeURIComponent(s.id));
-      } else history.replaceState(nextState, '', '/?chiem-nghiem=' + encodeURIComponent(s.id));
+        history.pushState(nextState, '', '/');
+      } else history.replaceState(nextState, '', '/');
     }
     var html = '<article class="page refl">' +
       '<button class="refl-back" type="button" data-act="reflBack">← Tất cả chiêm nghiệm</button>' +
