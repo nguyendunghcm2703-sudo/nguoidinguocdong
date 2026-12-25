@@ -785,7 +785,7 @@
       menu: 'refl', refl: true, cur: -1, dir: dir || 'next', keep: !!keep, pos: 'Chiêm nghiệm',
       prev: function () { view = 'book'; go(i, 'prev'); },
       next: (reflTab === 'common' && R.length) ? function () { showRefl(0, 'next'); } : null,
-      penKey: 'refl-list'
+      penKey: 'refl-list', keepPath: true
     });
     if (historyMode === 'pop') window.requestAnimationFrame(function () { window.scrollTo(0, reflListScrollY); });
   }
